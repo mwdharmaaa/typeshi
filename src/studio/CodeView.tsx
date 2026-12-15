@@ -31,7 +31,7 @@ export function CodeView({ file, onPractice }: Props): ReactElement {
           <span className="text-[11px] text-muted">
             {countLines(file.content)} lines
           </span>
-          <span className="text-[11px] text-[#d4d4d8]">/</span>
+          <span className="text-[11px] text-line-strong">/</span>
           <span className="text-[11px] text-muted">{formatBytes(file.size)}</span>
         </div>
 

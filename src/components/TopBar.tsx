@@ -18,9 +18,9 @@ const PANELS: { key: PanelKey; label: string; hint: string; Icon: typeof PanelLe
 
 export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Props): ReactElement {
   return (
-    <header className="flex h-12 flex-none items-center justify-between gap-3 border-b border-line bg-white px-3">
+    <header className="flex h-12 flex-none items-center justify-between gap-3 border-b border-line bg-panel px-3">
       <div className="flex min-w-0 items-center gap-2.5">
-        <div className="grid h-6 w-6 flex-none place-items-center rounded-[7px] bg-ink text-white">
+        <div className="grid h-6 w-6 flex-none place-items-center rounded-[7px] bg-ink text-canvas">
           <svg
             width="13"
             height="13"
@@ -44,7 +44,7 @@ export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Pr
 
         <span className="hidden min-w-0 items-center gap-1.5 font-mono text-[11px] text-muted md:flex">
           <span className="truncate">{workspaceName ?? 'workspace'}</span>
-          <span className="text-[#d4d4d8]">/</span>
+          <span className="text-line-strong">/</span>
           <span>local</span>
         </span>
       </div>
@@ -61,7 +61,7 @@ export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Pr
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                agentStatus.mode === 'live' ? 'bg-ink' : 'bg-[#c6c6cd]'
+                agentStatus.mode === 'live' ? 'bg-ink' : 'bg-muted'
               }`}
             />
             {agentStatus.mode === 'live' ? agentStatus.model : 'demo agent'}

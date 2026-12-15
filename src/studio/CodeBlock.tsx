@@ -21,7 +21,7 @@ export function CodeBlock(props: Props): ReactElement {
       {lines.map((line) => (
         <div key={line.number} className="flex min-h-[22px]">
           {props.showLineNumbers === false ? null : (
-            <span className="w-10 flex-none select-none pr-3 text-right text-[11px] leading-[22px] text-[#c6c6cd]">
+            <span className="w-10 flex-none select-none pr-3 text-right text-[11px] leading-[22px] text-gutter">
               {line.number}
             </span>
           )}

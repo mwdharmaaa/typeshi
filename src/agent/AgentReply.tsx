@@ -32,7 +32,7 @@ function CodeCard(props: {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white">
+    <div className="overflow-hidden rounded-xl border border-line bg-surface">
       <div className="flex items-center gap-2 border-b border-line bg-panel px-2.5 py-1.5">
         <FileIcon size={13} className="flex-none text-muted" />
         <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-ink">

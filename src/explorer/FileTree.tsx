@@ -72,7 +72,7 @@ export function FileTree(props: FileTreeProps): ReactElement {
                 <span className="flex flex-none items-center gap-0.5">
                   <button
                     type="button"
-                    className="rounded px-1 text-[10px] font-semibold text-[#b42318] hover:bg-white"
+                    className="rounded px-1 text-[10px] font-semibold text-danger hover:bg-chip"
                     disabled={props.deletingPath === node.path}
                     onClick={(event) => {
                       event.stopPropagation();
@@ -83,7 +83,7 @@ export function FileTree(props: FileTreeProps): ReactElement {
                   </button>
                   <button
                     type="button"
-                    className="rounded px-1 text-[10px] font-medium text-muted hover:bg-white hover:text-ink"
+                    className="rounded px-1 text-[10px] font-medium text-muted hover:bg-chip hover:text-ink"
                     onClick={(event) => {
                       event.stopPropagation();
                       props.onRequestDelete(null);

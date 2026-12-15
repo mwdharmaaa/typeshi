@@ -59,7 +59,7 @@ export function PracticePane(props: Props): ReactElement {
       )}
 
       {typing.pasteBlocked ? (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-medium text-white">
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-lg bg-ink px-3 py-1.5 text-[11px] font-medium text-canvas">
           Paste is disabled. Type it out.
         </div>
       ) : null}
@@ -67,7 +67,7 @@ export function PracticePane(props: Props): ReactElement {
       {completed ? (
         <div className="flex flex-none flex-wrap items-center justify-between gap-3 border-t border-line bg-panel px-4 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-ink text-white">
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-ink text-canvas">
               <CheckIcon size={13} />
             </span>
             <div className="min-w-0">

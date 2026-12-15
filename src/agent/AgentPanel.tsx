@@ -84,7 +84,7 @@ export function AgentPanel(props: Props): ReactElement {
       <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4 scroll-thin">
         {props.chat.messages.length === 0 ? (
           <div className="py-6">
-            <div className="mx-auto grid h-9 w-9 place-items-center rounded-xl border border-line bg-white text-ink">
+            <div className="mx-auto grid h-9 w-9 place-items-center rounded-xl border border-line bg-surface text-ink">
               <SparkIcon size={16} />
             </div>
             <h2 className="mt-3 text-center text-[13px] font-medium text-ink">
@@ -99,7 +99,7 @@ export function AgentPanel(props: Props): ReactElement {
                 <button
                   key={suggestion.label}
                   type="button"
-                  className="group flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-white px-2.5 py-2 text-left text-[12px] text-ink transition-colors hover:border-line-strong hover:bg-chip"
+                  className="group flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-surface px-2.5 py-2 text-left text-[12px] text-ink transition-colors hover:border-line-strong hover:bg-chip"
                   onClick={() => void props.chat.send(suggestion.prompt)}
                 >
                   <span className="flex min-w-0 items-center gap-2">
@@ -125,13 +125,13 @@ export function AgentPanel(props: Props): ReactElement {
           props.chat.messages.map((message) =>
             message.role === 'user' ? (
               <div key={message.id} className="flex justify-end">
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-xl rounded-br-sm bg-ink px-3 py-2 text-[12.5px] leading-relaxed text-white">
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-xl rounded-br-sm bg-ink px-3 py-2 text-[12.5px] leading-relaxed text-canvas">
                   {message.content}
                 </div>
               </div>
             ) : (
               <div key={message.id} className="flex items-start gap-2">
-                <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-md bg-ink text-white">
+                <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-md bg-ink text-canvas">
                   <SparkIcon size={11} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export function AgentPanel(props: Props): ReactElement {
                   ) : null}
 
                   {message.error ? (
-                    <div className="mt-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] px-2.5 py-2 text-[11.5px] leading-relaxed text-[#b42318]">
+                    <div className="mt-2 rounded-lg border border-danger-line bg-danger-surface px-2.5 py-2 text-[11.5px] leading-relaxed text-danger">
                       {message.error}
                     </div>
                   ) : null}
@@ -168,7 +168,7 @@ export function AgentPanel(props: Props): ReactElement {
         }}
         className="flex-none border-t border-line p-3"
       >
-        <div className="rounded-xl border border-line bg-white transition-shadow focus-within:border-line-strong focus-within:ring-2 focus-within:ring-black/5">
+        <div className="rounded-xl border border-line bg-surface transition-shadow focus-within:border-line-strong focus-within:ring-2 focus-within:ring-white/10">
           <textarea
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
@@ -189,7 +189,7 @@ export function AgentPanel(props: Props): ReactElement {
             {props.chat.busy ? (
               <button
                 type="button"
-                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-white"
+                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-canvas"
                 onClick={props.chat.stop}
                 title="Stop generating"
               >
@@ -198,7 +198,7 @@ export function AgentPanel(props: Props): ReactElement {
             ) : (
               <button
                 type="submit"
-                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-white transition-opacity disabled:opacity-30"
+                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-canvas transition-opacity disabled:opacity-30"
                 disabled={!draft.trim()}
                 title="Send prompt"
               >

@@ -23,7 +23,7 @@ export function TerminalPanel({ visible, height, onClose }: Props): ReactElement
 
   return (
     <section
-      className={`${visible ? 'flex' : 'hidden'} flex-none flex-col border-line bg-white`}
+      className={`${visible ? 'flex' : 'hidden'} flex-none flex-col border-line bg-panel`}
       style={{ height }}
       aria-label="Terminal"
     >
@@ -38,8 +38,8 @@ export function TerminalPanel({ visible, height, onClose }: Props): ReactElement
                 terminal.status === 'ready'
                   ? 'bg-ink'
                   : terminal.status === 'error'
-                    ? 'bg-[#b42318]'
-                    : 'bg-[#c6c6cd]'
+                    ? 'bg-danger'
+                    : 'bg-muted'
               }`}
             />
             {STATUS_LABEL[terminal.status]}
@@ -69,7 +69,7 @@ export function TerminalPanel({ visible, height, onClose }: Props): ReactElement
         </div>
       </div>
 
-      <div ref={setContainer} className="min-h-0 flex-1 overflow-hidden bg-white" />
+      <div ref={setContainer} className="min-h-0 flex-1 overflow-hidden bg-canvas" />
     </section>
   );
 }

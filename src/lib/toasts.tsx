@@ -42,8 +42,8 @@ export function ToastStack({ toasts }: { toasts: Toast[] }): ReactElement | null
         <div
           key={toast.id}
           role="status"
-          className={`rounded-lg px-3 py-2 text-[12px] font-medium text-white shadow-[0_8px_24px_rgba(17,17,17,0.18)] ${
-            toast.tone === 'danger' ? 'bg-[#b42318]' : 'bg-[#111111]'
+          className={`rounded-lg px-3 py-2 text-[12px] font-medium shadow-[0_8px_24px_rgba(0,0,0,0.55)] ${
+            toast.tone === 'danger' ? 'bg-danger text-[#1d0d0b]' : 'bg-ink text-canvas'
           }`}
         >
           {toast.message}

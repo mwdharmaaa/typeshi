@@ -12,3 +12,4 @@ Every image is captured by the Playwright flow in `e2e/studio.spec.ts` at 1920x1
 | ![06 focus mode](screenshots/06-focus-mode.jpg) | Explorer and agent hidden while the file and terminal stay open. |
 | ![07 file only](screenshots/07-file-only.jpg) | All three panels hidden, the editor takes the full canvas. |
 | ![08 restored](screenshots/08-restored.jpg) | Layout restored after a reload, proving panel state persistence. |
+| ![09 agent settings](screenshots/09-agent-settings.jpg) | Agent settings dialog with provider preset, model, base URL, and optional key. |

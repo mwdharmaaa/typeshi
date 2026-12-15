@@ -21,6 +21,17 @@ export type FilePayload = {
 
 export type AgentMode = 'live' | 'demo';
 
+export const AGENT_PROVIDERS = ['openai', 'anthropic', 'gemini'] as const;
+
+export type AgentProvider = (typeof AGENT_PROVIDERS)[number];
+
+export type AgentCredentials = {
+  provider: AgentProvider;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+};
+
 export type AgentStatus = {
   mode: AgentMode;
   model: string | null;
@@ -34,6 +45,7 @@ export type AgentMessage = {
 
 export type AgentRequest = {
   messages: AgentMessage[];
+  credentials?: AgentCredentials | null;
 };
 
 export type AgentStreamEvent =

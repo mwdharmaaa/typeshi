@@ -1,76 +1,26 @@
-import type { AgentMessage } from '../../shared/types.ts';
-import { AGENT_SYSTEM_PROMPT } from './agent-prompt.ts';
-import type { AgentConfig } from './agent-config.ts';
-import type { EmitEvent } from './demo-stream.ts';
+import { streamAnthropic } from './providers/anthropic.ts';
+import { streamGemini } from './providers/gemini.ts';
+import { streamOpenAi } from './providers/openai.ts';
+import type { LiveStreamArgs } from './providers/types.ts';
 
-type ProviderChunk = {
-  choices?: { delta?: { content?: string } }[];
-};
-
-export type LiveStreamArgs = {
-  config: AgentConfig;
-  messages: AgentMessage[];
-  emit: EmitEvent;
-  signal: AbortSignal;
-};
+export type { LiveStreamArgs };
 
 export async function streamLiveReply(args: LiveStreamArgs): Promise<void> {
-  const { config, messages, emit, signal } = args;
+  const { config } = args;
 
-  if (config.mode !== 'live' || !config.apiKey || !config.model) {
+  if (config.mode !== 'live' || !config.model) {
     throw new Error('Agent is not configured for a live provider');
   }
 
-  const response = await fetch(`${config.baseUrl}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${config.apiKey}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: config.model,
-      stream: true,
-      temperature: 0.4,
-      messages: [{ role: 'system', content: AGENT_SYSTEM_PROMPT }, ...messages],
-    }),
-    signal,
-  });
-
-  if (!response.ok) {
-    const detail = (await response.text()).slice(0, 240);
-    throw new Error(`Provider responded with ${response.status}: ${detail}`);
+  if (config.provider === 'anthropic') {
+    await streamAnthropic(args);
+    return;
   }
 
-  if (!response.body) {
-    throw new Error('Provider returned an empty stream');
+  if (config.provider === 'gemini') {
+    await streamGemini(args);
+    return;
   }
 
-  const decoder = new TextDecoder();
-  let buffer = '';
-
-  for await (const chunk of response.body) {
-    buffer += decoder.decode(chunk, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
-
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('data:')) continue;
-
-      const payload = trimmed.slice(5).trim();
-      if (!payload || payload === '[DONE]') continue;
-
-      let parsed: ProviderChunk;
-      try {
-        parsed = JSON.parse(payload) as ProviderChunk;
-      } catch {
-        continue;
-      }
-
-      const delta = parsed.choices?.[0]?.delta?.content;
-      if (typeof delta === 'string' && delta.length > 0) {
-        emit({ type: 'delta', text: delta });
-      }
-    }
-  }
+  await streamOpenAi(args);
 }

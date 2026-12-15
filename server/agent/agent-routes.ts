@@ -3,6 +3,7 @@ import type { AgentMessage, AgentRequest, AgentStreamEvent } from '../../shared/
 import { HttpError, readJsonBody, sendJson } from '../http/json.ts';
 import type { AgentConfig } from './agent-config.ts';
 import { toAgentStatus } from './agent-config.ts';
+import { resolveAgentConfig } from './credentials.ts';
 import { pickDemoReply } from './demo-snippets.ts';
 import { streamDemoReply } from './demo-stream.ts';
 import { streamLiveReply } from './live-stream.ts';
@@ -56,6 +57,7 @@ export async function handleAgentRequest(
 
   const body = await readJsonBody<AgentRequest>(req);
   const messages = sanitizeMessages(body.messages);
+  const requestConfig = resolveAgentConfig(body.credentials, config);
 
   res.writeHead(200, {
     'content-type': 'text/event-stream; charset=utf-8',
@@ -73,8 +75,8 @@ export async function handleAgentRequest(
   };
 
   try {
-    if (config.mode === 'live') {
-      await streamLiveReply({ config, messages, emit, signal: controller.signal });
+    if (requestConfig.mode === 'live') {
+      await streamLiveReply({ config: requestConfig, messages, emit, signal: controller.signal });
     } else {
       const prompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
       await streamDemoReply(pickDemoReply(prompt), emit, controller.signal);

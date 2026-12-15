@@ -40,6 +40,25 @@ test('the base url is trimmed and exposed as the provider host', () => {
   assert.equal(toAgentStatus(config).provider, '127.0.0.1:11434');
 });
 
+test('the provider switches the default endpoint', () => {
+  const config = readAgentConfig({
+    AGENT_PROVIDER: 'anthropic',
+    AGENT_API_KEY: 'sk-ant',
+    AGENT_MODEL: 'claude-sonnet-4-5',
+  });
+
+  assert.equal(config.provider, 'anthropic');
+  assert.equal(config.baseUrl, 'https://api.anthropic.com/v1');
+  assert.equal(toAgentStatus(config).provider, 'api.anthropic.com');
+});
+
+test('an unknown provider fails fast', () => {
+  assert.throws(
+    () => readAgentConfig({ AGENT_PROVIDER: 'magic', AGENT_API_KEY: 'sk' }),
+    AgentConfigError,
+  );
+});
+
 test('a key without a model fails fast instead of guessing a model', () => {
   assert.throws(
     () => readAgentConfig({ AGENT_API_KEY: 'sk-test' }),

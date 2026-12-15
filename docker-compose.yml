@@ -1,0 +1,31 @@
+name: typealong
+
+services:
+  typealong:
+    build:
+      context: .
+    image: typealong:local
+    container_name: typealong
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8787"
+      WORKSPACE_DIR: /app/workspace
+      AGENT_API_KEY: ${AGENT_API_KEY:-}
+      AGENT_MODEL: ${AGENT_MODEL:-}
+      AGENT_BASE_URL: ${AGENT_BASE_URL:-}
+    volumes:
+      - ./workspace:/app/workspace
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "${TYPEALONG_CPUS:-4}"
+          memory: "${TYPEALONG_MEMORY:-3g}"

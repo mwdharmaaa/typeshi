@@ -117,6 +117,24 @@ test('studio flow across every panel state', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
   await shot(page, '08-restored.jpg');
 
+  await page.locator('header').getByTitle('Agent settings (Ctrl+,)', { exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByLabel('Provider').selectOption('custom');
+  await page.getByLabel('Model').fill('local-coder');
+  await page.getByLabel('Base URL').fill('http://127.0.0.1:8080/v1');
+  await shot(page, '09-agent-settings.jpg');
+  await page.getByRole('button', { name: 'Save agent' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('header').getByText('local-coder')).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator('header').getByText('local-coder')).toBeVisible();
+
+  await page.locator('header').getByTitle('Agent settings (Ctrl+,)', { exact: true }).click();
+  await page.getByRole('button', { name: 'Clear saved key' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('header').getByText('demo agent')).toBeVisible();
+
   await page.locator('.xterm').click();
   await page.keyboard.type('echo typealong-ok');
   await page.keyboard.press('Enter');

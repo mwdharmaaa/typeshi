@@ -1,0 +1,20 @@
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.card__media {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #f4f4f5;
+}
+
+.card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+}

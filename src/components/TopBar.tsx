@@ -1,13 +1,14 @@
 import type { ReactElement } from 'react';
 import type { AgentStatus } from '@shared/types';
 import type { LayoutState, PanelKey } from '@/app/use-layout';
-import { PanelLeftIcon, SparkIcon, TerminalIcon } from '@/components/icons';
+import { PanelLeftIcon, SettingsIcon, SparkIcon, TerminalIcon } from '@/components/icons';
 
 type Props = {
   workspaceName: string | null;
   agentStatus: AgentStatus | null;
   layout: LayoutState;
   onTogglePanel: (panel: PanelKey) => void;
+  onConfigureAgent: () => void;
 };
 
 const PANELS: { key: PanelKey; label: string; hint: string; Icon: typeof PanelLeftIcon }[] = [
@@ -16,7 +17,13 @@ const PANELS: { key: PanelKey; label: string; hint: string; Icon: typeof PanelLe
   { key: 'terminal', label: 'Terminal', hint: 'Ctrl+`', Icon: TerminalIcon },
 ];
 
-export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Props): ReactElement {
+export function TopBar({
+  workspaceName,
+  agentStatus,
+  layout,
+  onTogglePanel,
+  onConfigureAgent,
+}: Props): ReactElement {
   return (
     <header className="flex h-12 flex-none items-center justify-between gap-3 border-b border-line bg-panel px-3">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -51,13 +58,11 @@ export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Pr
 
       <div className="flex flex-none items-center gap-1.5">
         {agentStatus ? (
-          <span
-            className="mr-1 hidden items-center gap-1.5 text-[10.5px] text-muted lg:flex"
-            title={
-              agentStatus.mode === 'live'
-                ? `Live agent on ${agentStatus.provider}`
-                : 'Demo agent. Set AGENT_API_KEY and AGENT_MODEL for a live model.'
-            }
+          <button
+            type="button"
+            className="mr-1 hidden items-center gap-1.5 text-[10.5px] text-muted transition-colors hover:text-ink lg:flex"
+            title="Open agent settings (Ctrl+,)"
+            onClick={onConfigureAgent}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
@@ -65,7 +70,7 @@ export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Pr
               }`}
             />
             {agentStatus.mode === 'live' ? agentStatus.model : 'demo agent'}
-          </span>
+          </button>
         ) : null}
 
         {PANELS.map(({ key, label, hint, Icon }) => {
@@ -86,6 +91,15 @@ export function TopBar({ workspaceName, agentStatus, layout, onTogglePanel }: Pr
             </button>
           );
         })}
+
+        <button
+          type="button"
+          className="icon-btn ml-0.5"
+          title="Agent settings (Ctrl+,)"
+          onClick={onConfigureAgent}
+        >
+          <SettingsIcon />
+        </button>
       </div>
     </header>
   );

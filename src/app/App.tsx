@@ -1,10 +1,13 @@
 import type { ReactElement } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import type { AgentStatus, CodeSegment } from '@shared/types';
+import type { AgentCredentials, AgentStatus, CodeSegment } from '@shared/types';
 import { api } from '@/api/client';
 import { AgentPanel } from '@/agent/AgentPanel';
+import { AgentSettings } from '@/agent/AgentSettings';
+import { statusFromCredentials } from '@/agent/agent-presets';
 import { useAgentChat } from '@/agent/use-agent-chat';
+import { useAgentCredentials } from '@/agent/use-agent-credentials';
 import { TopBar } from '@/components/TopBar';
 import { ExplorerPanel } from '@/explorer/ExplorerPanel';
 import { ToastStack, useToasts } from '@/lib/toasts';
@@ -19,13 +22,16 @@ export function App(): ReactElement {
   const { toasts, notify, notifyError } = useToasts();
   const workspace = useWorkspace(notifyError);
   const { layout, toggle, show, setTerminalHeight } = useLayout();
-  const chat = useAgentChat();
+  const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
+  const chat = useAgentChat(credentials);
 
-  const [agentStatus, setAgentStatus] = useState<AgentStatus | null>(null);
+  const [envAgentStatus, setEnvAgentStatus] = useState<AgentStatus | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [practice, setPractice] = useState<PracticeSession | null>(null);
   const [practiceSaved, setPracticeSaved] = useState(false);
   const [practiceSaving, setPracticeSaving] = useState(false);
 
+  const agentStatus = statusFromCredentials(credentials) ?? envAgentStatus;
   const { saveFile, open, refresh, createFile, deleteFile } = workspace;
 
   useEffect(() => {
@@ -34,10 +40,10 @@ export function App(): ReactElement {
     api
       .agentStatus()
       .then((status) => {
-        if (!cancelled) setAgentStatus(status);
+        if (!cancelled) setEnvAgentStatus(status);
       })
       .catch(() => {
-        if (!cancelled) setAgentStatus(null);
+        if (!cancelled) setEnvAgentStatus(null);
       });
 
     return () => {
@@ -64,6 +70,12 @@ export function App(): ReactElement {
       if (event.key === '`') {
         event.preventDefault();
         toggle('terminal');
+        return;
+      }
+
+      if (!event.shiftKey && event.key === ',') {
+        event.preventDefault();
+        setSettingsOpen(true);
       }
     };
 
@@ -119,6 +131,21 @@ export function App(): ReactElement {
     [open],
   );
 
+  const handleSaveAgent = useCallback(
+    (next: AgentCredentials) => {
+      saveCredentials(next);
+      setSettingsOpen(false);
+      notify(`Agent set to ${next.model}`);
+    },
+    [notify, saveCredentials],
+  );
+
+  const handleClearAgent = useCallback(() => {
+    clearCredentials();
+    setSettingsOpen(false);
+    notify('Saved agent key cleared');
+  }, [clearCredentials, notify]);
+
   const startTerminalResize = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       event.preventDefault();
@@ -147,6 +174,7 @@ export function App(): ReactElement {
         agentStatus={agentStatus}
         layout={layout}
         onTogglePanel={toggle}
+        onConfigureAgent={() => setSettingsOpen(true)}
       />
 
       <div className="flex min-h-0 flex-1">
@@ -208,12 +236,21 @@ export function App(): ReactElement {
             chat={chat}
             onPractice={startPracticeFromAgent}
             onSave={(segment) => void saveAgentFile(segment)}
+            onConfigure={() => setSettingsOpen(true)}
             onClose={() => toggle('agent')}
           />
         ) : null}
       </div>
 
       <ToastStack toasts={toasts} />
+
+      <AgentSettings
+        open={settingsOpen}
+        credentials={credentials}
+        onClose={() => setSettingsOpen(false)}
+        onSave={handleSaveAgent}
+        onClear={handleClearAgent}
+      />
     </div>
   );
 }

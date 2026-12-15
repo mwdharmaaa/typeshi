@@ -6,6 +6,7 @@ import {
   CloseIcon,
   EraserIcon,
   SendIcon,
+  SettingsIcon,
   SparkIcon,
   StopIcon,
 } from '@/components/icons';
@@ -17,6 +18,7 @@ type Props = {
   chat: AgentChat;
   onPractice: (segment: CodeSegment) => void;
   onSave: (segment: CodeSegment) => void;
+  onConfigure: () => void;
   onClose: () => void;
 };
 
@@ -52,7 +54,7 @@ export function AgentPanel(props: Props): ReactElement {
             title={
               live
                 ? `Live model: ${props.status?.model ?? 'unknown'} on ${props.status?.provider ?? 'provider'}`
-                : 'Demo mode. Set AGENT_API_KEY and AGENT_MODEL to use a live model.'
+                : 'Demo mode. Open agent settings to connect any model.'
             }
           >
             <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-ink' : 'bg-muted'}`} />
@@ -66,6 +68,14 @@ export function AgentPanel(props: Props): ReactElement {
         </div>
 
         <div className="flex items-center gap-0.5">
+          <button
+            type="button"
+            className="icon-btn"
+            title="Agent settings (Ctrl+,)"
+            onClick={props.onConfigure}
+          >
+            <SettingsIcon />
+          </button>
           <button
             type="button"
             className="icon-btn"
@@ -115,10 +125,19 @@ export function AgentPanel(props: Props): ReactElement {
             </div>
 
             {live ? null : (
-              <p className="mt-4 text-center text-[10.5px] leading-relaxed text-muted">
-                Demo mode answers with a built-in snippet. Set AGENT_API_KEY and AGENT_MODEL to
-                switch to a live provider.
-              </p>
+              <div className="mt-4 text-center">
+                <p className="text-[10.5px] leading-relaxed text-muted">
+                  Demo mode answers with a built-in snippet.
+                </p>
+                <button
+                  type="button"
+                  className="btn mx-auto mt-2 h-7 text-[11px]"
+                  onClick={props.onConfigure}
+                >
+                  <SettingsIcon size={13} />
+                  Connect a model
+                </button>
+              </div>
             )}
           </div>
         ) : (

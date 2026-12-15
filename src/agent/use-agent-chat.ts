@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import type { AgentMessage } from '@shared/types';
+import type { AgentCredentials, AgentMessage } from '@shared/types';
 import { streamAgent } from '@/api/agent-stream';
 import { errorMessage } from '@/lib/format';
 
@@ -19,7 +19,7 @@ export type AgentChat = {
   clear: () => void;
 };
 
-export function useAgentChat(): AgentChat {
+export function useAgentChat(credentials: AgentCredentials | null): AgentChat {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
@@ -66,6 +66,7 @@ export function useAgentChat(): AgentChat {
       try {
         await streamAgent(
           history,
+          credentials,
           (event) => {
             if (event.type === 'delta') {
               updateMessage(assistantId, (message) => ({
@@ -104,7 +105,7 @@ export function useAgentChat(): AgentChat {
         setBusy(false);
       }
     },
-    [messages, updateMessage],
+    [credentials, messages, updateMessage],
   );
 
   const stop = useCallback(() => {

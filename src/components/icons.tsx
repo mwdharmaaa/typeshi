@@ -173,6 +173,34 @@ export function SendIcon(props: IconProps): ReactNode {
   );
 }
 
+export function SettingsIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M2.6 5h6.2M12.2 5h1.2M2.6 11h1.2M7.2 11h6.2" />
+      <circle cx="10.4" cy="5" r="1.6" />
+      <circle cx="5.6" cy="11" r="1.6" />
+    </Glyph>
+  );
+}
+
+export function EyeIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M1.8 8s2.4-4 6.2-4 6.2 4 6.2 4-2.4 4-6.2 4S1.8 8 1.8 8z" />
+      <circle cx="8" cy="8" r="1.7" />
+    </Glyph>
+  );
+}
+
+export function EyeOffIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M6.6 4.1A6 6 0 0 1 8 4c3.8 0 6.2 4 6.2 4a10 10 0 0 1-1.7 2.1M4.2 5.2A10.3 10.3 0 0 0 1.8 8s2.4 4 6.2 4c1 0 1.9-.2 2.7-.5" />
+      <path d="M2.4 2.4l11.2 11.2" />
+    </Glyph>
+  );
+}
+
 export function StopIcon(props: IconProps): ReactNode {
   return (
     <Glyph {...props}>

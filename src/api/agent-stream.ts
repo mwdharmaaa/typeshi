@@ -1,14 +1,15 @@
-import type { AgentMessage, AgentStreamEvent } from '@shared/types';
+import type { AgentCredentials, AgentMessage, AgentStreamEvent } from '@shared/types';
 
 export async function streamAgent(
   messages: AgentMessage[],
+  credentials: AgentCredentials | null,
   onEvent: (event: AgentStreamEvent) => void,
   signal: AbortSignal,
 ): Promise<void> {
   const response = await fetch('/api/agent', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ messages, credentials }),
     signal,
   });
 

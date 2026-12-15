@@ -1,0 +1,133 @@
+.code-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+
+.tok-plain {
+  color: #27272a;
+}
+.tok-keyword {
+  color: #111111;
+  font-weight: 600;
+}
+.tok-string {
+  color: #52525b;
+}
+.tok-number {
+  color: #71717a;
+}
+.tok-comment {
+  color: #a1a1aa;
+  font-style: italic;
+}
+.tok-fn {
+  color: #3f3f46;
+  font-weight: 500;
+}
+.tok-type {
+  color: #18181b;
+}
+.tok-punct {
+  color: #71717a;
+}
+
+.typing-line {
+  display: flex;
+  min-height: 22px;
+}
+
+.typing-gutter {
+  flex: none;
+  width: 3.25rem;
+  padding-right: 0.9rem;
+  text-align: right;
+  color: #c6c6cd;
+  user-select: none;
+  font-size: 11px;
+  line-height: 22px;
+}
+
+.typing-line-body {
+  position: relative;
+  white-space: pre;
+  min-width: 0;
+}
+
+.typing-char.is-pending {
+  color: #c2c2ca;
+}
+
+.typing-char.is-space {
+  white-space: pre;
+}
+
+.typing-caret {
+  position: relative;
+}
+
+.typing-caret::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  background: #111111;
+  border-radius: 1px;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-surface[data-error='true'] .typing-caret::before {
+  background: var(--color-danger);
+  animation: none;
+  width: 3px;
+}
+
+.typing-caret:focus-visible {
+  outline: none;
+}
+
+.caret-eol {
+  display: inline-block;
+  height: 18px;
+  width: 0;
+  vertical-align: top;
+}
+
+.typealong-caret {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: #111111;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+.xterm {
+  padding: 10px 12px;
+  height: 100%;
+}
+
+.xterm .xterm-viewport {
+  background-color: transparent !important;
+}
+
+.line-highlight {
+  background: rgba(17, 17, 17, 0.04);
+  border-left: 2px solid rgba(17, 17, 17, 0.35);
+}

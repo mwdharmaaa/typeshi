@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './code.css';
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: rgba(17, 17, 17, 0.12);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(17, 17, 17, 0.4);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  textarea {
+    field-sizing: content;
+  }
+}

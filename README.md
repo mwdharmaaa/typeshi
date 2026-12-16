@@ -1,0 +1,209 @@
+# Typeshi
+
+AI writes the code. You type it back.
+
+Typeshi is a standalone Electron desktop app for Linux that packages the Typealong typing studio as a native frameless window. The bundled loopback backend streams code from an AI agent into a code viewer, and your job is to reproduce each file character by character while Typeshi tracks errors, accuracy, progress, and WPM. Finished practice files are written back to the active workspace folder.
+
+![Typeshi studio](docs/preview/screenshots/01-landing.jpg)
+
+## What is in the box
+
+- Frameless Electron 45 window with a custom title bar, drag region, and native window controls for minimize, maximize or restore, and close.
+- Workspace switcher and reveal-folder action in the title bar. The workspace root is mutable at runtime, so the HTTP API and new terminal sessions follow the selected folder without restarting the desktop app.
+- Persistent workspace and port state stored in `userData/state.json`. The first launch picks an OS-assigned port, later launches reuse it, and a busy port falls back to an ephemeral one.
+- Bundled starter workspace copied into `~/Documents/Typeshi` on first launch, with the bundled `workspace/` tree as the seed.
+- Workspace explorer with file tree, inline file creation, two-step delete, and refresh.
+- Code viewer with tokenized highlighting and a Practice action.
+- Typing surface that blocks wrong characters, supports backspace, blocks paste, follows indentation on Enter, and tracks errors, accuracy, progress, and WPM.
+- Agent panel that streams replies, parses fenced code into cards, and offers Practice, Save file, and Copy per card.
+- Real interactive terminal over a WebSocket-backed PTY rooted at the active workspace, with resize, clear, and restart.
+- Collapsible explorer, agent, and terminal panels. Panel layout and terminal height persist in local storage.
+- Agent settings dialog with presets for DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral, xAI, Together, Ollama, and any custom OpenAI-compatible endpoint.
+- DeepSeek selected by default with clickable `deepseek-flash` and `deepseek-v4-pro` model chips at `https://api.deepseek.com`.
+- Offline demo agent so the studio works without an API key.
+
+## Desktop architecture
+
+```text
+Electron main process (dist-electron/main.cjs)
+  |- frameless BrowserWindow + preload bridge (dist-electron/preload.cjs)
+  |- loopback HTTP/WebSocket studio server (127.0.0.1, ephemeral or persisted port)
+  |- safeStorage credential vault + state.json under Electron userData
+  `- IPC handlers for window controls, workspace switching, reveal, and vault
+
+Renderer (Vite build in dist/)
+  |- React 19 studio UI, Tailwind CSS v4, xterm.js
+  |- desktop bridge detected at window.typeshi
+  `- browser fallback for `npm run dev` without Electron
+```
+
+Key implementation files:
+
+- `server/app-server.ts` builds the loopback studio server and accepts a workspace getter.
+- `server/terminal/socket.ts` spawns each PTY in the current workspace directory and sets `TERM_PROGRAM=typeshi`.
+- `electron/main.ts` owns the app lifecycle, single-instance lock, CLI arguments, server startup and port fallback, window policy, and graceful shutdown.
+- `electron/lib/ipc.ts` validates the sender window for every IPC call and exposes window, workspace, and credential channels.
+- `electron/lib/credentials-store.ts` writes versioned vault files atomically with mode `0600`.
+- `electron/preload.ts` exposes the typed `window.typeshi` context bridge with `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true`.
+- `src/app/use-desktop-shell.ts` wires desktop window and workspace actions into the React shell.
+- `src/agent/use-agent-credentials.ts` loads, saves, and clears credentials through the desktop bridge, falling back to local storage only in browser mode.
+
+## Install and run
+
+Build, test, package into a `.deb`, and install system-wide:
+
+```bash
+./install.sh
+```
+
+Other entry points:
+
+| Command | Purpose |
+| --- | --- |
+| `./install.sh` | Run containerized tests, build the `.deb`, purge any old package, install with apt |
+| `./install.sh --package-only` | Build the `.deb` through Docker BuildKit without installing |
+| `./install.sh --skip-tests` | Build and install without rerunning tests |
+| `./runapp.sh` | Launch the packaged build, installed `typeshi` command, or built source tree |
+| `./test.sh` | Typecheck, unit tests, and Playwright Electron e2e inside capped Docker containers |
+| `make package` | Build `output/deb/typeshi_1.0.0_amd64.deb` via BuildKit local export |
+| `make test` | Alias for `./test.sh` |
+| `make icons` | Regenerate the monochrome PNG and ICO icons with Pillow |
+
+The Debian package installs the executable at `/usr/lib/typeshi/typeshi`, symlinks `/usr/bin/typeshi`, installs the desktop entry and hicolor icons, and hardens `chrome-sandbox` permissions in `postinst`.
+
+### CLI flags
+
+```text
+typeshi [workspace] [options]
+
+  -w, --workspace <dir>   Open a specific workspace folder
+  -p, --port <port>       Studio server port (0 picks an ephemeral port)
+  -v, --version           Print the version
+  -h, --help              Show help
+```
+
+A positional directory is also accepted, for example `typeshi ~/my-project`. In source mode use `./runapp.sh --from-source ~/my-project` or `npm start -- ~/my-project`.
+
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `AGENT_PROVIDER` | `openai`, `anthropic`, or `gemini` fallback when no vault credentials are saved |
+| `AGENT_API_KEY` | Server-side fallback API key |
+| `AGENT_MODEL` | Model id required whenever `AGENT_API_KEY` is set |
+| `AGENT_BASE_URL` | Override provider base URL |
+| `TYPESHI_USER_DATA_DIR` | Override Electron `userData` directory, useful for isolated tests |
+| `TYPESHI_DISABLE_SANDBOX=1` | Add `--no-sandbox` and `--disable-dev-shm-usage` for CI containers without a setuid sandbox |
+| `TYPESHI_DISABLE_GPU=1` | Disable GPU acceleration for headless test environments |
+
+## Agent credentials and security
+
+In the desktop app, credentials never touch browser local storage. The Agent settings dialog saves through the preload bridge into `userData/agent-credentials.json`:
+
+- When Electron `safeStorage` encryption is available, the normalized credentials are encrypted and stored as base64 ciphertext.
+- When OS encryption is unavailable, the same validated credentials are stored as plaintext JSON with a `encrypted: false` marker in a mode `0600` file.
+- Writes use a temporary file plus rename in a mode `0700` directory.
+- Corrupt, unsupported, incomplete, or undecryptable vault files fail loudly instead of silently falling back.
+- Saved keys travel only to the loopback studio server in the body of each agent request. They are never logged or bundled into renderer code.
+
+Window and IPC hardening:
+
+- `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, and no Node globals in the renderer.
+- Every `ipcMain.handle` call rejects senders that are not the main window web contents.
+- New windows are denied and navigation away from the loopback studio origin is blocked.
+- The studio server listens on `127.0.0.1` only, requiring same-origin requests for the API and terminal WebSocket.
+- Workspace file paths are jailed inside the active workspace root; traversal, absolute paths, and null bytes are rejected.
+- The Chrome Content Security Policy restricts scripts, objects, base URIs, and form actions.
+
+Browser development mode (`npm run dev`) keeps the original local storage key `typeshi:agent:v1` because no Electron bridge is present.
+
+## Typing rules
+
+The target file is fixed. Each keystroke is compared with the next character before the cursor moves, so a typo is counted and rejected instead of entering the text. Backspace rewinds inside the already typed prefix. Paste, drop, and multiline input are blocked.
+
+Auto-indent is enabled by default. Pressing Enter at the end of a line consumes the target line break, trailing whitespace, and the next line's indentation as assisted characters. Assisted characters count as reproduced content but not as typed keystrokes, keeping WPM honest. Toggle it off in the practice header to type every space.
+
+Completing a session writes the exact source back to the active workspace file through the API.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl/Cmd+B` | Toggle explorer |
+| `Ctrl/Cmd+Shift+A` | Toggle agent |
+| Ctrl/Cmd+Backtick | Toggle terminal |
+| `Ctrl/Cmd+,` | Open agent settings |
+| `Enter` | Send agent prompt |
+| `Shift+Enter` | New line in agent prompt |
+
+## Containerized testing
+
+`./test.sh` enforces the local 50 percent free-capacity resource budget before starting containers:
+
+1. Removes stale containers whose names start with `typeshi-`.
+2. Builds the `node:22-bookworm-slim` toolchain stage with `npm ci --ignore-scripts` and explicit Electron binary install.
+3. Runs `npm run typecheck` and `npm test` in a network-disabled container as the host user.
+4. Rebuilds `node-pty` against the Electron 45 ABI in the test stage.
+5. Runs Playwright `_electron.launch` under `xvfb-run` at 1920x1080 with `--no-sandbox`.
+
+The Electron e2e flow covers:
+
+- Launching through the preload bridge and verifying desktop window controls and workspace switcher.
+- Opening and practicing `snippets/fizzbuzz.ts` to completion and saving the file.
+- Streaming an offline demo agent reply, saving it, and toggling every panel.
+- Reloading to confirm layout persistence and workspace restore.
+- Saving DeepSeek `deepseek-v4-pro` credentials into the vault, checking no secret reaches local storage, checking mode `0600` and encryption-if-available, reloading, and clearing back to demo mode.
+- Running `echo typeshi-ok` in the real terminal.
+- Switching to a second workspace through the native dialog IPC path, verifying the explorer, `state.json`, and the new PTY working directory, plus the reveal-folder path.
+- Maximizing and closing the window, then confirming the loopback server shut down.
+
+Screenshots are written to `docs/preview/screenshots/` and catalogued in [docs/preview/allpages.md](docs/preview/allpages.md). The flow fails on any browser console or page error.
+
+## Packaging pipeline
+
+`Dockerfile` is a multi-stage BuildKit pipeline:
+
+- `deps`: installs frozen dependencies with `npm ci --ignore-scripts`, then explicitly runs `node node_modules/electron/install.js` and builds `node-pty`.
+- `build`: copies only source inputs and runs `npm run build` (typecheck, Vite renderer build, esbuild main and preload bundles).
+- `test`: adds xvfb, Electron runtime libraries, and rebuilds `node-pty` for Electron.
+- `package`: adds `dpkg` and `fakeroot`, runs `@electron/packager` with pruning and without asar for native module reliability, then builds the Debian package with `electron-installer-debian`.
+- `export`: a `scratch` stage that outputs `output/deb/typeshi_1.0.0_amd64.deb` through `docker build --output type=local`.
+
+## Project layout
+
+```text
+assets/logo/          Monochrome >_ application icons (PNG sizes and ICO)
+electron/             Electron main, preload, and lib helpers
+electron/lib/         Launch args, app state, workspace seeding, vault, IPC
+packaging/            Debian postinst and postrm scripts
+scripts/              Electron bundler, icon generator, Debian packagers, resource budget
+server/               HTTP API, agent providers, workspace jail, PTY socket
+shared/               DTOs, credential validation, desktop bridge contract
+src/                  React renderer (app shell, studio, explorer, agent, terminal)
+tests/                Node unit tests for engine, server, and desktop modules
+e2e/                  Playwright Electron spec and workspace fixture
+workspace/            Starter workspace copied on first launch
+docs/preview/         Captured screenshots and allpages catalogue
+```
+
+## Development without Docker
+
+```bash
+npm ci --ignore-scripts
+node node_modules/electron/install.js
+npm rebuild node-pty
+npm run build
+npm start
+```
+
+Useful commands:
+
+```bash
+npm run typecheck
+npm test
+npm run build:renderer
+npm run build:electron
+npm run dev
+```
+
+`npm run dev` serves the browser studio without Electron. `npm run dev:desktop` builds everything and launches Electron from source.

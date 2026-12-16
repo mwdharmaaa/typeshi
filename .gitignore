@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+dist-linux/
+dist-deb/
+output/
+.env
+.env.*
+test-results/
+playwright-report/
+*.log
+.DS_Store

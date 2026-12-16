@@ -1,0 +1,54 @@
+{
+  "name": "typeshi",
+  "productName": "Typeshi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI writes the code, you type it back. A desktop typing studio for developers.",
+  "author": "mwdharmaaa <mwdharmaaa@users.noreply.github.com>",
+  "license": "MIT",
+  "main": "dist-electron/main.cjs",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node server/index.ts",
+    "start": "electron .",
+    "dev:desktop": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "rebuild:electron": "electron-rebuild -f -w node-pty",
+    "icons": "python3 scripts/generate_icon.py",
+    "package:linux": "node scripts/package-linux.mjs",
+    "package:deb": "node scripts/package-deb.mjs"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@electron/rebuild": "^4.2.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron": "^45.7.0",
+    "electron-installer-debian": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

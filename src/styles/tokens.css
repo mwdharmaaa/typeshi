@@ -1,0 +1,226 @@
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono',
+    monospace;
+
+  --color-canvas: #0a0a0a;
+  --color-panel: #101010;
+  --color-surface: #151515;
+  --color-ink: #e5e5e5;
+  --color-soft: #a3a3a3;
+  --color-muted: #737373;
+  --color-line: #242424;
+  --color-line-strong: #3d3d3d;
+  --color-chip: #1a1a1a;
+  --color-chip-strong: #262626;
+  --color-gutter: #555555;
+  --color-danger: #f97066;
+  --color-danger-surface: #1d1211;
+  --color-danger-line: #4a2622;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    height: 28px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .btn:hover {
+    background: var(--color-chip);
+  }
+
+  .btn:active {
+    background: var(--color-chip-strong);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+  }
+
+  .btn-primary {
+    border-color: transparent;
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .btn-primary:hover {
+    background: #f5f5f5;
+  }
+
+  .btn-primary:active {
+    background: #d4d4d4;
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-soft);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-chip);
+    color: var(--color-ink);
+  }
+
+  .btn-danger {
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-danger);
+  }
+
+  .btn-danger:hover {
+    background: var(--color-danger-surface);
+  }
+
+  .btn-danger:active {
+    background: #261412;
+  }
+
+  .icon-btn {
+    display: grid;
+    height: 26px;
+    width: 26px;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--color-muted);
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--color-chip);
+    color: var(--color-ink);
+  }
+
+  .icon-btn.is-active {
+    background: var(--color-chip-strong);
+    color: var(--color-ink);
+  }
+
+  .chip {
+    display: inline-flex;
+    height: 20px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 5px;
+    border: 1px solid var(--color-line);
+    background: var(--color-chip);
+    padding: 0 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-soft);
+    white-space: nowrap;
+  }
+
+  .field {
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 7px 10px;
+    font-size: 13px;
+    color: var(--color-ink);
+    outline: none;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+
+  .field:focus {
+    border-color: var(--color-line-strong);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07);
+  }
+
+  .panel-header {
+    display: flex;
+    height: 40px;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0 10px;
+  }
+
+  .resizer {
+    height: 5px;
+    flex: none;
+    cursor: row-resize;
+    background: transparent;
+    border-top: 1px solid var(--color-line);
+    transition: background-color 120ms ease;
+  }
+
+  .resizer:hover {
+    background: var(--color-chip);
+  }
+}

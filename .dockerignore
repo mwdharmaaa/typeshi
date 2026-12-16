@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-electron
+dist-linux
+dist-deb
+output
+.git
+.opencode
+.env
+.env.*
+test-results
+playwright-report
+tasks
+docs
+tests/verifications

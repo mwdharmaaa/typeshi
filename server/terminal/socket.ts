@@ -56,7 +56,12 @@ function send(socket: WebSocket, payload: unknown): void {
   }
 }
 
-export function attachTerminal(server: Server, workingDirectory: string): () => void {
+export function attachTerminal(
+  server: Server,
+  workingDirectory: string | (() => string),
+): () => void {
+  const resolveWorkingDirectory =
+    typeof workingDirectory === 'function' ? workingDirectory : (): string => workingDirectory;
   const wss = new WebSocketServer({ noServer: true });
   const sessions = new Set<IPty>();
   const clients = new Set<WebSocket>();
@@ -88,7 +93,7 @@ export function attachTerminal(server: Server, workingDirectory: string): () => 
       const shell = resolveShell();
       const pty = spawn(shell.file, shell.args, {
         name: 'xterm-256color',
-        cwd: workingDirectory,
+        cwd: resolveWorkingDirectory(),
         cols,
         rows,
         env: collectEnv(),

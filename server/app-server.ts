@@ -7,7 +7,7 @@ import { serveStatic } from './http/static.ts';
 import { attachTerminal } from './terminal/socket.ts';
 
 export type StudioServerOptions = {
-  workspaceRoot: string;
+  workspaceRoot: string | (() => string);
   agentConfig: AgentConfig;
   distDir: string;
   viteMiddleware?: (
@@ -28,6 +28,8 @@ export function createStudioServer(options: StudioServerOptions): {
   dispose: () => void;
 } {
   const { workspaceRoot, agentConfig, distDir, viteMiddleware } = options;
+  const resolveWorkspaceRoot =
+    typeof workspaceRoot === 'function' ? workspaceRoot : (): string => workspaceRoot;
 
   const server = createServer((req, res) => {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
@@ -38,7 +40,7 @@ export function createStudioServer(options: StudioServerOptions): {
     }
 
     if (url.pathname.startsWith('/api/')) {
-      void handleApi(req, res, { workspaceRoot, agentConfig }, url);
+      void handleApi(req, res, { workspaceRoot: resolveWorkspaceRoot(), agentConfig }, url);
       return;
     }
 
@@ -52,7 +54,7 @@ export function createStudioServer(options: StudioServerOptions): {
     void serveStatic(req, res, distDir);
   });
 
-  const disposeTerminal = attachTerminal(server, workspaceRoot);
+  const disposeTerminal = attachTerminal(server, resolveWorkspaceRoot);
   return { server, dispose: disposeTerminal };
 }
 

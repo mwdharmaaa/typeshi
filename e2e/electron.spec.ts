@@ -1,0 +1,298 @@
+import path from 'node:path';
+import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { _electron as electron, expect, test } from '@playwright/test';
+import type { ElectronApplication, Page } from '@playwright/test';
+
+const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
+const SHOTS_DIR = path.join(PROJECT_ROOT, 'docs', 'preview', 'screenshots');
+const FIXTURE = path.join(PROJECT_ROOT, 'e2e', 'workspace', 'snippets', 'fizzbuzz.ts');
+
+async function shot(page: Page, name: string): Promise<void> {
+  await page.screenshot({
+    path: path.join(SHOTS_DIR, name),
+    type: 'jpeg',
+    quality: 80,
+    animations: 'disabled',
+  });
+}
+
+function childEnv(userDataDir: string): Record<string, string> {
+  const env: Record<string, string> = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    if (typeof value === 'string') env[key] = value;
+  }
+  env.TYPESHI_USER_DATA_DIR = userDataDir;
+  env.TYPESHI_DISABLE_SANDBOX = '1';
+  env.TYPESHI_DISABLE_GPU = '1';
+  env.NODE_ENV = 'production';
+  return env;
+}
+
+test('desktop studio flow across panels, vault, workspace switching, and window controls', async () => {
+  await mkdir(SHOTS_DIR, { recursive: true });
+
+  const scratch = await mkdtemp(path.join(tmpdir(), 'typeshi-e2e-'));
+  const workspaceDir = path.join(scratch, 'workspace');
+  const secondWorkspaceDir = path.join(scratch, 'second-workspace');
+  const userDataDir = path.join(scratch, 'user-data');
+  await cp(path.join(PROJECT_ROOT, 'e2e', 'workspace'), workspaceDir, { recursive: true });
+  await mkdir(secondWorkspaceDir, { recursive: true });
+  await writeFile(path.join(secondWorkspaceDir, 'hello.py'), 'print("second workspace")\n', 'utf8');
+
+  let app: ElectronApplication | null = null;
+  const consoleErrors: string[] = [];
+
+  try {
+    app = await electron.launch({
+      args: [
+        '.',
+        '--no-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--workspace',
+        workspaceDir,
+        '--port',
+        '0',
+      ],
+      cwd: PROJECT_ROOT,
+      env: childEnv(userDataDir),
+      timeout: 60_000,
+    });
+
+    const page = await app.firstWindow({ timeout: 60_000 });
+    page.on('console', (message) => {
+      if (message.type() === 'error') consoleErrors.push(message.text());
+    });
+    page.on('pageerror', (error) => consoleErrors.push(String(error)));
+
+    await page.waitForLoadState('domcontentloaded');
+    await app.evaluate(({ BrowserWindow }) => {
+      const window = BrowserWindow.getAllWindows()[0];
+      window?.setBounds({ x: 0, y: 0, width: 1920, height: 1080 });
+    });
+    await page.waitForFunction(() => window.innerWidth >= 1800 && window.innerHeight >= 1000);
+
+    await expect(page.getByText('fizzbuzz.ts', { exact: true })).toBeVisible();
+    await expect(page.getByLabel('Prompt the agent')).toBeVisible();
+    expect(
+      await page.evaluate(() => ({
+        desktop: window.typeshi?.isDesktop,
+        platform: window.typeshi?.platform,
+      })),
+    ).toEqual({ desktop: true, platform: expect.any(String) });
+    await expect(page.getByRole('button', { name: 'Switch workspace folder' })).toContainText(
+      'workspace',
+    );
+    await expect(page.getByRole('button', { name: 'Minimize window' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Maximize window' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Close window' })).toBeVisible();
+    await shot(page, '01-landing.jpg');
+
+    await page.getByText('fizzbuzz.ts', { exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+    await shot(page, '02-file-view.jpg');
+
+    await page.getByRole('button', { name: 'Practice', exact: true }).click();
+    const surface = page.getByTestId('typing-surface');
+    await expect(surface).toBeVisible();
+    await expect(surface).toBeFocused();
+    await shot(page, '03-practice.jpg');
+
+    const content = await readFile(FIXTURE, 'utf8');
+    const saveResponse = page.waitForResponse(
+      (response) => response.url().endsWith('/api/file') && response.request().method() === 'PUT',
+    );
+
+    for (const line of content.split('\n')) {
+      await page.keyboard.type(line.replace(/^\s+/, ''), { delay: 45 });
+      await page.keyboard.press('Enter');
+    }
+
+    await expect(page.getByText('File reproduced')).toBeVisible();
+    expect((await saveResponse).ok()).toBe(true);
+    await expect(page.getByText(/Saved to snippets\/fizzbuzz\.ts/)).toBeVisible();
+    await shot(page, '04-practice-complete.jpg');
+
+    await page.getByRole('button', { name: 'Open file' }).click();
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+
+    const agentResponse = page.waitForResponse((response) => response.url().endsWith('/api/agent'));
+    await page
+      .getByLabel('Prompt the agent')
+      .fill('Write a debounced input hook in TypeScript with React.');
+    await page.keyboard.press('Enter');
+
+    const streamed = await agentResponse;
+    expect(streamed.ok()).toBe(true);
+    expect(await streamed.finished()).toBeNull();
+    await expect(page.getByText('src/use-debounce.ts').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Save file' })).toBeVisible();
+    await shot(page, '05-agent-reply.jpg');
+
+    await page.getByRole('button', { name: 'Save file' }).click();
+    await expect(page.getByText('Saved src/use-debounce.ts')).toBeVisible();
+
+    await page.keyboard.press('Control+b');
+    await page.keyboard.press('Control+Shift+a');
+    await expect(page.getByRole('button', { name: 'Explorer', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect(page.getByRole('button', { name: 'Agent', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await shot(page, '06-focus-mode.jpg');
+
+    await page.keyboard.press('Control+Backquote');
+    await expect(page.getByRole('button', { name: 'Terminal', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await shot(page, '07-file-only.jpg');
+
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Explorer', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect(page.getByRole('button', { name: 'Agent', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await expect(page.getByRole('button', { name: 'Terminal', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+
+    await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+    await page.getByRole('button', { name: 'Agent', exact: true }).click();
+    await page.getByRole('button', { name: 'Terminal', exact: true }).click();
+    await expect(page.getByText('fizzbuzz.ts', { exact: true })).toBeVisible();
+    await page.getByText('fizzbuzz.ts', { exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+    await shot(page, '08-restored.jpg');
+
+    await page.locator('header').getByTitle('Agent settings (Ctrl+,)', { exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByLabel('Provider')).toHaveValue('deepseek');
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-flash');
+    const modelChoices = page.getByRole('group', { name: 'Model suggestions' });
+    await expect(
+      modelChoices.getByRole('button', { name: 'deepseek-flash', exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await modelChoices.getByRole('button', { name: 'deepseek-v4-pro', exact: true }).click();
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-v4-pro');
+    await modelChoices.getByRole('button', { name: 'deepseek-flash', exact: true }).click();
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-flash');
+    await modelChoices.getByRole('button', { name: 'deepseek-v4-pro', exact: true }).click();
+    await page.getByLabel('API key').fill('sk-typeshi-e2e-secret');
+    await shot(page, '09-agent-settings.jpg');
+    await page.getByRole('button', { name: 'Save agent' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('header').getByText('deepseek-v4-pro')).toBeVisible();
+
+    const localState = await page.evaluate(() => {
+      const values: string[] = [];
+      for (let index = 0; index < window.localStorage.length; index += 1) {
+        const key = window.localStorage.key(index);
+        if (!key) continue;
+        values.push(`${key}=${window.localStorage.getItem(key) ?? ''}`);
+      }
+      return values.join('\n');
+    });
+    expect(localState).not.toContain('sk-typeshi-e2e-secret');
+    expect(localState).not.toContain('typeshi:agent');
+
+    const vaultPath = path.join(userDataDir, 'agent-credentials.json');
+    const vaultInfo = await stat(vaultPath);
+    const vaultRaw = await readFile(vaultPath, 'utf8');
+    const vault = JSON.parse(vaultRaw) as {
+      version: number;
+      encrypted: boolean;
+      payload: string | { apiKey: string; model: string };
+    };
+    expect(vault.version).toBe(1);
+    expect(vaultInfo.mode & 0o777).toBe(0o600);
+    if (vault.encrypted) {
+      expect(vaultRaw).not.toContain('sk-typeshi-e2e-secret');
+      expect(typeof vault.payload).toBe('string');
+    } else {
+      expect(vault.payload).toMatchObject({ apiKey: 'sk-typeshi-e2e-secret', model: 'deepseek-v4-pro' });
+    }
+
+    await page.reload();
+    await expect(page.locator('header').getByText('deepseek-v4-pro')).toBeVisible();
+    await page.locator('header').getByTitle('Agent settings (Ctrl+,)', { exact: true }).click();
+    await expect(page.getByLabel('Provider')).toHaveValue('deepseek');
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-v4-pro');
+    await page.getByRole('button', { name: 'Clear saved key' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('header').getByText('demo agent')).toBeVisible();
+    await expect.poll(async () => stat(vaultPath).then(() => true, () => false)).toBe(false);
+
+    await page.locator('.xterm').click();
+    await page.keyboard.type('echo typeshi-ok');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.xterm-rows')).toContainText('typeshi-ok');
+
+    await app.evaluate(({ dialog }, target) => {
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [target] });
+    }, secondWorkspaceDir);
+    await app.evaluate(({ shell }) => {
+      Reflect.set(globalThis, '__typeshiOpened', null);
+      shell.openPath = async (target) => {
+        Reflect.set(globalThis, '__typeshiOpened', target);
+        return '';
+      };
+    });
+
+    await page.getByRole('button', { name: 'Switch workspace folder' }).click();
+    await expect(page.getByText('hello.py', { exact: true })).toBeVisible();
+    await expect(page.getByText('fizzbuzz.ts', { exact: true })).toHaveCount(0);
+    await page.getByText('hello.py', { exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Open workspace folder' }).click();
+    await expect
+      .poll(async () => app?.evaluate(() => Reflect.get(globalThis, '__typeshiOpened')))
+      .toBe(secondWorkspaceDir);
+
+    const persisted = JSON.parse(await readFile(path.join(userDataDir, 'state.json'), 'utf8')) as {
+      workspace: string;
+      port: number;
+    };
+    expect(persisted.workspace).toBe(secondWorkspaceDir);
+    expect(Number.isInteger(persisted.port) && persisted.port > 0).toBe(true);
+
+    await page.locator('.xterm').click();
+    await page.keyboard.press('Control+u');
+    await page.keyboard.type('printf "cwd-%s\\n" "$(basename "$PWD")"');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.xterm-rows')).toContainText('cwd-second-workspace');
+    await shot(page, '10-workspace-switched.jpg');
+
+    await page.getByRole('button', { name: 'Maximize window' }).click();
+
+    expect(consoleErrors).toEqual([]);
+
+    const closed = app.waitForEvent('close');
+    await page.getByRole('button', { name: 'Close window' }).click();
+    await closed;
+    app = null;
+
+    await expect
+      .poll(async () => {
+        try {
+          await fetch(`http://127.0.0.1:${persisted.port}/healthz`);
+          return 'open';
+        } catch {
+          return 'closed';
+        }
+      })
+      .toBe('closed');
+  } finally {
+    if (app) await app.close().catch(() => undefined);
+    await rm(scratch, { recursive: true, force: true });
+  }
+});

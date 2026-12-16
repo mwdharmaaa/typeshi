@@ -12,8 +12,8 @@ import {
 
 type Props = {
   credentials: AgentCredentials | null;
-  onSave: (credentials: AgentCredentials) => void;
-  onClear: () => void;
+  onSave: (credentials: AgentCredentials) => void | Promise<void>;
+  onClear: () => void | Promise<void>;
 };
 
 export function AgentSettingsForm({ credentials, onSave, onClear }: Props): ReactElement {
@@ -30,7 +30,7 @@ export function AgentSettingsForm({ credentials, onSave, onClear }: Props): Reac
       return;
     }
 
-    onSave(draftToCredentials(draft));
+    void onSave(draftToCredentials(draft));
   };
 
   return (
@@ -65,7 +65,7 @@ export function AgentSettingsForm({ credentials, onSave, onClear }: Props): Reac
         <button
           type="button"
           className="btn btn-ghost px-2 text-muted"
-          onClick={onClear}
+          onClick={() => void onClear()}
           disabled={!credentials}
         >
           Clear saved key

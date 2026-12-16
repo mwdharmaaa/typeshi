@@ -37,7 +37,7 @@ export function KeyField({ value, optional, onChange }: Props): ReactElement {
         </button>
       </div>
       <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
-        Stored in this browser and sent only to your local server with each prompt.
+        Stored on this device and sent only to your local server with each prompt.
         {optional ? ' This provider also accepts an empty key.' : ''}
       </p>
     </div>

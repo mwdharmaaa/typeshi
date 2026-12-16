@@ -10,21 +10,25 @@ import { useAgentChat } from '@/agent/use-agent-chat';
 import { useAgentCredentials } from '@/agent/use-agent-credentials';
 import { TopBar } from '@/components/TopBar';
 import { ExplorerPanel } from '@/explorer/ExplorerPanel';
+import { errorMessage } from '@/lib/format';
 import { ToastStack, useToasts } from '@/lib/toasts';
 import { StudioPane } from '@/studio/StudioPane';
 import type { PracticeSession } from '@/studio/typing/practice-session';
 import { TerminalPanel } from '@/terminal/TerminalPanel';
+import { useDesktopShell } from './use-desktop-shell';
 import { useLayout } from './use-layout';
 import { useWorkspace } from './use-workspace';
 import type { OpenFile } from './use-workspace';
 
 export function App(): ReactElement {
   const { toasts, notify, notifyError } = useToasts();
+  const desktop = useDesktopShell(notifyError);
   const workspace = useWorkspace(notifyError);
   const { layout, toggle, show, setTerminalHeight } = useLayout();
   const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
   const chat = useAgentChat(credentials);
 
+  const [workspaceEpoch, setWorkspaceEpoch] = useState(0);
   const [envAgentStatus, setEnvAgentStatus] = useState<AgentStatus | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [practice, setPractice] = useState<PracticeSession | null>(null);
@@ -32,7 +36,7 @@ export function App(): ReactElement {
   const [practiceSaving, setPracticeSaving] = useState(false);
 
   const agentStatus = statusFromCredentials(credentials) ?? envAgentStatus;
-  const { saveFile, open, refresh, createFile, deleteFile } = workspace;
+  const { saveFile, open, reset: resetWorkspace, refresh, createFile, deleteFile } = workspace;
 
   useEffect(() => {
     let cancelled = false;
@@ -132,19 +136,39 @@ export function App(): ReactElement {
   );
 
   const handleSaveAgent = useCallback(
-    (next: AgentCredentials) => {
-      saveCredentials(next);
-      setSettingsOpen(false);
-      notify(`Agent set to ${next.model}`);
+    async (next: AgentCredentials) => {
+      try {
+        await saveCredentials(next);
+        setSettingsOpen(false);
+        notify(`Agent set to ${next.model}`);
+      } catch (error) {
+        notifyError(errorMessage(error));
+      }
     },
-    [notify, saveCredentials],
+    [notify, notifyError, saveCredentials],
   );
 
-  const handleClearAgent = useCallback(() => {
-    clearCredentials();
-    setSettingsOpen(false);
-    notify('Saved agent key cleared');
-  }, [clearCredentials, notify]);
+  const handleClearAgent = useCallback(async () => {
+    try {
+      await clearCredentials();
+      setSettingsOpen(false);
+      notify('Saved agent key cleared');
+    } catch (error) {
+      notifyError(errorMessage(error));
+    }
+  }, [clearCredentials, notify, notifyError]);
+
+  const handleSwitchWorkspace = useCallback(async () => {
+    const changed = await desktop.chooseWorkspace();
+    if (!changed) return;
+
+    resetWorkspace();
+    await refresh();
+    setPractice(null);
+    setPracticeSaved(false);
+    setWorkspaceEpoch((current) => current + 1);
+    notify('Workspace switched');
+  }, [desktop.chooseWorkspace, notify, refresh, resetWorkspace]);
 
   const startTerminalResize = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -175,11 +199,19 @@ export function App(): ReactElement {
         layout={layout}
         onTogglePanel={toggle}
         onConfigureAgent={() => setSettingsOpen(true)}
+        desktop={desktop.bridge !== null}
+        windowMaximized={desktop.maximized}
+        onMinimizeWindow={desktop.minimizeWindow}
+        onToggleMaximizeWindow={desktop.toggleMaximizeWindow}
+        onCloseWindow={desktop.closeWindow}
+        onSwitchWorkspace={() => void handleSwitchWorkspace()}
+        onRevealWorkspace={desktop.revealWorkspace}
       />
 
       <div className="flex min-h-0 flex-1">
         {layout.explorer ? (
           <ExplorerPanel
+            key={workspaceEpoch}
             tree={workspace.tree}
             loading={workspace.loading}
             activePath={workspace.activePath}
@@ -224,6 +256,7 @@ export function App(): ReactElement {
           ) : null}
 
           <TerminalPanel
+            key={workspaceEpoch}
             visible={layout.terminal}
             height={layout.terminalHeight}
             onClose={() => toggle('terminal')}
@@ -245,6 +278,7 @@ export function App(): ReactElement {
       <ToastStack toasts={toasts} />
 
       <AgentSettings
+        key={credentials ? `${credentials.provider}:${credentials.baseUrl}:${credentials.model}` : 'no-credentials'}
         open={settingsOpen}
         credentials={credentials}
         onClose={() => setSettingsOpen(false)}

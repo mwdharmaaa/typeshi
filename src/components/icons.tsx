@@ -208,3 +208,44 @@ export function StopIcon(props: IconProps): ReactNode {
     </Glyph>
   );
 }
+
+export function RevealIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M4.2 11.8l7.6-7.6M5.6 4.2h6.2v6.2" />
+    </Glyph>
+  );
+}
+
+export function WindowMinimizeIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M3.2 8h9.6" />
+    </Glyph>
+  );
+}
+
+export function WindowMaximizeIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <rect x="3.4" y="3.4" width="9.2" height="9.2" rx="1.2" />
+    </Glyph>
+  );
+}
+
+export function WindowRestoreIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <rect x="3" y="5.2" width="7.8" height="7.8" rx="1.2" />
+      <path d="M5.4 5.2V4.2A1.2 1.2 0 0 1 6.6 3h5.2A1.2 1.2 0 0 1 13 4.2v5.2a1.2 1.2 0 0 1-1.2 1.2h-1" />
+    </Glyph>
+  );
+}
+
+export function WindowCloseIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" />
+    </Glyph>
+  );
+}

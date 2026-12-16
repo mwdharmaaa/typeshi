@@ -8,8 +8,8 @@ type Props = {
   open: boolean;
   credentials: AgentCredentials | null;
   onClose: () => void;
-  onSave: (credentials: AgentCredentials) => void;
-  onClear: () => void;
+  onSave: (credentials: AgentCredentials) => void | Promise<void>;
+  onClear: () => void | Promise<void>;
 };
 
 export function AgentSettings(props: Props): ReactElement | null {

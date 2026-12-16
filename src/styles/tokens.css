@@ -224,3 +224,40 @@
     background: var(--color-chip);
   }
 }
+
+.typeshi-titlebar {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.typeshi-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@layer components {
+  .window-btn {
+    display: grid;
+    height: 30px;
+    width: 36px;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--color-soft);
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .window-btn:hover {
+    background: var(--color-chip);
+    color: var(--color-ink);
+  }
+
+  .window-btn:active {
+    background: var(--color-chip-strong);
+  }
+
+  .window-btn-close:hover {
+    background: #2a1414;
+    color: var(--color-danger);
+  }
+}

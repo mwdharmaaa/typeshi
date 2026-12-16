@@ -12,6 +12,7 @@ export type WorkspaceApi = {
   activeFile: OpenFile | null;
   loading: boolean;
   openingPath: string | null;
+  reset: () => void;
   refresh: () => Promise<void>;
   open: (path: string) => Promise<boolean>;
   close: (path: string) => void;
@@ -26,6 +27,14 @@ export function useWorkspace(onError: (message: string) => void): WorkspaceApi {
   const [activePath, setActivePath] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [openingPath, setOpeningPath] = useState<string | null>(null);
+
+  const reset = useCallback(() => {
+    setFiles([]);
+    setActivePath(null);
+    setTree(null);
+    setOpeningPath(null);
+    setLoading(true);
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -140,6 +149,7 @@ export function useWorkspace(onError: (message: string) => void): WorkspaceApi {
     activeFile,
     loading,
     openingPath,
+    reset,
     refresh,
     open,
     close,

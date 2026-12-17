@@ -18,8 +18,9 @@ Typeshi is a standalone Electron desktop app for Linux that packages the Typealo
 - Agent panel that streams replies, parses fenced code into cards, and offers Practice, Save file, and Copy per card.
 - Real interactive terminal over a WebSocket-backed PTY rooted at the active workspace, with resize, clear, and restart.
 - Collapsible explorer, agent, and terminal panels. Panel layout and terminal height persist in local storage.
-- Agent settings dialog with presets for DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral, xAI, Together, Ollama, and any custom OpenAI-compatible endpoint.
+- Agent settings dialog with presets for DeepSeek, OpenCode Go, OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral, xAI, Together, Ollama, and any custom OpenAI-compatible endpoint.
 - DeepSeek selected by default with clickable `deepseek-flash` and `deepseek-v4-pro` model chips at `https://api.deepseek.com`.
+- OpenCode Go preset at `https://opencode.ai/zen/go/v1` with the verified `deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1214) model suggestion and the mandatory `x-opencode-session` request header.
 - Offline demo agent so the studio works without an API key.
 
 ## Desktop architecture

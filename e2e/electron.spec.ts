@@ -6,15 +6,32 @@ import type { ElectronApplication, Page } from '@playwright/test';
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
 const SHOTS_DIR = path.join(PROJECT_ROOT, 'docs', 'preview', 'screenshots');
+const EVIDENCE_DIR = path.join(PROJECT_ROOT, 'test-results', 'evidence');
 const FIXTURE = path.join(PROJECT_ROOT, 'e2e', 'workspace', 'snippets', 'fizzbuzz.ts');
 
 async function shot(page: Page, name: string): Promise<void> {
+  const stem = name.replace(/\.(?:jpe?g|png)$/i, '');
   await page.screenshot({
-    path: path.join(SHOTS_DIR, name),
+    path: path.join(SHOTS_DIR, `${stem}.jpg`),
     type: 'jpeg',
     quality: 80,
     animations: 'disabled',
   });
+  await page.screenshot({
+    path: path.join(EVIDENCE_DIR, `${stem}.png`),
+    type: 'png',
+    animations: 'disabled',
+  });
+}
+
+async function waitTerminalReady(page: Page): Promise<void> {
+  await expect(
+    page.locator('section[aria-label="Terminal"]').getByText('ready', { exact: true }),
+  ).toBeVisible();
+}
+
+async function waitToastsClear(page: Page): Promise<void> {
+  await expect(page.getByRole('status')).toHaveCount(0);
 }
 
 function childEnv(userDataDir: string): Record<string, string> {
@@ -31,6 +48,7 @@ function childEnv(userDataDir: string): Record<string, string> {
 
 test('desktop studio flow across panels, vault, workspace switching, and window controls', async () => {
   await mkdir(SHOTS_DIR, { recursive: true });
+  await mkdir(EVIDENCE_DIR, { recursive: true });
 
   const scratch = await mkdtemp(path.join(tmpdir(), 'typeshi-e2e-'));
   const workspaceDir = path.join(scratch, 'workspace');
@@ -128,10 +146,12 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     expect(await streamed.finished()).toBeNull();
     await expect(page.getByText('src/use-debounce.ts').first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Save file' })).toBeVisible();
+    await waitToastsClear(page);
     await shot(page, '05-agent-reply.jpg');
 
     await page.getByRole('button', { name: 'Save file' }).click();
     await expect(page.getByText('Saved src/use-debounce.ts')).toBeVisible();
+    await waitToastsClear(page);
 
     await page.keyboard.press('Control+b');
     await page.keyboard.press('Control+Shift+a');
@@ -192,6 +212,7 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await page.getByRole('button', { name: 'Save agent' }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('header').getByText('deepseek-v4-pro')).toBeVisible();
+    await shot(page, '10-agent-saved.jpg');
 
     const localState = await page.evaluate(() => {
       const values: string[] = [];
@@ -231,11 +252,20 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('header').getByText('demo agent')).toBeVisible();
     await expect.poll(async () => stat(vaultPath).then(() => true, () => false)).toBe(false);
+    await waitToastsClear(page);
 
+    await waitTerminalReady(page);
     await page.locator('.xterm').click();
     await page.keyboard.type('echo typeshi-ok');
     await page.keyboard.press('Enter');
-    await expect(page.locator('.xterm-rows')).toContainText('typeshi-ok');
+    await expect
+      .poll(async () =>
+        page.locator('.xterm-rows').evaluate((element) => {
+          const text = element.textContent ?? '';
+          return text.split('typeshi-ok').length - 1;
+        }),
+      )
+      .toBeGreaterThanOrEqual(2);
 
     await app.evaluate(({ dialog }, target) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [target] });
@@ -265,12 +295,14 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     expect(persisted.workspace).toBe(secondWorkspaceDir);
     expect(Number.isInteger(persisted.port) && persisted.port > 0).toBe(true);
 
+    await waitTerminalReady(page);
     await page.locator('.xterm').click();
     await page.keyboard.press('Control+u');
     await page.keyboard.type('printf "cwd-%s\\n" "$(basename "$PWD")"');
     await page.keyboard.press('Enter');
     await expect(page.locator('.xterm-rows')).toContainText('cwd-second-workspace');
-    await shot(page, '10-workspace-switched.jpg');
+    await waitToastsClear(page);
+    await shot(page, '11-workspace-switched.jpg');
 
     await page.getByRole('button', { name: 'Maximize window' }).click();
 

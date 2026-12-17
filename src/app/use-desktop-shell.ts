@@ -9,7 +9,7 @@ export type DesktopShell = {
   toggleMaximizeWindow: () => void;
   closeWindow: () => void;
   chooseWorkspace: () => Promise<boolean>;
-  revealWorkspace: () => Promise<void>;
+  revealWorkspace: () => void;
 };
 
 export function useDesktopShell(onError: (message: string) => void): DesktopShell {

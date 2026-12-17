@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseAnthropicPayload } from '../server/agent/providers/anthropic.ts';
 import { parseGeminiPayload } from '../server/agent/providers/gemini.ts';
-import { parseOpenAiPayload } from '../server/agent/providers/openai.ts';
+import {
+  buildOpenAiHeaders,
+  isOpenCodeGateway,
+  parseOpenAiPayload,
+} from '../server/agent/providers/openai.ts';
 import { readSseData } from '../server/agent/providers/sse.ts';
 
 test('openai deltas are extracted and control frames ignored', () => {
@@ -19,6 +23,36 @@ test('openai provider errors surface their message', () => {
   assert.throws(
     () => parseOpenAiPayload(JSON.stringify({ error: { message: 'bad key' } })),
     /bad key/,
+  );
+});
+
+test('opencode gateway requests carry the mandatory session header', () => {
+  assert.equal(isOpenCodeGateway('https://opencode.ai/zen/go/v1'), true);
+  assert.equal(isOpenCodeGateway('https://opencode.ai/inference/go/openai/v1'), true);
+  assert.equal(isOpenCodeGateway('https://api.deepseek.com'), false);
+  assert.equal(isOpenCodeGateway('not-a-url'), false);
+
+  assert.deepEqual(
+    buildOpenAiHeaders(
+      { baseUrl: 'https://opencode.ai/zen/go/v1', apiKey: 'oc_sk_test' },
+      'typeshi-test-session',
+    ),
+    {
+      'content-type': 'application/json',
+      authorization: 'Bearer oc_sk_test',
+      'x-opencode-session': 'typeshi-test-session',
+    },
+  );
+  assert.deepEqual(
+    buildOpenAiHeaders({ baseUrl: 'https://api.deepseek.com', apiKey: 'sk-test' }, 'unused'),
+    {
+      'content-type': 'application/json',
+      authorization: 'Bearer sk-test',
+    },
+  );
+  assert.deepEqual(
+    buildOpenAiHeaders({ baseUrl: 'http://127.0.0.1:11434/v1', apiKey: null }, 'unused'),
+    { 'content-type': 'application/json' },
   );
 });
 

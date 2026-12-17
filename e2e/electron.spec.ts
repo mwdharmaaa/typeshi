@@ -199,6 +199,15 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await expect(page.getByLabel('Provider')).toHaveValue('deepseek');
     await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-flash');
     const modelChoices = page.getByRole('group', { name: 'Model suggestions' });
+    await page.getByLabel('Provider').selectOption('opencode-go');
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-v4.1-flash');
+    await expect(page.getByLabel('Base URL')).toHaveValue('https://opencode.ai/zen/go/v1');
+    await expect(
+      modelChoices.getByRole('button', { name: 'deepseek-v4.1-flash', exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await page.getByLabel('Provider').selectOption('deepseek');
+    await expect(page.getByLabel('Model', { exact: true })).toHaveValue('deepseek-flash');
+    await expect(page.getByLabel('Base URL')).toHaveValue('https://api.deepseek.com');
     await expect(
       modelChoices.getByRole('button', { name: 'deepseek-flash', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');

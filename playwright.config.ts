@@ -8,7 +8,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: [['list']],
-  outputDir: 'test-results',
+  outputDir: 'test-results/artifacts',
   use: {
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

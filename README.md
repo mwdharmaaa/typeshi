@@ -141,7 +141,7 @@ Completing a session writes the exact source back to the active workspace file t
 `./test.sh` enforces the local 50 percent free-capacity resource budget before starting containers:
 
 1. Removes stale containers whose names start with `typeshi-`.
-2. Builds the `node:22-bookworm-slim` toolchain stage with `npm ci --ignore-scripts` and explicit Electron binary install.
+2. Builds the cached `node:22-bookworm-slim` runtime base with Electron and Xvfb libraries, then installs frozen dependencies with `npm ci --ignore-scripts` and the explicit Electron binary install.
 3. Runs `npm run typecheck` and `npm test` in a network-disabled container as the host user.
 4. Rebuilds `node-pty` against the Electron 45 ABI in the test stage.
 5. Runs Playwright `_electron.launch` under `xvfb-run` at 1920x1080 with `--no-sandbox`.
@@ -163,10 +163,11 @@ Screenshots are written to `docs/preview/screenshots/` and catalogued in [docs/p
 
 `Dockerfile` is a multi-stage BuildKit pipeline:
 
+- `runtime`: the cached `node:22-bookworm-slim` base that installs the compiler toolchain, Electron and Xvfb runtime libraries, `dpkg`, and `fakeroot` once so source changes reuse the layer.
 - `deps`: installs frozen dependencies with `npm ci --ignore-scripts`, then explicitly runs `node node_modules/electron/install.js` and builds `node-pty`.
 - `build`: copies only source inputs and runs `npm run build` (typecheck, Vite renderer build, esbuild main and preload bundles).
-- `test`: adds xvfb, Electron runtime libraries, and rebuilds `node-pty` for Electron.
-- `package`: adds `dpkg` and `fakeroot`, runs `@electron/packager` with pruning and without asar for native module reliability, then builds the Debian package with `electron-installer-debian`.
+- `test`: rebuilds `node-pty` for Electron and runs the Playwright suite under Xvfb.
+- `package`: copies packaging scripts, rebuilds `node-pty`, runs `@electron/packager` with pruning and without asar for native module reliability, then builds the Debian package with `electron-installer-debian`.
 - `export`: a `scratch` stage that outputs `output/deb/typeshi_1.0.0_amd64.deb` through `docker build --output type=local`.
 
 ## Project layout

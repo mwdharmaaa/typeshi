@@ -2,6 +2,7 @@ import type { AgentPresetId } from './agent-presets.ts';
 
 export const MODEL_SUGGESTIONS: Record<AgentPresetId, string[]> = {
   deepseek: ['deepseek-flash', 'deepseek-v4-pro'],
+  'opencode-go': ['deepseek-v4.1-flash'],
   openai: [
     'gpt-6.3-astra',
     'gpt-6.2-sol',

@@ -19,6 +19,31 @@ test('deepseek preset uses the canonical api endpoint and current v4 models', ()
   assert.equal(preset.modelSuggestions.includes('deepseek-reasoner'), false);
 });
 
+test('opencode-go preset routes DeepSeek V4.1 Flash through the Go gateway', () => {
+  const preset = presetById('opencode-go');
+
+  assert.equal(preset.label, 'OpenCode Go');
+  assert.equal(preset.protocol, 'openai');
+  assert.equal(preset.baseUrl, 'https://opencode.ai/zen/go/v1');
+  assert.deepEqual(preset.modelSuggestions, ['deepseek-v4.1-flash']);
+  assert.equal(preset.modelExample, 'deepseek-v4.1-flash');
+
+  for (const baseUrl of [
+    'https://opencode.ai/zen/go/v1',
+    'https://opencode.ai/inference/go/openai/v1',
+  ]) {
+    assert.equal(
+      findPresetId({
+        provider: 'openai',
+        baseUrl,
+        model: 'deepseek-v4.1-flash',
+        apiKey: 'oc_sk_test',
+      }),
+      'opencode-go',
+    );
+  }
+});
+
 test('deepseek is first and legacy v1 base url still resolves to its preset', () => {
   assert.equal(AGENT_PRESETS[0].id, 'deepseek');
   assert.equal(

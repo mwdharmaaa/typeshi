@@ -8,6 +8,7 @@ export type AgentPresetId =
   | 'openrouter'
   | 'groq'
   | 'deepseek'
+  | 'opencode-go'
   | 'mistral'
   | 'xai'
   | 'together'
@@ -36,6 +37,16 @@ export const AGENT_PRESETS: AgentPreset[] = [
     modelExample: MODEL_SUGGESTIONS.deepseek[0],
     modelSuggestions: MODEL_SUGGESTIONS.deepseek,
     hint: 'DeepSeek V4.1 Flash and V4 Pro via the OpenAI-compatible API.',
+  },
+  {
+    id: 'opencode-go',
+    label: 'OpenCode Go',
+    protocol: 'openai',
+    baseUrl: 'https://opencode.ai/zen/go/v1',
+    baseUrlAliases: ['https://opencode.ai/inference/go/openai/v1'],
+    modelExample: MODEL_SUGGESTIONS['opencode-go'][0],
+    modelSuggestions: MODEL_SUGGESTIONS['opencode-go'],
+    hint: 'OpenCode Go subscription gateway for DeepSeek V4.1 Flash 1214.',
   },
   {
     id: 'openai',

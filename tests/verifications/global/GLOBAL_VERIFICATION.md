@@ -2,20 +2,21 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-17T09:13:43.000Z
+- Generated: 2026-12-17T11:07:55.000Z
 - Project: typeshi
-- Verified packages: 1
+- Verified packages: 2
 - Open gaps: 0
 
 ## Executive Result
 
-The Typeshi desktop task package is sealed at 100/100 with 11 reviewed Electron screenshots, and no open verification gaps remain.
+Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, and a live DeepSeek V4.1 Flash 1214 reply. No open verification gaps remain.
 
 ## Verified Packages
 
 | Scope | Package | Revision | Status | Score | Screenshots |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | task | `tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001` | 1 | VERIFIED | 100/100 | 11 |
+| task | `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 
 ## Verified Pages and Features
 
@@ -32,6 +33,8 @@ The Typeshi desktop task package is sealed at 100/100 with 11 reviewed Electron 
 | / | agent-settings | studio-agent-settings-dialog | 100/100 | [studio-agent-settings-dialog](#studio-agent-settings-dialog) |
 | / | agent-settings | studio-agent-settings-saved | 100/100 | [studio-agent-settings-saved](#studio-agent-settings-saved) |
 | / | workspace | studio-workspace-switched | 100/100 | [studio-workspace-switched](#studio-workspace-switched) |
+| / | agent-settings | studio-opencode-go-settings | 100/100 | [studio-opencode-go-settings](#studio-opencode-go-settings) |
+| / | agent | studio-opencode-go-live | 100/100 | [studio-opencode-go-live](#studio-opencode-go-live) |
 
 ## Global Evidence Gallery
 
@@ -178,6 +181,32 @@ The Typeshi desktop task package is sealed at 100/100 with 11 reviewed Electron 
 - Screenshot path: `screenshots/studio/workspace/switched.png`
 - SHA-256: `0d209a96ea5536a808d875b385d4b0a39eb1791ce56682ac7d7acf2541cae7dd`
 
+### studio-opencode-go-settings
+
+![OpenCode Go settings preset](screenshots/studio/agent-settings/opencode-go.png)
+
+- Scope: `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent-settings (modal)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent-settings/opencode-go.png`
+- SHA-256: `105bdbc7c500f1ea94a992341f39db8b8dc242d247aaf465a38adb2e09ab28a2`
+
+### studio-opencode-go-live
+
+![Live DeepSeek V4.1 Flash reply](screenshots/studio/agent/opencode-go-live.png)
+
+- Scope: `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent (success)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/opencode-go-live.png`
+- SHA-256: `47b883ca460d796ea668e9b6bccade529834f13f7c570300f4a780507c9cac7c`
+
 ## Gaps
 
 - None.
@@ -186,5 +215,5 @@ The Typeshi desktop task package is sealed at 100/100 with 11 reviewed Electron 
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 11 copied into `global/screenshots/`.
-- Package seal: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`
+- Verified screenshots: 13 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`

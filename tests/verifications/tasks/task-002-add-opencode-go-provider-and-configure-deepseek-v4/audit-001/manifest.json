@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-002",
+    "title": "Add OpenCode Go provider and configure DeepSeek V4.1 Flash 1214",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "opencode-go-gateway",
+        "priority": "must",
+        "statement": "Typeshi adds an OpenCode Go preset that routes DeepSeek V4.1 Flash 1214 through https://opencode.ai/zen/go/v1 with the mandatory x-opencode-session header."
+      },
+      {
+        "id": "live-model-usage",
+        "priority": "must",
+        "statement": "The configured desktop vault decrypts and the live Agent streams a code card reply from deepseek-v4.1-flash without provider errors."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task002-r1-20261217",
+    "screenshots": 2,
+    "generatedAt": 1797505675000,
+    "markdownSha256": "8e0cfe1123c3801ff48593278f94530e6d706cfa318b97fca45ad00696e0cc19",
+    "pdfSha256": "c022c5fbd62ba0b017a108d61d695a0756f2bb45a3624f0395d81890a433cb9b",
+    "seal": "7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259",
+    "packagePath": "tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task002-r1-20261217",
+      "screenshots": 2,
+      "generatedAt": "2026-12-17T11:07:55.000Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-opencode-go-settings",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:42863/",
+      "label": "OpenCode Go settings preset",
+      "expected": "Agent settings shows the OpenCode Go preset with deepseek-v4.1-flash, https://opencode.ai/zen/go/v1, and a masked key.",
+      "feature": "agent-settings",
+      "kind": "modal",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent-settings/opencode-go.png",
+      "sha256": "105bdbc7c500f1ea94a992341f39db8b8dc242d247aaf465a38adb2e09ab28a2",
+      "auditType": "task",
+      "auditId": "task-002"
+    },
+    {
+      "id": "studio-opencode-go-live",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:42863/",
+      "label": "Live DeepSeek V4.1 Flash reply",
+      "expected": "A live chat request routes through OpenCode Go with deepseek-v4.1-flash and renders a code card without errors.",
+      "feature": "agent",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/opencode-go-live.png",
+      "sha256": "47b883ca460d796ea668e9b6bccade529834f13f7c570300f4a780507c9cac7c",
+      "auditType": "task",
+      "auditId": "task-002"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1:42863/",
+    "runId": "typeshi-task002-r1-20261217",
+    "gitCommit": "a35e4b184431c01f08e764796389c45a6036876b",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-17T09:13:43.000Z",
-  "verifiedPackages": 1,
+  "generatedAt": "2026-12-17T11:07:55.000Z",
+  "verifiedPackages": 2,
   "openGaps": 0,
   "packages": [
     {
@@ -21,6 +21,20 @@
       "markdown": "../tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.pdf",
       "seal": "26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9"
+    },
+    {
+      "scope": "task",
+      "id": "task-002",
+      "title": "Add OpenCode Go provider and configure DeepSeek V4.1 Flash 1214",
+      "packagePath": "tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 2,
+      "manifest": "../tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/manifest.json",
+      "markdown": "../tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.pdf",
+      "seal": "7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259"
     }
   ],
   "screenshots": [
@@ -119,6 +133,24 @@
       "feature": "workspace",
       "relativePath": "screenshots/studio/workspace/switched.png",
       "sha256": "0d209a96ea5536a808d875b385d4b0a39eb1791ce56682ac7d7acf2541cae7dd",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-opencode-go-settings",
+      "feature": "agent-settings",
+      "relativePath": "screenshots/studio/agent-settings/opencode-go.png",
+      "sha256": "105bdbc7c500f1ea94a992341f39db8b8dc242d247aaf465a38adb2e09ab28a2",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-opencode-go-live",
+      "feature": "agent",
+      "relativePath": "screenshots/studio/agent/opencode-go-live.png",
+      "sha256": "47b883ca460d796ea668e9b6bccade529834f13f7c570300f4a780507c9cac7c",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

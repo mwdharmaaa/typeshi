@@ -1,0 +1,24 @@
+# Typeshi Verification Evidence
+
+Project-local sealed verification evidence for Typeshi. Every scoped package contains reviewed screenshots, a Markdown report, a rendered PDF, revision history, and a hash-bound manifest seal.
+
+## Current status
+
+- Verified packages: 1
+- Minimum score: 100/100
+- Open gaps: 0
+
+## Packages
+
+| Scope | Package | Status | Score |
+| :--- | :--- | :--- | :--- |
+| task-001 | `tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001` | verified | 100/100 |
+
+## Reproduce the evidence
+
+```bash
+./test.sh
+node <skill-dir>/scripts/audit-verification-packages.mjs .
+```
+
+The audit must report `ok: true` with zero issues before this evidence is treated as verified.

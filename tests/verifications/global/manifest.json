@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "status": "verified",
+  "score": 100,
+  "minimumScore": 100,
+  "generatedAt": "2026-12-17T09:13:43.000Z",
+  "verifiedPackages": 1,
+  "openGaps": 0,
+  "packages": [
+    {
+      "scope": "task",
+      "id": "task-001",
+      "title": "Build Typeshi desktop app from the Typealong typing studio",
+      "packagePath": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 11,
+      "manifest": "../tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/manifest.json",
+      "markdown": "../tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.pdf",
+      "seal": "26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "studio-shell-landing",
+      "feature": "shell",
+      "relativePath": "screenshots/studio/shell/landing.png",
+      "sha256": "7c312221a138081ba73a2772c7c98a074c6b1a9d4d19b432967870ae43c141fa",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-viewer-file-view",
+      "feature": "viewer",
+      "relativePath": "screenshots/studio/viewer/file-view.png",
+      "sha256": "076183273906fb166e00bc10fa75962572fdf9bbc7ae1e8110731b42745f2332",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-practice-ready",
+      "feature": "practice",
+      "relativePath": "screenshots/studio/practice/ready.png",
+      "sha256": "710de20257a4902a3e08bae279d1a8358cfb44c9da7a029880ea62dba2c63dc1",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-practice-complete",
+      "feature": "practice",
+      "relativePath": "screenshots/studio/practice/complete.png",
+      "sha256": "5bbf21934aca03e48ba5fd324af389fa2fc0a2db835de39a442d1aeee0516efc",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-reply",
+      "feature": "agent",
+      "relativePath": "screenshots/studio/agent/reply.png",
+      "sha256": "eda57273ebd8fb915a407642862c8695499b374cbb7381c20cb6245f0bcf846f",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-layout-focus-mode",
+      "feature": "layout",
+      "relativePath": "screenshots/studio/layout/focus-mode.png",
+      "sha256": "f998dd616f57e23e15c15eda691b49824a2844c1ed89193b75e7ad3e4a634d29",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-layout-file-only",
+      "feature": "layout",
+      "relativePath": "screenshots/studio/layout/file-only.png",
+      "sha256": "339d2f1186ff4a9f7f95e2d29896451be283a3b0834f86ded8082e45c1ec502b",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-layout-restored",
+      "feature": "layout",
+      "relativePath": "screenshots/studio/layout/restored.png",
+      "sha256": "b80756ee714c955ec22598012ea9bae806f94b53360f4db698a9550a150353ec",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-settings-dialog",
+      "feature": "agent-settings",
+      "relativePath": "screenshots/studio/agent-settings/dialog.png",
+      "sha256": "61376f7d0a42e02e5e1be89fa44763578aa223136a14f040adbfe3aab6c4309d",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-settings-saved",
+      "feature": "agent-settings",
+      "relativePath": "screenshots/studio/agent-settings/saved.png",
+      "sha256": "900e94df3657097a08d536df908f86f641b6e6bbc36b6e606c423bdc4d3a0909",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-workspace-switched",
+      "feature": "workspace",
+      "relativePath": "screenshots/studio/workspace/switched.png",
+      "sha256": "0d209a96ea5536a808d875b385d4b0a39eb1791ce56682ac7d7acf2541cae7dd",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    }
+  ],
+  "gaps": []
+}

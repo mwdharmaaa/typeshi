@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-001",
+    "title": "Build Typeshi desktop app from the Typealong typing studio",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "desktop-shell",
+        "priority": "must",
+        "statement": "The frameless desktop shell, title bar, workspace switcher, window controls, and three panels render correctly."
+      },
+      {
+        "id": "typing-studio",
+        "priority": "must",
+        "statement": "File viewing, practice start, practice completion, and save-back feedback render correctly."
+      },
+      {
+        "id": "agent-flow",
+        "priority": "must",
+        "statement": "Offline demo agent replies stream into code cards, and agent settings persist the selected DeepSeek model."
+      },
+      {
+        "id": "workspace-terminal",
+        "priority": "must",
+        "statement": "Panel toggles, layout persistence, terminal readiness, and workspace switching follow the active folder."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task001-r1-20261217",
+    "screenshots": 11,
+    "generatedAt": 1797498823000,
+    "markdownSha256": "520d1ca467822dc7b75be4aae152e40a1c3a5da75b1cd48716af7be720037056",
+    "pdfSha256": "2dcdff104ba95d7ad5426a9b6cd555b0ca1ba17bf7929b2d9e9e6e3aae4cbaad",
+    "seal": "26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9",
+    "packagePath": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task001-r1-20261217",
+      "screenshots": 11,
+      "generatedAt": "2026-12-17T09:13:43.000Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-shell-landing",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Typeshi desktop landing",
+      "expected": "Typeshi title bar, workspace switcher, window controls, and all three panels are visible.",
+      "feature": "shell",
+      "kind": "overview",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/shell/landing.png",
+      "sha256": "7c312221a138081ba73a2772c7c98a074c6b1a9d4d19b432967870ae43c141fa",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-viewer-file-view",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "File viewer",
+      "expected": "snippets/fizzbuzz.ts opens in the tokenized viewer with Copy and Practice actions.",
+      "feature": "viewer",
+      "kind": "default",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/viewer/file-view.png",
+      "sha256": "076183273906fb166e00bc10fa75962572fdf9bbc7ae1e8110731b42745f2332",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-practice-ready",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Practice ready",
+      "expected": "Practice mode opens with the caret at the first character and live WPM, accuracy, and error counters.",
+      "feature": "practice",
+      "kind": "default",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/practice/ready.png",
+      "sha256": "710de20257a4902a3e08bae279d1a8358cfb44c9da7a029880ea62dba2c63dc1",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-practice-complete",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Practice complete",
+      "expected": "Completing the file shows File reproduced feedback, accuracy stats, and Saved to snippets/fizzbuzz.ts.",
+      "feature": "practice",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/practice/complete.png",
+      "sha256": "5bbf21934aca03e48ba5fd324af389fa2fc0a2db835de39a442d1aeee0516efc",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-agent-reply",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Demo agent reply",
+      "expected": "The offline demo agent streams a reply parsed into a code card with file path and Save file and Practice actions.",
+      "feature": "agent",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/reply.png",
+      "sha256": "eda57273ebd8fb915a407642862c8695499b374cbb7381c20cb6245f0bcf846f",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-layout-focus-mode",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Focus mode layout",
+      "expected": "Explorer and Agent panels hide while the file viewer and terminal stay open.",
+      "feature": "layout",
+      "kind": "state",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/layout/focus-mode.png",
+      "sha256": "f998dd616f57e23e15c15eda691b49824a2844c1ed89193b75e7ad3e4a634d29",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-layout-file-only",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "File only layout",
+      "expected": "All three panels hide and the code viewer fills the canvas.",
+      "feature": "layout",
+      "kind": "state",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/layout/file-only.png",
+      "sha256": "339d2f1186ff4a9f7f95e2d29896451be283a3b0834f86ded8082e45c1ec502b",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-layout-restored",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Restored layout",
+      "expected": "After reload all three panels are restored from persisted local storage and the saved src/use-debounce.ts file appears in the Explorer.",
+      "feature": "layout",
+      "kind": "state",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/layout/restored.png",
+      "sha256": "b80756ee714c955ec22598012ea9bae806f94b53360f4db698a9550a150353ec",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-agent-settings-dialog",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Agent settings dialog",
+      "expected": "The Agent settings dialog defaults to DeepSeek with clickable model chips, base URL, and a masked API key.",
+      "feature": "agent-settings",
+      "kind": "modal",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent-settings/dialog.png",
+      "sha256": "61376f7d0a42e02e5e1be89fa44763578aa223136a14f040adbfe3aab6c4309d",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-agent-settings-saved",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Agent settings saved",
+      "expected": "Saving closes the dialog, updates the header and agent status to deepseek-v4-pro, and shows a confirmation toast.",
+      "feature": "agent-settings",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent-settings/saved.png",
+      "sha256": "900e94df3657097a08d536df908f86f641b6e6bbc36b6e606c423bdc4d3a0909",
+      "auditType": "task",
+      "auditId": "task-001"
+    },
+    {
+      "id": "studio-workspace-switched",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1:<ephemeral-port>/",
+      "label": "Workspace switched",
+      "expected": "The second workspace shows hello.py in the Explorer and title bar, and the terminal working directory follows the new folder.",
+      "feature": "workspace",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/workspace/switched.png",
+      "sha256": "0d209a96ea5536a808d875b385d4b0a39eb1791ce56682ac7d7acf2541cae7dd",
+      "auditType": "task",
+      "auditId": "task-001"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1:<ephemeral-port>/",
+    "runId": "typeshi-task001-r1-20261217",
+    "gitCommit": "3db7b3e34633658b1daef57c9225ff10b8fb6ba2",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

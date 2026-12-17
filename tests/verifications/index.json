@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "generatedAt": "2026-12-17T09:13:43.000Z",
+  "packages": [
+    {
+      "scope": "task",
+      "id": "task-001",
+      "title": "Build Typeshi desktop app from the Typealong typing studio",
+      "packagePath": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task001-r1-20261217",
+      "screenshots": 11,
+      "manifest": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/manifest.json",
+      "markdown": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001/VERIFICATION.pdf"
+    }
+  ],
+  "global": {
+    "status": "verified",
+    "score": 100,
+    "markdown": "global/GLOBAL_VERIFICATION.md",
+    "pdf": "global/GLOBAL_VERIFICATION.pdf",
+    "manifest": "global/manifest.json"
+  },
+  "gaps": []
+}

@@ -8,10 +8,15 @@ type Props = {
   code: string;
   language: string;
   state: TypingState;
-  flash: boolean;
   onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => void;
   onPaste: () => void;
 };
+
+function errorGlyph(char: string): string {
+  if (char === '\n') return '↵';
+  if (char === '\t') return '⇥';
+  return char;
+}
 
 export function TypingSurface(props: Props): ReactElement {
   const lines = useMemo(
@@ -25,6 +30,10 @@ export function TypingSurface(props: Props): ReactElement {
   const activeLineIndex = lines.findIndex(
     (line) => cursor >= line.offset && cursor <= line.offset + line.chars.length,
   );
+  const lastTypedIndex = cursor - 1;
+  const cursorError =
+    lastTypedIndex >= 0 &&
+    props.state.typed[lastTypedIndex] !== props.state.target[lastTypedIndex];
 
   useEffect(() => {
     surfaceRef.current?.focus();
@@ -38,7 +47,7 @@ export function TypingSurface(props: Props): ReactElement {
     <div
       ref={surfaceRef}
       className="typing-surface code-text relative h-full overflow-auto bg-canvas px-4 py-4 outline-none scroll-thin"
-      data-error={props.flash}
+      data-error={cursorError}
       data-testid="typing-surface"
       role="textbox"
       aria-label="Typing practice surface"
@@ -69,15 +78,17 @@ export function TypingSurface(props: Props): ReactElement {
                 const position = line.offset + index;
                 const done = position < cursor;
                 const caret = position === cursor;
+                const typedChar = done ? (props.state.typed[position] ?? item.char) : item.char;
+                const wrong = done && typedChar !== item.char;
 
                 return (
                   <span
                     key={index}
                     className={`typing-char ${codeClass(item.type)} ${
                       done ? 'is-done' : 'is-pending'
-                    } ${caret ? 'typing-caret' : ''}`}
+                    } ${wrong ? 'is-error' : ''} ${caret ? 'typing-caret' : ''}`}
                   >
-                    {item.char}
+                    {wrong ? errorGlyph(typedChar) : typedChar}
                   </span>
                 );
               })}

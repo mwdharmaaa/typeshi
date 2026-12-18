@@ -10,7 +10,14 @@ export type TypingStats = {
 };
 
 export function computeTypingStats(state: TypingState, now: number): TypingStats {
-  const correct = Math.max(0, state.cursor - state.assisted);
+  const limit = Math.min(state.cursor, state.typed.length, state.target.length);
+  let matched = 0;
+
+  for (let index = 0; index < limit; index += 1) {
+    if (state.typed[index] === state.target[index]) matched += 1;
+  }
+
+  const correct = Math.max(0, matched - state.assisted);
   const keystrokes = correct + state.errors;
   const accuracy = keystrokes === 0 ? 100 : (correct / keystrokes) * 100;
   const progress =

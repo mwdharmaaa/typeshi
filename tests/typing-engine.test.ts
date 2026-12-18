@@ -66,7 +66,7 @@ test('a wrong final character still completes the target', () => {
 });
 
 test('backspace rewinds the cursor and removes the wrong character without erasing the error log', () => {
-  const typed = typeText(createTypingState('lets'), 'let');
+  const typed = typeText(createTypingState('letsx'), 'let');
   const wrong = reduceTyping(typed, { type: 'char', char: 'z', at: AT });
   const back = reduceTyping(wrong, { type: 'backspace' });
 
@@ -74,9 +74,9 @@ test('backspace rewinds the cursor and removes the wrong character without erasi
   assert.equal(back.typed, 'let');
   assert.equal(back.errors, 1);
 
-  const finished = typeText(back, 's');
-  assert.equal(finished.cursor, 4);
-  assert.equal(finished.typed, 'lets');
+  const finished = typeText(back, 'sx');
+  assert.equal(finished.cursor, 5);
+  assert.equal(finished.typed, 'letsx');
   assert.equal(finished.finishedAt, AT);
 });
 

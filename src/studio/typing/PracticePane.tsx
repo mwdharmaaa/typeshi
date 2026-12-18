@@ -51,7 +51,6 @@ export function PracticePane(props: Props): ReactElement {
             code={session.code}
             language={session.language}
             state={typing.state}
-            flash={typing.flash}
             onKeyDown={typing.handleKeyDown}
             onPaste={typing.handlePaste}
           />

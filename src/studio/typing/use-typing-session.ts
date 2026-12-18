@@ -8,7 +8,6 @@ import type { TypingState } from './typing-engine';
 export type TypingSessionApi = {
   state: TypingState;
   stats: TypingStats;
-  flash: boolean;
   pasteBlocked: boolean;
   autoIndent: boolean;
   setAutoIndent: (value: boolean) => void;
@@ -21,7 +20,6 @@ export function useTypingSession(target: string, onFinished: () => void): Typing
   const [state, setState] = useState<TypingState>(() => createTypingState(target));
   const [autoIndent, setAutoIndent] = useState(true);
   const [now, setNow] = useState(() => Date.now());
-  const [flash, setFlash] = useState(false);
   const [pasteBlocked, setPasteBlocked] = useState(false);
   const finishedRef = useRef(false);
 
@@ -35,13 +33,6 @@ export function useTypingSession(target: string, onFinished: () => void): Typing
     const timer = window.setInterval(() => setNow(Date.now()), 500);
     return () => window.clearInterval(timer);
   }, [state.startedAt, state.finishedAt]);
-
-  useEffect(() => {
-    if (state.errorSeq === 0) return;
-    setFlash(true);
-    const timer = window.setTimeout(() => setFlash(false), 190);
-    return () => window.clearTimeout(timer);
-  }, [state.errorSeq]);
 
   useEffect(() => {
     if (state.finishedAt === null || finishedRef.current) return;
@@ -96,7 +87,6 @@ export function useTypingSession(target: string, onFinished: () => void): Typing
   return {
     state,
     stats: computeTypingStats(state, now),
-    flash,
     pasteBlocked,
     autoIndent,
     setAutoIndent,

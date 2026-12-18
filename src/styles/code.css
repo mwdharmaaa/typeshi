@@ -60,6 +60,12 @@
   color: #666666;
 }
 
+.typing-char.is-error {
+  color: var(--color-danger);
+  background: rgba(249, 112, 102, 0.12);
+  border-radius: 2px;
+}
+
 .typing-char.is-space {
   white-space: pre;
 }
@@ -93,7 +99,6 @@
 
 .typing-surface[data-error='true'] .typing-caret::before {
   background: var(--color-danger);
-  animation: none;
   width: 3px;
 }
 

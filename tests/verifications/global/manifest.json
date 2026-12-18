@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-17T11:07:55.000Z",
-  "verifiedPackages": 2,
+  "generatedAt": "2026-12-18T22:51:03.779Z",
+  "verifiedPackages": 3,
   "openGaps": 0,
   "packages": [
     {
@@ -35,6 +35,20 @@
       "markdown": "../tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.pdf",
       "seal": "7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259"
+    },
+    {
+      "scope": "task",
+      "id": "task-005",
+      "title": "Allow mistakes in practice mode with blinking red error caret",
+      "packagePath": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 2,
+      "manifest": "../tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/manifest.json",
+      "markdown": "../tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.pdf",
+      "seal": "da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36"
     }
   ],
   "screenshots": [
@@ -151,6 +165,24 @@
       "feature": "agent",
       "relativePath": "screenshots/studio/agent/opencode-go-live.png",
       "sha256": "47b883ca460d796ea668e9b6bccade529834f13f7c570300f4a780507c9cac7c",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-practice-mistake-caret",
+      "feature": "practice",
+      "relativePath": "screenshots/studio/practice/mistake-caret.png",
+      "sha256": "d3d2c36dc12cde009210e3102f7495140a481380ed2bcd4d986f7f49f7b27b29",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-practice-mistake-continued",
+      "feature": "practice",
+      "relativePath": "screenshots/studio/practice/mistake-continued.png",
+      "sha256": "4ca820ac038d8801ae183f19256798f8de27f589f93e7c8198984968fc5fe7c5",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

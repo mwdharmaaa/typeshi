@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-005",
+    "title": "Allow mistakes in practice mode with blinking red error caret",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "mistake-tolerance",
+        "priority": "must",
+        "statement": "Practice mode accepts wrong characters and wrong Enter presses, advances the cursor, and keeps error and accuracy accounting valid."
+      },
+      {
+        "id": "error-caret",
+        "priority": "must",
+        "statement": "Wrong typed characters remain visible in danger red and the active text cursor blinks red after a mistake instead of blocking input."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task005-r1-20261219",
+    "screenshots": 2,
+    "generatedAt": 1797634263779,
+    "markdownSha256": "3dc3c999aa8db54b285a775b2a423412f24190fd6af7474449043ffebb7e40a1",
+    "pdfSha256": "580edd13f7511952ff0e0022852f05904386b68602831a3db504590002684bc9",
+    "seal": "da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36",
+    "packagePath": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task005-r1-20261219",
+      "screenshots": 2,
+      "generatedAt": "2026-12-18T22:51:03.779Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-practice-mistake-caret",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Practice mistake caret",
+      "expected": "A wrong character advances the cursor, stays visible in danger red, and leaves the active caret blinking red.",
+      "feature": "practice",
+      "kind": "error",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/practice/mistake-caret.png",
+      "sha256": "d3d2c36dc12cde009210e3102f7495140a481380ed2bcd4d986f7f49f7b27b29",
+      "auditType": "task",
+      "auditId": "task-005"
+    },
+    {
+      "id": "studio-practice-mistake-continued",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Practice continued after mistake",
+      "expected": "Typing continues past the wrong character, keeps the wrong character marked red, restores the white caret, and updates accuracy and errors.",
+      "feature": "practice",
+      "kind": "progress",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/practice/mistake-continued.png",
+      "sha256": "4ca820ac038d8801ae183f19256798f8de27f589f93e7c8198984968fc5fe7c5",
+      "auditType": "task",
+      "auditId": "task-005"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task005-r1-20261219",
+    "gitCommit": "34a179e5a570811d2fd3b5cd8c67b5ca2747cce0",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

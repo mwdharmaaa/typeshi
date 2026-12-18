@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-17T11:07:55.000Z
+- Generated: 2026-12-18T22:51:03.779Z
 - Project: typeshi
-- Verified packages: 2
+- Verified packages: 3
 - Open gaps: 0
 
 ## Executive Result
 
-Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, and a live DeepSeek V4.1 Flash 1214 reply. No open verification gaps remain.
+All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, and mistake-tolerant practice with a blinking red error caret. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -17,6 +17,7 @@ Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron scree
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | task | `tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001` | 1 | VERIFIED | 100/100 | 11 |
 | task | `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` | 1 | VERIFIED | 100/100 | 2 |
+| task | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 
 ## Verified Pages and Features
 
@@ -35,6 +36,8 @@ Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron scree
 | / | workspace | studio-workspace-switched | 100/100 | [studio-workspace-switched](#studio-workspace-switched) |
 | / | agent-settings | studio-opencode-go-settings | 100/100 | [studio-opencode-go-settings](#studio-opencode-go-settings) |
 | / | agent | studio-opencode-go-live | 100/100 | [studio-opencode-go-live](#studio-opencode-go-live) |
+| / | practice | studio-practice-mistake-caret | 100/100 | [studio-practice-mistake-caret](#studio-practice-mistake-caret) |
+| / | practice | studio-practice-mistake-continued | 100/100 | [studio-practice-mistake-continued](#studio-practice-mistake-continued) |
 
 ## Global Evidence Gallery
 
@@ -207,6 +210,32 @@ Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron scree
 - Screenshot path: `screenshots/studio/agent/opencode-go-live.png`
 - SHA-256: `47b883ca460d796ea668e9b6bccade529834f13f7c570300f4a780507c9cac7c`
 
+### studio-practice-mistake-caret
+
+![Practice mistake caret](screenshots/studio/practice/mistake-caret.png)
+
+- Scope: `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` (revision 1)
+- Page: `/`
+- Feature: practice (error)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/practice/mistake-caret.png`
+- SHA-256: `d3d2c36dc12cde009210e3102f7495140a481380ed2bcd4d986f7f49f7b27b29`
+
+### studio-practice-mistake-continued
+
+![Practice continued after mistake](screenshots/studio/practice/mistake-continued.png)
+
+- Scope: `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` (revision 1)
+- Page: `/`
+- Feature: practice (progress)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/practice/mistake-continued.png`
+- SHA-256: `4ca820ac038d8801ae183f19256798f8de27f589f93e7c8198984968fc5fe7c5`
+
 ## Gaps
 
 - None.
@@ -215,5 +244,5 @@ Both Typeshi task packages are sealed at 100/100 with 13 reviewed Electron scree
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 13 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`
+- Verified screenshots: 15 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`

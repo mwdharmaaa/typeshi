@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-17T11:07:55.000Z",
+  "generatedAt": "2026-12-18T22:51:03.779Z",
   "packages": [
     {
       "scope": "task",
@@ -30,6 +30,20 @@
       "manifest": "tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/manifest.json",
       "markdown": "tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-005",
+      "title": "Allow mistakes in practice mode with blinking red error caret",
+      "packagePath": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task005-r1-20261219",
+      "screenshots": 2,
+      "manifest": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/manifest.json",
+      "markdown": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

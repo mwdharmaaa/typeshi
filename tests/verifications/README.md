@@ -4,7 +4,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 
 ## Current status
 
-- Verified packages: 2
+- Verified packages: 3
 - Minimum score: 100/100
 - Open gaps: 0
 
@@ -14,6 +14,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 | :--- | :--- | :--- | :--- |
 | task-001 | `tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001` | verified | 100/100 |
 | task-002 | `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` | verified | 100/100 |
+| task-005 | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | verified | 100/100 |
 
 ## Reproduce the evidence
 

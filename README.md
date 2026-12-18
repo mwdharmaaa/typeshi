@@ -14,7 +14,7 @@ Typeshi is a standalone Electron desktop app for Linux that packages the Typealo
 - Bundled starter workspace copied into `~/Documents/Typeshi` on first launch, with the bundled `workspace/` tree as the seed.
 - Workspace explorer with file tree, inline file creation, two-step delete, and refresh.
 - Code viewer with tokenized highlighting and a Practice action.
-- Typing surface that blocks wrong characters, supports backspace, blocks paste, follows indentation on Enter, and tracks errors, accuracy, progress, and WPM.
+- Typing surface that allows mistakes with red wrong characters and a blinking red error caret, supports backspace, blocks paste, follows indentation on Enter, and tracks errors, accuracy, progress, and WPM.
 - Agent panel that streams replies, parses fenced code into cards, and offers Practice, Save file, and Copy per card.
 - Real interactive terminal over a WebSocket-backed PTY rooted at the active workspace, with resize, clear, and restart.
 - Collapsible explorer, agent, and terminal panels. Panel layout and terminal height persist in local storage.
@@ -120,7 +120,7 @@ Browser development mode (`npm run dev`) keeps the original local storage key `t
 
 ## Typing rules
 
-The target file is fixed. Each keystroke is compared with the next character before the cursor moves, so a typo is counted and rejected instead of entering the text. Backspace rewinds inside the already typed prefix. Paste, drop, and multiline input are blocked.
+The target file is fixed. Each keystroke is compared with the next target character and entered at the cursor, so a typo advances progress instead of being rejected. Wrong typed characters stay visible in danger red, and the active caret blinks red after a mistake while correct typing returns it to white. Backspace rewinds inside the typed prefix so mistakes can be corrected, while historical errors remain counted for accuracy. Paste, drop, and multiline input are blocked.
 
 Auto-indent is enabled by default. Pressing Enter at the end of a line consumes the target line break, trailing whitespace, and the next line's indentation as assisted characters. Assisted characters count as reproduced content but not as typed keystrokes, keeping WPM honest. Toggle it off in the practice header to type every space.
 

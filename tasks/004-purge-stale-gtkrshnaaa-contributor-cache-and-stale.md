@@ -21,3 +21,6 @@ The GitHub repository API, contributor graph, and all reachable branch history a
 ## Context / Notes
 - Target files: tasks/004-purge-stale-gtkrshnaaa-contributor-cache-and-stale.md
 - Dependencies: None
+- 2026-12-18: Sanitized the stale clone at /home/user/space/web/typealong: local identity set to mwdharmaaa, remote repointed to mwdharmaaa/typeshi, devv and main reset to origin, reflogs expired and unreachable objects pruned. All 42 commits across both branches are authored and committed by mwdharmaaa.
+- 2026-12-18: Confirmed GitHub REST contributors, contributors?anon=1, graph data, and all origin branches contain only mwdharmaaa. Renamed the default branch devv -> devv-tmp -> devv through the GitHub API; the live /_sidebar contributor list now contains only mwdharmaaa while contributorCount is still 2 pending cache recalculation.
+- 2026-12-18: Pushed a normal follow-up commit to devv after the branch rename to nudge the stale contributor counter recalculation.

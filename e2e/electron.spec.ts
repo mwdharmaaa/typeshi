@@ -201,6 +201,77 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await waitToastsClear(page);
     await shot(page, '05-agent-reply.jpg');
 
+    await page.getByRole('button', { name: 'Reference', exact: true }).click();
+    const reference = page.getByRole('complementary', { name: 'Reference' });
+    await expect(reference).toBeVisible();
+    await expect(reference.getByRole('tab', { name: 'src/use-debounce.ts' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(reference.locator('.code-text')).toBeVisible();
+    await expect(reference.locator('.code-text').getByText('1', { exact: true }).first()).toBeVisible();
+
+    const editor = page.getByTestId('code-editor');
+    await expect(editor).toBeVisible();
+    const resizer = page.getByRole('separator', { name: 'Resize reference' });
+    await expect(resizer).toBeVisible();
+    const beforeResize = await reference.boundingBox();
+    const resizerBox = await resizer.boundingBox();
+    expect(beforeResize && resizerBox).toBeTruthy();
+    if (beforeResize && resizerBox) {
+      const startX = resizerBox.x + resizerBox.width / 2;
+      const startY = resizerBox.y + resizerBox.height / 2;
+      await page.mouse.move(startX, startY);
+      await page.mouse.down();
+      await page.mouse.move(startX - 90, startY, { steps: 5 });
+      await page.mouse.up();
+      await expect
+        .poll(async () => (await reference.boundingBox())?.width ?? 0)
+        .toBeGreaterThan(beforeResize.width + 40);
+    }
+
+    const editedContent = `${await editor.inputValue()}// hand edited from reference\n`;
+    await editor.fill(editedContent);
+    await expect(page.getByText('modified', { exact: true })).toBeVisible();
+    await shot(page, '05a-reference-split.jpg');
+
+    const editorSaveResponse = page.waitForResponse(
+      (response) => response.url().endsWith('/api/file') && response.request().method() === 'PUT',
+    );
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    expect((await editorSaveResponse).ok()).toBe(true);
+    await expect
+      .poll(async () => readFile(path.join(workspaceDir, 'snippets', 'fizzbuzz.ts'), 'utf8'))
+      .toBe(editedContent);
+    await waitToastsClear(page);
+    await expect(page.getByText('modified', { exact: true })).toHaveCount(0);
+
+    const shortcutContent = `${editedContent}// saved with shortcut\n`;
+    await editor.fill(shortcutContent);
+    const shortcutSaveResponse = page.waitForResponse(
+      (response) => response.url().endsWith('/api/file') && response.request().method() === 'PUT',
+    );
+    await editor.focus();
+    await page.keyboard.press('Control+s');
+    expect((await shortcutSaveResponse).ok()).toBe(true);
+    await expect
+      .poll(async () => readFile(path.join(workspaceDir, 'snippets', 'fizzbuzz.ts'), 'utf8'))
+      .toBe(shortcutContent);
+    await waitToastsClear(page);
+
+    await reference.getByTitle('Maximize reference').click();
+    await expect(editor).toBeHidden();
+    await expect(reference).toBeVisible();
+    await expect
+      .poll(async () => (await reference.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(beforeResize!.width + 250);
+    await shot(page, '05b-reference-maximized.jpg');
+    await reference.getByTitle('Restore split view').click();
+    await expect(editor).toBeVisible();
+    await expect(editor).toHaveValue(shortcutContent);
+    await reference.getByTitle('Close reference').click();
+    await expect(reference).toHaveCount(0);
+
     await page.getByRole('button', { name: 'Save file' }).click();
     await expect(page.getByText('Saved src/use-debounce.ts')).toBeVisible();
     await waitToastsClear(page);

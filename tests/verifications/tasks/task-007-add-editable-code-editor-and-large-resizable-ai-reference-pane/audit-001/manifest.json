@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-007",
+    "title": "Add editable code editor and large resizable AI reference pane",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "editable-workspace",
+        "priority": "must",
+        "statement": "Workspace files open in an unrestricted line-numbered editor with dirty tracking, Save button, Ctrl+S persistence, and optional Practice."
+      },
+      {
+        "id": "reference-workflow",
+        "priority": "must",
+        "statement": "Agent code cards expose line numbers and a Reference action that pins snippets into a resizable tabbed reference pane with syntax highlighting and line numbers beside the editor."
+      },
+      {
+        "id": "reference-maximize",
+        "priority": "must",
+        "statement": "The reference pane can maximize over the center workspace and restore split view without unmounting editor state or losing the draft."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task007-r1-20261219",
+    "screenshots": 4,
+    "generatedAt": 1797636976991,
+    "markdownSha256": "d334b5665a276386bcafe710cfa5a607bae9f00a8b546d49de3009965277f2f0",
+    "pdfSha256": "3251434e2594fa5e50ca5baa56d147717f7a71f1644062d8c19c2e49675e8b18",
+    "seal": "0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63",
+    "packagePath": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task007-r1-20261219",
+      "screenshots": 4,
+      "generatedAt": "2026-12-18T23:36:16.986Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-editor-ready",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Editable file editor",
+      "expected": "Workspace file opens in an unrestricted line-numbered editor with Copy, Save, and Practice actions.",
+      "feature": "editor",
+      "kind": "default",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/editor/ready.png",
+      "sha256": "bec3e42226f5ed3e182e9bf137ce6ce590648342044e30fde2c5415229436a59",
+      "auditType": "task",
+      "auditId": "task-007"
+    },
+    {
+      "id": "studio-agent-reference-card",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Agent code card with line numbers and Reference action",
+      "expected": "Agent reply code cards show line numbers plus Save file, Reference, and Practice actions.",
+      "feature": "agent",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/reference/card.png",
+      "sha256": "3bc862dc162bef3a9dad560310b0905481989feb4fe5c95e80f4585faef7b177",
+      "auditType": "task",
+      "auditId": "task-007"
+    },
+    {
+      "id": "studio-reference-split-edited",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Split editable editor and resized reference pane",
+      "expected": "An edited workspace draft marked Modified sits beside the resized reference pane with pinned file tab, line numbers, and syntax highlighting.",
+      "feature": "reference",
+      "kind": "split",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/reference/split.png",
+      "sha256": "e9b9fd94a56ccad709d7a0cb20b8716163ef11dc663f5b8ff5eef60d9705b5cf",
+      "auditType": "task",
+      "auditId": "task-007"
+    },
+    {
+      "id": "studio-reference-maximized",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Maximized reference pane",
+      "expected": "The maximized reference pane fills the center workspace with line numbers and syntax highlighting while the editor remains mounted for restore.",
+      "feature": "reference",
+      "kind": "maximized",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/reference/maximized.png",
+      "sha256": "4037e4196e131fd7f775c91f35a4b0bd10af4362623cf8de31d2835de94bc638",
+      "auditType": "task",
+      "auditId": "task-007"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task007-r1-20261219",
+    "gitCommit": "4d89ea8d6d44718be82cfeaa093fdefd8c06338e",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

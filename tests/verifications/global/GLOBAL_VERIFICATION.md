@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-18T22:51:03.779Z
+- Generated: 2026-12-18T23:36:16.986Z
 - Project: typeshi
-- Verified packages: 3
+- Verified packages: 4
 - Open gaps: 0
 
 ## Executive Result
 
-All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, and mistake-tolerant practice with a blinking red error caret. No open verification gaps remain.
+All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, and the editable editor plus resizable reference pane workflow. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -18,6 +18,7 @@ All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron 
 | task | `tasks/task-001-build-typeshi-desktop-app-from-the-typealong-typin/audit-001` | 1 | VERIFIED | 100/100 | 11 |
 | task | `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | 1 | VERIFIED | 100/100 | 2 |
+| task | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | 1 | VERIFIED | 100/100 | 4 |
 
 ## Verified Pages and Features
 
@@ -38,6 +39,10 @@ All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron 
 | / | agent | studio-opencode-go-live | 100/100 | [studio-opencode-go-live](#studio-opencode-go-live) |
 | / | practice | studio-practice-mistake-caret | 100/100 | [studio-practice-mistake-caret](#studio-practice-mistake-caret) |
 | / | practice | studio-practice-mistake-continued | 100/100 | [studio-practice-mistake-continued](#studio-practice-mistake-continued) |
+| / | editor | studio-editor-ready | 100/100 | [studio-editor-ready](#studio-editor-ready) |
+| / | agent | studio-agent-reference-card | 100/100 | [studio-agent-reference-card](#studio-agent-reference-card) |
+| / | reference | studio-reference-split-edited | 100/100 | [studio-reference-split-edited](#studio-reference-split-edited) |
+| / | reference | studio-reference-maximized | 100/100 | [studio-reference-maximized](#studio-reference-maximized) |
 
 ## Global Evidence Gallery
 
@@ -236,6 +241,58 @@ All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron 
 - Screenshot path: `screenshots/studio/practice/mistake-continued.png`
 - SHA-256: `4ca820ac038d8801ae183f19256798f8de27f589f93e7c8198984968fc5fe7c5`
 
+### studio-editor-ready
+
+![Editable file editor](screenshots/studio/editor/ready.png)
+
+- Scope: `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` (revision 1)
+- Page: `/`
+- Feature: editor (default)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/editor/ready.png`
+- SHA-256: `bec3e42226f5ed3e182e9bf137ce6ce590648342044e30fde2c5415229436a59`
+
+### studio-agent-reference-card
+
+![Agent code card with line numbers and Reference action](screenshots/studio/reference/card.png)
+
+- Scope: `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent (success)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/reference/card.png`
+- SHA-256: `3bc862dc162bef3a9dad560310b0905481989feb4fe5c95e80f4585faef7b177`
+
+### studio-reference-split-edited
+
+![Split editable editor and resized reference pane](screenshots/studio/reference/split.png)
+
+- Scope: `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` (revision 1)
+- Page: `/`
+- Feature: reference (split)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/reference/split.png`
+- SHA-256: `e9b9fd94a56ccad709d7a0cb20b8716163ef11dc663f5b8ff5eef60d9705b5cf`
+
+### studio-reference-maximized
+
+![Maximized reference pane](screenshots/studio/reference/maximized.png)
+
+- Scope: `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` (revision 1)
+- Page: `/`
+- Feature: reference (maximized)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/reference/maximized.png`
+- SHA-256: `4037e4196e131fd7f775c91f35a4b0bd10af4362623cf8de31d2835de94bc638`
+
 ## Gaps
 
 - None.
@@ -244,5 +301,5 @@ All three Typeshi task packages are sealed at 100/100 with 15 reviewed Electron 
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 15 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`
+- Verified screenshots: 19 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`

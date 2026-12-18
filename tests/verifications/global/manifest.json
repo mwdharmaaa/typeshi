@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-18T22:51:03.779Z",
-  "verifiedPackages": 3,
+  "generatedAt": "2026-12-18T23:36:16.986Z",
+  "verifiedPackages": 4,
   "openGaps": 0,
   "packages": [
     {
@@ -49,6 +49,20 @@
       "markdown": "../tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.pdf",
       "seal": "da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36"
+    },
+    {
+      "scope": "task",
+      "id": "task-007",
+      "title": "Add editable code editor and large resizable AI reference pane",
+      "packagePath": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 4,
+      "manifest": "../tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/manifest.json",
+      "markdown": "../tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.pdf",
+      "seal": "0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63"
     }
   ],
   "screenshots": [
@@ -183,6 +197,42 @@
       "feature": "practice",
       "relativePath": "screenshots/studio/practice/mistake-continued.png",
       "sha256": "4ca820ac038d8801ae183f19256798f8de27f589f93e7c8198984968fc5fe7c5",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-editor-ready",
+      "feature": "editor",
+      "relativePath": "screenshots/studio/editor/ready.png",
+      "sha256": "bec3e42226f5ed3e182e9bf137ce6ce590648342044e30fde2c5415229436a59",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-reference-card",
+      "feature": "agent",
+      "relativePath": "screenshots/studio/reference/card.png",
+      "sha256": "3bc862dc162bef3a9dad560310b0905481989feb4fe5c95e80f4585faef7b177",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-reference-split-edited",
+      "feature": "reference",
+      "relativePath": "screenshots/studio/reference/split.png",
+      "sha256": "e9b9fd94a56ccad709d7a0cb20b8716163ef11dc663f5b8ff5eef60d9705b5cf",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-reference-maximized",
+      "feature": "reference",
+      "relativePath": "screenshots/studio/reference/maximized.png",
+      "sha256": "4037e4196e131fd7f775c91f35a4b0bd10af4362623cf8de31d2835de94bc638",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-18T22:51:03.779Z",
+  "generatedAt": "2026-12-18T23:36:16.986Z",
   "packages": [
     {
       "scope": "task",
@@ -44,6 +44,20 @@
       "manifest": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/manifest.json",
       "markdown": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-007",
+      "title": "Add editable code editor and large resizable AI reference pane",
+      "packagePath": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task007-r1-20261219",
+      "screenshots": 4,
+      "manifest": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/manifest.json",
+      "markdown": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

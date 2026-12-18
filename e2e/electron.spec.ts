@@ -118,6 +118,34 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await shot(page, '03-practice.jpg');
 
     const content = await readFile(FIXTURE, 'utf8');
+    const wrongChar = content[0] === 'x' ? 'y' : 'x';
+    await page.keyboard.type(wrongChar);
+    const errorChar = surface.locator('.typing-char.is-error');
+    await expect(errorChar).toHaveCount(1);
+    await expect(errorChar).toHaveText(wrongChar);
+    await expect(surface).toHaveAttribute('data-error', 'true');
+    await expect(surface.locator('.typing-char.is-done')).toHaveCount(1);
+    const errorCaret = await surface.locator('.typing-caret').first().evaluate((element) => {
+      const style = getComputedStyle(element, '::before');
+      return {
+        backgroundColor: style.backgroundColor,
+        animationName: style.animationName,
+      };
+    });
+    expect(errorCaret).toEqual({
+      backgroundColor: 'rgb(249, 112, 102)',
+      animationName: 'caret-blink',
+    });
+
+    await page.keyboard.press('Backspace');
+    await expect(errorChar).toHaveCount(0);
+    await expect(surface).toHaveAttribute('data-error', 'false');
+    await expect(surface.locator('.typing-char.is-done')).toHaveCount(0);
+
+    await page.getByTitle('Restart practice').click();
+    await surface.focus();
+    await expect(surface).toBeFocused();
+
     const saveResponse = page.waitForResponse(
       (response) => response.url().endsWith('/api/file') && response.request().method() === 'PUT',
     );

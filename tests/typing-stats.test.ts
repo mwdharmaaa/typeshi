@@ -26,15 +26,27 @@ test('stats report full accuracy and positive wpm for clean typing', () => {
   assert.equal(stats.wpm, 10);
 });
 
-test('stats count mistakes in the accuracy denominator', () => {
+test('stats count corrected mistakes in the accuracy denominator', () => {
   const start = createTypingState('abc');
   const wrong = reduceTyping(start, { type: 'char', char: 'x', at: 1_000 });
-  const typed = typeText(wrong, 'abc', 2_000);
+  const rewound = reduceTyping(wrong, { type: 'backspace' });
+  const typed = typeText(rewound, 'abc', 2_000);
   const stats = computeTypingStats(typed, 3_000);
 
   assert.equal(stats.correct, 3);
   assert.equal(stats.keystrokes, 4);
   assert.equal(stats.accuracy, 75);
+});
+
+test('stats exclude uncorrected wrong characters from the correct count', () => {
+  const typed = typeText(createTypingState('abc'), 'xbc', 1_000);
+  const stats = computeTypingStats(typed, 2_000);
+
+  assert.equal(typed.cursor, 3);
+  assert.equal(typed.errors, 1);
+  assert.equal(stats.correct, 2);
+  assert.equal(stats.keystrokes, 3);
+  assert.equal(stats.accuracy, 66.7);
 });
 
 test('stats never report negative or infinite values before typing starts', () => {

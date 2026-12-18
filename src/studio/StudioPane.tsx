@@ -18,7 +18,8 @@ type Props = {
   onSavePractice: (code: string) => void;
   onExitPractice: () => void;
   onOpenFile: (path: string) => void;
-  onPracticeFile: (file: OpenFile) => void;
+  onSaveFile: (path: string, content: string) => Promise<boolean>;
+  onPracticeFile: (file: OpenFile, code?: string) => void;
 };
 
 export function StudioPane(props: Props): ReactElement {
@@ -50,7 +51,11 @@ export function StudioPane(props: Props): ReactElement {
 
       <div className="min-h-0 flex-1">
         {activeFile ? (
-          <CodeView file={activeFile} onPractice={() => props.onPracticeFile(activeFile)} />
+          <CodeView
+            file={activeFile}
+            onSave={(content) => props.onSaveFile(activeFile.path, content)}
+            onPractice={(code) => props.onPracticeFile(activeFile, code)}
+          />
         ) : openingPath ? (
           <div className="grid h-full place-items-center text-[12px] text-muted">
             Opening {openingPath}...

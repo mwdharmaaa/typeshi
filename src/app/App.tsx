@@ -12,6 +12,8 @@ import { TopBar } from '@/components/TopBar';
 import { ExplorerPanel } from '@/explorer/ExplorerPanel';
 import { errorMessage } from '@/lib/format';
 import { ToastStack, useToasts } from '@/lib/toasts';
+import { ReferencePane } from '@/reference/ReferencePane';
+import { useReference } from '@/reference/use-reference';
 import { StudioPane } from '@/studio/StudioPane';
 import type { PracticeSession } from '@/studio/typing/practice-session';
 import { TerminalPanel } from '@/terminal/TerminalPanel';
@@ -25,6 +27,7 @@ export function App(): ReactElement {
   const desktop = useDesktopShell(notifyError);
   const workspace = useWorkspace(notifyError);
   const { layout, toggle, show, setTerminalHeight } = useLayout();
+  const reference = useReference();
   const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
   const chat = useAgentChat(credentials);
 
@@ -87,8 +90,8 @@ export function App(): ReactElement {
     return () => window.removeEventListener('keydown', handler);
   }, [toggle]);
 
-  const startPractice = useCallback((file: OpenFile) => {
-    setPractice({ path: file.path, language: file.language, code: file.content });
+  const startPractice = useCallback((file: OpenFile, code = file.content) => {
+    setPractice({ path: file.path, language: file.language, code });
     setPracticeSaved(false);
     setPracticeSaving(false);
   }, []);
@@ -122,6 +125,15 @@ export function App(): ReactElement {
     async (segment: CodeSegment) => {
       const saved = await saveFile(segment.path, segment.code);
       if (saved) notify(`Saved ${segment.path}`);
+    },
+    [notify, saveFile],
+  );
+
+  const saveEditorFile = useCallback(
+    async (path: string, content: string): Promise<boolean> => {
+      const saved = await saveFile(path, content);
+      if (saved) notify(`Saved ${path}`);
+      return saved;
     },
     [notify, saveFile],
   );
@@ -191,6 +203,27 @@ export function App(): ReactElement {
     [layout.terminalHeight, setTerminalHeight],
   );
 
+  const startReferenceResize = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      const startX = event.clientX;
+      const startWidth = reference.width;
+
+      const onMove = (move: PointerEvent): void => {
+        reference.resize(startWidth + (startX - move.clientX));
+      };
+
+      const onUp = (): void => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    },
+    [reference],
+  );
+
   return (
     <div className="flex h-full flex-col overflow-hidden bg-canvas">
       <TopBar
@@ -225,24 +258,57 @@ export function App(): ReactElement {
         ) : null}
 
         <main className="flex min-w-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1">
-            <StudioPane
-              workspace={workspace}
-              explorerVisible={layout.explorer}
-              agentVisible={layout.agent}
-              practice={practice}
-              practiceSaved={practiceSaved}
-              practiceSaving={practiceSaving}
-              onShowExplorer={() => show('explorer')}
-              onShowAgent={() => show('agent')}
-              onSavePractice={(code) => void handleSavePractice(code)}
-              onExitPractice={() => {
-                setPractice(null);
-                setPracticeSaved(false);
-              }}
-              onOpenFile={(path) => void openPracticedFile(path)}
-              onPracticeFile={startPractice}
-            />
+          <div className="flex min-h-0 flex-1">
+            <div
+              className={
+                reference.open && reference.maximized
+                  ? 'hidden'
+                  : 'flex min-h-0 min-w-0 flex-1'
+              }
+            >
+              <StudioPane
+                workspace={workspace}
+                explorerVisible={layout.explorer}
+                agentVisible={layout.agent}
+                practice={practice}
+                practiceSaved={practiceSaved}
+                practiceSaving={practiceSaving}
+                onShowExplorer={() => show('explorer')}
+                onShowAgent={() => show('agent')}
+                onSavePractice={(code) => void handleSavePractice(code)}
+                onExitPractice={() => {
+                  setPractice(null);
+                  setPracticeSaved(false);
+                }}
+                onOpenFile={(path) => void openPracticedFile(path)}
+                onSaveFile={saveEditorFile}
+                onPracticeFile={startPractice}
+              />
+            </div>
+
+            {reference.open && !reference.maximized ? (
+              <div
+                className="resizer-v"
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize reference"
+                onPointerDown={startReferenceResize}
+              />
+            ) : null}
+
+            {reference.open ? (
+              <ReferencePane
+                items={reference.items}
+                activeId={reference.activeId}
+                active={reference.active}
+                width={reference.width}
+                maximized={reference.maximized}
+                onSelect={reference.selectItem}
+                onCloseItem={reference.closeItem}
+                onClose={reference.closePane}
+                onToggleMaximized={reference.toggleMaximized}
+              />
+            ) : null}
           </div>
 
           {layout.terminal ? (
@@ -268,6 +334,7 @@ export function App(): ReactElement {
             status={agentStatus}
             chat={chat}
             onPractice={startPracticeFromAgent}
+            onReference={reference.openItem}
             onSave={(segment) => void saveAgentFile(segment)}
             onConfigure={() => setSettingsOpen(true)}
             onClose={() => toggle('agent')}

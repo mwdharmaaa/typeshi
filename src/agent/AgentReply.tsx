@@ -2,20 +2,30 @@ import type { ReactElement } from 'react';
 import { useMemo, useState } from 'react';
 import type { CodeSegment } from '@shared/types';
 import { parseAgentReply } from '@shared/fences';
-import { CheckIcon, CopyIcon, FileIcon, KeyboardIcon } from '@/components/icons';
+import {
+  BookOpenIcon,
+  CheckIcon,
+  CopyIcon,
+  FileIcon,
+  KeyboardIcon,
+} from '@/components/icons';
 import { countLines } from '@/lib/format';
 import { CodeBlock } from '@/studio/CodeBlock';
 
 type ReplyProps = {
+  messageId: string;
   content: string;
   streaming: boolean;
   onPractice: (segment: CodeSegment) => void;
+  onReference: (id: string, segment: CodeSegment) => void;
   onSave: (segment: CodeSegment) => void;
 };
 
 function CodeCard(props: {
+  referenceId: string;
   segment: CodeSegment;
   onPractice: (segment: CodeSegment) => void;
+  onReference: (id: string, segment: CodeSegment) => void;
   onSave: (segment: CodeSegment) => void;
 }): ReactElement {
   const [copied, setCopied] = useState(false);
@@ -50,12 +60,7 @@ function CodeCard(props: {
       </div>
 
       <div className="max-h-56 overflow-auto px-3 py-2.5 scroll-thin">
-        <CodeBlock
-          code={segment.code}
-          language={segment.language}
-          showLineNumbers={false}
-          wrap
-        />
+        <CodeBlock code={segment.code} language={segment.language} wrap />
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-line bg-panel px-2.5 py-1.5">
@@ -67,6 +72,15 @@ function CodeCard(props: {
             onClick={() => props.onSave(segment)}
           >
             Save file
+          </button>
+          <button
+            type="button"
+            className="btn h-6 px-2 text-[11px]"
+            title="Open in reference pane"
+            onClick={() => props.onReference(props.referenceId, segment)}
+          >
+            <BookOpenIcon size={12} />
+            Reference
           </button>
           <button
             type="button"
@@ -98,8 +112,10 @@ export function AgentReply(props: ReplyProps): ReactElement {
         ) : (
           <CodeCard
             key={index}
+            referenceId={`${props.messageId}:${index}`}
             segment={segment}
             onPractice={props.onPractice}
+            onReference={props.onReference}
             onSave={props.onSave}
           />
         ),

@@ -17,6 +17,7 @@ type Props = {
   status: AgentStatus | null;
   chat: AgentChat;
   onPractice: (segment: CodeSegment) => void;
+  onReference: (id: string, segment: CodeSegment) => void;
   onSave: (segment: CodeSegment) => void;
   onConfigure: () => void;
   onClose: () => void;
@@ -101,7 +102,7 @@ export function AgentPanel(props: Props): ReactElement {
               What should I write for you?
             </h2>
             <p className="mx-auto mt-1 max-w-[280px] text-center text-[12px] leading-relaxed text-soft">
-              Ask for one file. The reply arrives as code you can save or retype.
+              Ask for one file. Pin the reply as reference, save it, or retype it.
             </p>
 
             <div className="mt-4 space-y-1.5">
@@ -156,9 +157,11 @@ export function AgentPanel(props: Props): ReactElement {
                 <div className="min-w-0 flex-1">
                   {message.content ? (
                     <AgentReply
+                      messageId={message.id}
                       content={message.content}
                       streaming={message.streaming}
                       onPractice={props.onPractice}
+                      onReference={props.onReference}
                       onSave={props.onSave}
                     />
                   ) : message.streaming ? (
@@ -198,7 +201,7 @@ export function AgentPanel(props: Props): ReactElement {
               }
             }}
             rows={2}
-            placeholder="Ask for a snippet to retype..."
+            placeholder="Ask for a snippet to reference..."
             aria-label="Prompt the agent"
             className="block max-h-40 min-h-[58px] w-full resize-none bg-transparent px-3 pt-2.5 text-[12.5px] leading-relaxed text-ink outline-none placeholder:text-muted"
             spellCheck={false}

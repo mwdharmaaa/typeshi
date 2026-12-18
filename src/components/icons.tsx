@@ -83,6 +83,24 @@ export function PanelLeftIcon(props: IconProps): ReactNode {
   );
 }
 
+export function BookOpenIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M8 4.2c-1.4-1-3.2-1.2-5-0.8v8.2c1.8-0.4 3.6-0.2 5 0.8 1.4-1 3.2-1.2 5-0.8V3.4c-1.8-0.4-3.6-0.2-5 0.8z" />
+      <path d="M8 4.2v8.2" />
+    </Glyph>
+  );
+}
+
+export function SaveIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M3 2.6h7.4L12.8 5v8.4H3z" />
+      <path d="M5 2.6v3.8h5V2.6M5.2 13.4V9.6h5.6v3.8" />
+    </Glyph>
+  );
+}
+
 export function SparkIcon(props: IconProps): ReactNode {
   return (
     <Glyph {...props}>

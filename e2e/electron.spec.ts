@@ -2,7 +2,7 @@ import path from 'node:path';
 import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { _electron as electron, expect, test } from '@playwright/test';
-import type { ElectronApplication, Page } from '@playwright/test';
+import type { ElectronApplication, Locator, Page } from '@playwright/test';
 
 const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
 const SHOTS_DIR = path.join(PROJECT_ROOT, 'docs', 'preview', 'screenshots');
@@ -32,6 +32,13 @@ async function waitTerminalReady(page: Page): Promise<void> {
 
 async function waitToastsClear(page: Page): Promise<void> {
   await expect(page.getByRole('status')).toHaveCount(0);
+}
+
+async function waitCaretVisible(surface: Locator): Promise<void> {
+  const caret = surface.locator('.typing-caret').first();
+  await expect
+    .poll(() => caret.evaluate((element) => getComputedStyle(element, '::before').opacity))
+    .toBe('1');
 }
 
 function childEnv(userDataDir: string): Record<string, string> {
@@ -136,8 +143,25 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
       backgroundColor: 'rgb(249, 112, 102)',
       animationName: 'caret-blink',
     });
+    await waitCaretVisible(surface);
+    await page.screenshot({
+      path: path.join(EVIDENCE_DIR, 'practice-mistake.png'),
+      type: 'png',
+    });
 
-    await page.keyboard.press('Backspace');
+    await page.keyboard.type(content.slice(1, 6), { delay: 10 });
+    await expect(errorChar).toHaveCount(1);
+    await expect(surface.locator('.typing-char.is-done')).toHaveCount(6);
+    await expect(surface).toHaveAttribute('data-error', 'false');
+    await waitCaretVisible(surface);
+    await page.screenshot({
+      path: path.join(EVIDENCE_DIR, 'practice-mistake-continued.png'),
+      type: 'png',
+    });
+
+    for (let index = 0; index < 6; index += 1) {
+      await page.keyboard.press('Backspace');
+    }
     await expect(errorChar).toHaveCount(0);
     await expect(surface).toHaveAttribute('data-error', 'false');
     await expect(surface.locator('.typing-char.is-done')).toHaveCount(0);

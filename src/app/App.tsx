@@ -58,8 +58,20 @@ export function App(): ReactElement {
     };
   }, []);
 
+  const exitPractice = useCallback(() => {
+    setPractice(null);
+    setPracticeSaved(false);
+    setPracticeSaving(false);
+  }, []);
+
   useEffect(() => {
     const handler = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape' && practice && !settingsOpen) {
+        event.preventDefault();
+        exitPractice();
+        return;
+      }
+
       if (!(event.metaKey || event.ctrlKey)) return;
 
       if (!event.shiftKey && event.key.toLowerCase() === 'b') {
@@ -88,7 +100,7 @@ export function App(): ReactElement {
 
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [toggle]);
+  }, [exitPractice, practice, settingsOpen, toggle]);
 
   const startPractice = useCallback((file: OpenFile, code = file.content) => {
     setPractice({ path: file.path, language: file.language, code });
@@ -140,11 +152,10 @@ export function App(): ReactElement {
 
   const openPracticedFile = useCallback(
     async (path: string) => {
-      setPractice(null);
-      setPracticeSaved(false);
+      exitPractice();
       await open(path);
     },
-    [open],
+    [exitPractice, open],
   );
 
   const handleSaveAgent = useCallback(
@@ -176,11 +187,10 @@ export function App(): ReactElement {
 
     resetWorkspace();
     await refresh();
-    setPractice(null);
-    setPracticeSaved(false);
+    exitPractice();
     setWorkspaceEpoch((current) => current + 1);
     notify('Workspace switched');
-  }, [desktop.chooseWorkspace, notify, refresh, resetWorkspace]);
+  }, [desktop.chooseWorkspace, exitPractice, notify, refresh, resetWorkspace]);
 
   const startTerminalResize = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -276,10 +286,7 @@ export function App(): ReactElement {
                 onShowExplorer={() => show('explorer')}
                 onShowAgent={() => show('agent')}
                 onSavePractice={(code) => void handleSavePractice(code)}
-                onExitPractice={() => {
-                  setPractice(null);
-                  setPracticeSaved(false);
-                }}
+                onExitPractice={exitPractice}
                 onOpenFile={(path) => void openPracticedFile(path)}
                 onSaveFile={saveEditorFile}
                 onPracticeFile={startPractice}

@@ -27,8 +27,14 @@ export function TypingHeader(props: Props): ReactElement {
   return (
     <div className="relative flex h-12 flex-none items-center justify-between gap-3 border-b border-line bg-panel px-2.5">
       <div className="flex min-w-0 items-center gap-2">
-        <button type="button" className="icon-btn" onClick={props.onExit} title="Leave practice">
-          <ArrowLeftIcon />
+        <button
+          type="button"
+          className="btn h-7 px-2 text-[11px]"
+          onClick={props.onExit}
+          title="Exit practice (Esc)"
+        >
+          <ArrowLeftIcon size={13} />
+          Exit practice
         </button>
         <span className="truncate font-mono text-[12px] font-medium text-ink">{props.path}</span>
         <span className="chip">{props.language}</span>

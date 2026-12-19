@@ -299,15 +299,33 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(editor).toHaveValue(/edited before run/);
     await shot(page, '19-run-persisted.jpg');
 
-    const preview = page.locator('section[aria-label="Preview"]');
+    const preview = page.getByTestId('preview-overlay');
     const previewFrame = page.frameLocator('[data-testid="html-preview"]');
     await treeItem(page, 'preview-demo.html').click();
     await expect(editor).toHaveValue(/Local preview/);
     await runButton.click();
     await expect(preview).toBeVisible();
-    await expect(output).toHaveCount(0);
+    await expect(preview).toHaveAttribute('role', 'dialog');
+    await expect(preview).toHaveAttribute('aria-modal', 'true');
     await expect(preview.getByText('snippets/preview-demo.html', { exact: true })).toBeVisible();
-    await expect(page.getByTestId('preview-status')).toContainText('local');
+    await expect(preview.getByTestId('preview-status')).toContainText('local');
+    const backdrop = page.getByTestId('preview-backdrop');
+    await expect(backdrop).toBeVisible();
+    const viewport = await page.evaluate(() => ({
+      width: window.innerWidth,
+      height: window.innerHeight,
+    }));
+    const previewBox = await preview.boundingBox();
+    const backdropBox = await backdrop.boundingBox();
+    expect(previewBox && backdropBox).toBeTruthy();
+    if (previewBox && backdropBox) {
+      expect(previewBox.width).toBeGreaterThanOrEqual(viewport.width - 64);
+      expect(previewBox.height).toBeGreaterThanOrEqual(viewport.height - 64);
+      expect(backdropBox.width).toBeGreaterThanOrEqual(viewport.width - 2);
+      expect(backdropBox.height).toBeGreaterThanOrEqual(viewport.height - 2);
+    }
+    const closePreview = preview.getByRole('button', { name: 'Close preview', exact: true });
+    await expect(closePreview).toBeVisible();
     await expect(previewFrame.getByRole('heading', { name: 'Local preview' })).toBeVisible();
     await expect(previewFrame.getByText('Script ran locally')).toBeVisible();
     const cardStyle = await previewFrame.locator('.demo-card').evaluate((element) => {
@@ -325,6 +343,10 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     expect(parentAccess).toBe(false);
     await shot(page, '20-run-html-preview.jpg');
 
+    await closePreview.click();
+    await expect(preview).toHaveCount(0);
+    await expect(editor).toBeVisible();
+
     const editedHtml = previewHtml.replace(
       '</main>',
       '  <p class="demo-note">Edited and rerun from the editor</p>\n    </main>',
@@ -332,6 +354,7 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await editor.fill(editedHtml);
     await editor.focus();
     await page.keyboard.press('Control+Enter');
+    await expect(preview).toBeVisible();
     await expect(previewFrame.getByText('Edited and rerun from the editor')).toBeVisible();
     await expect
       .poll(async () => readFile(path.join(workspaceDir, 'snippets', 'preview-demo.html'), 'utf8'))
@@ -349,13 +372,13 @@ test('run active file flow streams output in the editor with stop, failure, keyb
       reloadedHtml,
       'utf8',
     );
-    await preview.getByTitle('Reload preview').click();
+    await preview.getByRole('button', { name: 'Reload preview', exact: true }).click();
     await expect(previewFrame.getByText('Reloaded after disk edit')).toBeVisible();
     await shot(page, '22-run-html-reloaded-preview.jpg');
 
-    await preview.getByTitle('Hide preview').click();
+    await page.keyboard.press('Escape');
     await expect(preview).toHaveCount(0);
-    await expect(output).toHaveCount(0);
+    await expect(output).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
 

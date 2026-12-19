@@ -1,10 +1,9 @@
 import { existsSync } from 'node:fs';
-import type { IncomingMessage, Server } from 'node:http';
 import path from 'node:path';
-import type { Duplex } from 'node:stream';
 import { spawn } from 'node-pty';
 import type { IPty } from 'node-pty';
 import { WebSocket, WebSocketServer } from 'ws';
+import type { UpgradeHandler } from '../http/upgrade.ts';
 import { isSameOrigin } from '../http/origin.ts';
 
 type ClientMessage =
@@ -56,27 +55,24 @@ function send(socket: WebSocket, payload: unknown): void {
   }
 }
 
-export function attachTerminal(
-  server: Server,
-  workingDirectory: string | (() => string),
-): () => void {
+export type TerminalUpgrade = {
+  handleUpgrade: UpgradeHandler;
+  dispose: () => void;
+};
+
+export function createTerminalUpgrade(workingDirectory: string | (() => string)): TerminalUpgrade {
   const resolveWorkingDirectory =
     typeof workingDirectory === 'function' ? workingDirectory : (): string => workingDirectory;
   const wss = new WebSocketServer({ noServer: true });
   const sessions = new Set<IPty>();
   const clients = new Set<WebSocket>();
 
-  const handleUpgrade = (request: IncomingMessage, socket: Duplex, head: Buffer): void => {
+  const handleUpgrade: UpgradeHandler = (request, socket, head) => {
     let url: URL;
 
     try {
       url = new URL(request.url ?? '/', 'http://localhost');
     } catch {
-      socket.destroy();
-      return;
-    }
-
-    if (url.pathname !== '/ws/terminal') {
       socket.destroy();
       return;
     }
@@ -143,21 +139,20 @@ export function attachTerminal(
     });
   };
 
-  server.on('upgrade', handleUpgrade);
+  return {
+    handleUpgrade,
+    dispose: () => {
+      for (const client of clients) {
+        client.terminate();
+      }
 
-  return () => {
-    server.off('upgrade', handleUpgrade);
+      for (const pty of sessions) {
+        pty.kill();
+      }
 
-    for (const client of clients) {
-      client.terminate();
-    }
-
-    for (const pty of sessions) {
-      pty.kill();
-    }
-
-    clients.clear();
-    sessions.clear();
-    wss.close();
+      clients.clear();
+      sessions.clear();
+      wss.close();
+    },
   };
 }

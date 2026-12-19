@@ -4,7 +4,9 @@ import { handleApi } from './api.ts';
 import type { AgentConfig } from './agent/agent-config.ts';
 import { sendJson } from './http/json.ts';
 import { serveStatic } from './http/static.ts';
-import { attachTerminal } from './terminal/socket.ts';
+import { attachUpgradeRoutes } from './http/upgrade.ts';
+import { createRunUpgrade } from './run/socket.ts';
+import { createTerminalUpgrade } from './terminal/socket.ts';
 
 export type StudioServerOptions = {
   workspaceRoot: string | (() => string);
@@ -54,8 +56,20 @@ export function createStudioServer(options: StudioServerOptions): {
     void serveStatic(req, res, distDir);
   });
 
-  const disposeTerminal = attachTerminal(server, resolveWorkspaceRoot);
-  return { server, dispose: disposeTerminal };
+  const terminal = createTerminalUpgrade(resolveWorkspaceRoot);
+  const run = createRunUpgrade(resolveWorkspaceRoot);
+  const disposeRoutes = attachUpgradeRoutes(server, [
+    { pathname: '/ws/terminal', handle: terminal.handleUpgrade },
+    { pathname: '/ws/run', handle: run.handleUpgrade },
+  ]);
+
+  const dispose = (): void => {
+    disposeRoutes();
+    terminal.dispose();
+    run.dispose();
+  };
+
+  return { server, dispose };
 }
 
 export async function startStudioServer(

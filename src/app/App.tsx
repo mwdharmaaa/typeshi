@@ -15,7 +15,7 @@ import { ToastStack, useToasts } from '@/lib/toasts';
 import { ReferencePane } from '@/reference/ReferencePane';
 import { useReference } from '@/reference/use-reference';
 import { OutputPanel } from '@/run/OutputPanel';
-import { PreviewPanel } from '@/run/PreviewPanel';
+import { PreviewOverlay } from '@/run/PreviewOverlay';
 import { useRun } from '@/run/use-run';
 import { StudioPane } from '@/studio/StudioPane';
 import type { PracticeSession } from '@/studio/typing/practice-session';
@@ -41,6 +41,8 @@ export function App(): ReactElement {
   const run = useRun(showRunOutput);
   const resetRun = run.reset;
   const runFile = run.run;
+  const closePreview = run.closePreview;
+  const previewOpen = run.preview !== null;
   const reference = useReference();
   const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
   const chat = useAgentChat(credentials);
@@ -86,6 +88,12 @@ export function App(): ReactElement {
         return;
       }
 
+      if (event.key === 'Escape' && previewOpen && !settingsOpen) {
+        event.preventDefault();
+        closePreview();
+        return;
+      }
+
       if (!(event.metaKey || event.ctrlKey)) return;
 
       if (!event.shiftKey && event.key.toLowerCase() === 'b') {
@@ -114,7 +122,7 @@ export function App(): ReactElement {
 
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [exitPractice, practice, settingsOpen, toggle]);
+  }, [closePreview, exitPractice, practice, previewOpen, settingsOpen, toggle]);
 
   const startPractice = useCallback((file: OpenFile, code = file.content) => {
     setPractice({ path: file.path, language: file.language, code });
@@ -340,22 +348,13 @@ export function App(): ReactElement {
               ) : null}
 
               {layout.runOutput ? (
-                run.preview ? (
-                  <PreviewPanel
-                    preview={run.preview}
-                    height={layout.runOutputHeight}
-                    onReload={run.reloadPreview}
-                    onClose={hideRunOutput}
-                  />
-                ) : (
-                  <OutputPanel
-                    state={run.state}
-                    height={layout.runOutputHeight}
-                    onStop={run.stop}
-                    onClear={run.clear}
-                    onClose={hideRunOutput}
-                  />
-                )
+                <OutputPanel
+                  state={run.state}
+                  height={layout.runOutputHeight}
+                  onStop={run.stop}
+                  onClear={run.clear}
+                  onClose={hideRunOutput}
+                />
               ) : null}
             </div>
 
@@ -414,6 +413,14 @@ export function App(): ReactElement {
           />
         ) : null}
       </div>
+
+      {run.preview ? (
+        <PreviewOverlay
+          preview={run.preview}
+          onReload={run.reloadPreview}
+          onClose={run.closePreview}
+        />
+      ) : null}
 
       <ToastStack toasts={toasts} />
 

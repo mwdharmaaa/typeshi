@@ -14,6 +14,7 @@ export type RunApi = {
   clear: () => void;
   reset: () => void;
   reloadPreview: () => void;
+  closePreview: () => void;
 };
 
 function closeSocket(socket: WebSocket | null): void {
@@ -43,7 +44,6 @@ export function useRun(onOpen: () => void): RunApi {
       if (isHtmlPreviewPath(path)) {
         setState(EMPTY_RUN);
         setPreview((current) => openPreview(current, path));
-        onOpen();
         return;
       }
 
@@ -107,6 +107,8 @@ export function useRun(onOpen: () => void): RunApi {
     setPreview((current) => bumpPreview(current));
   }, []);
 
+  const closePreview = useCallback(() => setPreview(null), []);
+
   const reset = useCallback(() => {
     runIdRef.current += 1;
     closeSocket(socketRef.current);
@@ -124,5 +126,5 @@ export function useRun(onOpen: () => void): RunApi {
     [],
   );
 
-  return { state, preview, run, stop, clear, reset, reloadPreview };
+  return { state, preview, run, stop, clear, reset, reloadPreview, closePreview };
 }

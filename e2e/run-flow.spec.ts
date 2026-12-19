@@ -92,6 +92,52 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     'utf8',
   );
 
+  const previewHtml = [
+    '<!doctype html>',
+    '<html lang="en">',
+    '  <head>',
+    '    <meta charset="utf-8">',
+    '    <title>Local preview demo</title>',
+    '    <link rel="stylesheet" href="preview-demo.css">',
+    '  </head>',
+    '  <body>',
+    '    <main class="demo-card">',
+    '      <h1 class="demo-title">Local preview</h1>',
+    '      <p id="demo-status">Waiting for script</p>',
+    '    </main>',
+    '    <script src="preview-demo.js"></script>',
+    '  </body>',
+    '</html>',
+    '',
+  ].join('\n');
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'preview-demo.html'),
+    previewHtml,
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'preview-demo.css'),
+    [
+      '.demo-card {',
+      '  background-color: #111111;',
+      '  color: #ffffff;',
+      '  border-radius: 16px;',
+      '  padding: 16px;',
+      '}',
+      '.demo-note {',
+      '  color: #f5f5f5;',
+      '  margin: 12px 0 0;',
+      '}',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'preview-demo.js'),
+    "document.getElementById('demo-status').textContent = 'Script ran locally';\n",
+    'utf8',
+  );
+
   let app: ElectronApplication | null = null;
   const consoleErrors: string[] = [];
 
@@ -252,6 +298,64 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await treeItem(page, 'run-demo.ts').click();
     await expect(editor).toHaveValue(/edited before run/);
     await shot(page, '19-run-persisted.jpg');
+
+    const preview = page.locator('section[aria-label="Preview"]');
+    const previewFrame = page.frameLocator('[data-testid="html-preview"]');
+    await treeItem(page, 'preview-demo.html').click();
+    await expect(editor).toHaveValue(/Local preview/);
+    await runButton.click();
+    await expect(preview).toBeVisible();
+    await expect(output).toHaveCount(0);
+    await expect(preview.getByText('snippets/preview-demo.html', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('preview-status')).toContainText('local');
+    await expect(previewFrame.getByRole('heading', { name: 'Local preview' })).toBeVisible();
+    await expect(previewFrame.getByText('Script ran locally')).toBeVisible();
+    const cardStyle = await previewFrame.locator('.demo-card').evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { backgroundColor: style.backgroundColor, borderRadius: style.borderRadius };
+    });
+    expect(cardStyle).toEqual({ backgroundColor: 'rgb(17, 17, 17)', borderRadius: '16px' });
+    const parentAccess = await previewFrame.locator('body').evaluate(() => {
+      try {
+        return Boolean(window.parent.document);
+      } catch {
+        return false;
+      }
+    });
+    expect(parentAccess).toBe(false);
+    await shot(page, '20-run-html-preview.jpg');
+
+    const editedHtml = previewHtml.replace(
+      '</main>',
+      '  <p class="demo-note">Edited and rerun from the editor</p>\n    </main>',
+    );
+    await editor.fill(editedHtml);
+    await editor.focus();
+    await page.keyboard.press('Control+Enter');
+    await expect(previewFrame.getByText('Edited and rerun from the editor')).toBeVisible();
+    await expect
+      .poll(async () => readFile(path.join(workspaceDir, 'snippets', 'preview-demo.html'), 'utf8'))
+      .toBe(editedHtml);
+    await expect(page.getByText('modified', { exact: true })).toHaveCount(0);
+    await waitToastsClear(page);
+    await shot(page, '21-run-html-edited-preview.jpg');
+
+    const reloadedHtml = editedHtml.replace(
+      '</main>',
+      '  <p class="demo-note">Reloaded after disk edit</p>\n    </main>',
+    );
+    await writeFile(
+      path.join(workspaceDir, 'snippets', 'preview-demo.html'),
+      reloadedHtml,
+      'utf8',
+    );
+    await preview.getByTitle('Reload preview').click();
+    await expect(previewFrame.getByText('Reloaded after disk edit')).toBeVisible();
+    await shot(page, '22-run-html-reloaded-preview.jpg');
+
+    await preview.getByTitle('Hide preview').click();
+    await expect(preview).toHaveCount(0);
+    await expect(output).toHaveCount(0);
 
     expect(consoleErrors).toEqual([]);
 

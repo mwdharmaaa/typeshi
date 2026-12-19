@@ -14,11 +14,12 @@ Typeshi is a standalone Electron desktop app for Linux that packages the Typealo
 - Bundled starter workspace copied into `~/Documents/Typeshi` on first launch, with the bundled `workspace/` tree as the seed.
 - Workspace explorer with file tree, inline file creation, two-step delete, and refresh.
 - Editable code editor with line numbers, live line and byte metadata, modified indicator, Copy, Save, Ctrl/Cmd+S, and an optional Practice drill.
+- Active-file runner with a Run button and Ctrl/Cmd+Enter that saves pending edits, resolves `.ts`/`.js` through the bundled Node runtime, `.go` through `go run`, `.py` through `python3`, and `.sh` through `bash`, and streams stdout and stderr into a resizable Output panel with command chip, live status, elapsed time, exit code, Stop, Clear, and Close controls.
 - Resizable AI reference pane with file tabs, line numbers, tokenized syntax highlighting, Copy, close controls, and a maximize toggle that expands over the editor area without unmounting editor state.
 - Typing surface that allows mistakes with red wrong characters and a blinking red error caret, supports backspace, blocks paste, follows indentation on Enter, tracks errors, accuracy, progress, and WPM, and exits through a labeled Exit practice button or the Esc shortcut.
 - Agent panel that streams replies, parses fenced code into line-numbered cards, and offers Save file, Reference, Practice, and Copy actions.
 - Real interactive terminal over a WebSocket-backed PTY rooted at the active workspace, with resize, clear, and restart.
-- Collapsible explorer, agent, and terminal panels. Panel layout and terminal height persist in local storage.
+- Collapsible explorer, agent, and terminal panels. Panel layout, terminal height, Output visibility, and Output height persist in local storage.
 - Agent settings dialog with presets for DeepSeek, OpenCode Go, OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral, xAI, Together, Ollama, and any custom OpenAI-compatible endpoint.
 - DeepSeek selected by default with clickable `deepseek-flash` and `deepseek-v4-pro` model chips at `https://api.deepseek.com`.
 - OpenCode Go preset at `https://opencode.ai/zen/go/v1` with the verified `deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1214) model suggestion and the mandatory `x-opencode-session` request header.
@@ -125,6 +126,12 @@ The workspace editor is unrestricted. Open any file, edit it directly with line 
 
 Agent code cards show line numbers and a Reference action. Reference pins the snippet into a dedicated pane beside the editor, with file tabs for multiple pinned replies, syntax highlighting, line numbers, Copy, and close controls. Drag the vertical divider to resize the pane, or use the maximize toggle to expand the reference over the center workspace while keeping the editor mounted and its unsaved draft intact.
 
+## Running the active file
+
+Press Run in the editor toolbar or Ctrl/Cmd+Enter while the editor is focused. Unsaved editor content is written to disk first so the output always matches the draft on screen. Typeshi resolves the runtime from the active file extension and spawns it in the active workspace root: `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, and `.cjs` use the bundled Node runtime through `ELECTRON_RUN_AS_NODE`, `.go` uses `go run`, `.py` uses `python3`, and `.sh` uses `bash`. Unsupported extensions such as `.css` fail inside the Output panel with a clear message instead of guessing a command.
+
+The Output panel opens under the editor, separate from the interactive terminal. It shows the command, a live running status with elapsed time, and stdout in light text with stderr in danger red after ANSI escape codes are stripped. When the process exits it reports `exit 0`, the failing exit code, `stopped`, or `failed`, plus the final duration. Stop sends SIGTERM to the process group and escalates to SIGKILL after 400 ms. Runs are capped at 256 KB of output, the WebSocket runner requires same-origin upgrades and workspace-jailed paths, and closing the socket or switching workspaces kills the process tree. Drag the Output separator to resize the panel; its visibility and height persist across reloads. Clear resets a finished run or empties the log of a running one, and Hide collapses the panel until the next Run.
+
 ## Typing rules
 
 Practice mode is an optional drill; the main editor itself never locks or matches against a target. In practice, the target file is fixed. Each keystroke is compared with the next target character and entered at the cursor, so a typo advances progress instead of being rejected. Wrong typed characters stay visible in danger red, and the active caret blinks red after a mistake while correct typing returns it to white. Backspace rewinds inside the typed prefix so mistakes can be corrected, while historical errors remain counted for accuracy. Paste, drop, and multiline input are blocked. Leave practice with the labeled Exit practice button in the header or press Esc while the agent settings dialog is closed.
@@ -141,6 +148,7 @@ Completing a session writes the exact source back to the active workspace file t
 | `Ctrl/Cmd+Shift+A` | Toggle agent |
 | Ctrl/Cmd+Backtick | Toggle terminal |
 | `Ctrl/Cmd+S` | Save the active editor file |
+| `Ctrl/Cmd+Enter` | Run the active file from the editor |
 | `Esc` | Exit the active practice session |
 | `Ctrl/Cmd+,` | Open agent settings |
 | `Enter` | Send agent prompt |
@@ -163,6 +171,7 @@ The Electron e2e flow covers:
 - Streaming an offline demo agent reply, pinning it into the resizable reference pane, resizing and maximizing the pane, editing and saving `snippets/fizzbuzz.ts` with both the Save button and Ctrl+S while checking the reference line numbers, then saving the agent file and toggling every panel.
 - Reloading to confirm layout persistence and workspace restore.
 - Saving DeepSeek `deepseek-v4-pro` credentials into the vault, checking no secret reaches local storage, checking mode `0600` and encryption-if-available, reloading, and clearing back to demo mode.
+- Running the active file flow: Run opens the Output panel with command, exit 0, stdout, and red stderr; Clear returns to idle and Hide collapses the panel; a long task shows running status with Stop and live output, resizes Output, then stops; dirty editor content saves through Ctrl+Enter before running; a failing Python script reports exit 3 with stripped ANSI stderr; `card.css` reports a clear unsupported error; reload preserves Output visibility and resized height.
 - Running `echo typeshi-ok` in the real terminal.
 - Switching to a second workspace through the native dialog IPC path, verifying the explorer, `state.json`, and the new PTY working directory, plus the reveal-folder path.
 - Maximizing and closing the window, then confirming the loopback server shut down.
@@ -189,8 +198,10 @@ electron/lib/         Launch args, app state, workspace seeding, vault, IPC
 packaging/            Debian postinst and postrm scripts
 scripts/              Electron bundler, icon generator, Debian packagers, resource budget
 server/               HTTP API, agent providers, workspace jail, PTY socket
+server/run/           Runner spec, output sanitizer, and run WebSocket
 shared/               DTOs, credential validation, desktop bridge contract
 src/                  React renderer (app shell, studio, explorer, agent, terminal)
+src/run/              Run state, hook, and Output panel
 tests/                Node unit tests for engine, server, and desktop modules
 e2e/                  Playwright Electron spec and workspace fixture
 workspace/            Starter workspace copied on first launch

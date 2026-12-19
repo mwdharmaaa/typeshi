@@ -1,11 +1,11 @@
 # Preview catalogue
 
-Every image is captured by the Playwright Electron flow in `e2e/electron.spec.ts` at 1920x1080, JPEG quality 80. Run `./test.sh` to regenerate the set in chronological order.
+Every image is captured by the Playwright Electron flows in `e2e/electron.spec.ts` and `e2e/run-flow.spec.ts` at 1920x1080, JPEG quality 80. Run `./test.sh` to regenerate the set in chronological order.
 
 | Image | State |
 | --- | --- |
 | ![01 landing](screenshots/01-landing.jpg) | Desktop landing state with the Typeshi title bar, workspace switcher, window controls, and all three panels open. |
-| ![02 file view](screenshots/02-file-view.jpg) | `snippets/fizzbuzz.ts` opened in the editable line-numbered editor with Copy, Save, and optional Practice actions. |
+| ![02 file view](screenshots/02-file-view.jpg) | `snippets/fizzbuzz.ts` opened in the editable line-numbered editor with Copy, Save, Run, and optional Practice actions. |
 | ![03 practice](screenshots/03-practice.jpg) | Practice mode before the first keystroke, caret at position zero, with the labeled Exit practice control in the header. |
 | ![04 practice complete](screenshots/04-practice-complete.jpg) | Every character reproduced, file saved back to the workspace. |
 | ![05 agent reply](screenshots/05-agent-reply.jpg) | Streamed agent reply parsed into a line-numbered code card with Save file, Reference, and Practice actions. |
@@ -17,3 +17,11 @@ Every image is captured by the Playwright Electron flow in `e2e/electron.spec.ts
 | ![09 agent settings](screenshots/09-agent-settings.jpg) | Agent settings dialog defaulting to DeepSeek with clickable model choices, base URL, and optional key. |
 | ![10 agent saved](screenshots/10-agent-saved.jpg) | Saved agent configuration closed the dialog and updated the header chip to `deepseek-v4-pro`. |
 | ![11 workspace switched](screenshots/11-workspace-switched.jpg) | Second workspace loaded with `hello.py`, updated title bar folder, and a terminal session whose working directory follows the new folder. |
+| ![12 run editor control](screenshots/12-run-editor-control.jpg) | `snippets/run-demo.ts` open in the editor with the primary Run action beside Copy, Save, and Practice and no Output panel yet. |
+| ![13 run success](screenshots/13-run-success.jpg) | Output panel open under the editor showing `node snippets/run-demo.ts`, `exit 0`, elapsed time, stdout lines, and the red stderr tip with the interactive terminal still below. |
+| ![14 run running](screenshots/14-run-running.jpg) | `long-task.js` mid-run with running status, live elapsed timer, streamed heartbeat output, and the red Stop action in the Output header. |
+| ![15 run stopped](screenshots/15-run-stopped.jpg) | Resized Output panel after Stop shows stopped status, final duration, and captured heartbeats with the Stop action removed. |
+| ![16 run keyboard edited](screenshots/16-run-keyboard-edited.jpg) | Dirty `run-demo.ts` draft saved and executed through Ctrl+Enter, with the new output line and no Modified chip left behind. |
+| ![17 run failure](screenshots/17-run-failure.jpg) | `failing.py` finished with `exit 3`, showing light stdout and danger-red stderr after ANSI escape stripping. |
+| ![18 run unsupported](screenshots/18-run-unsupported.jpg) | `card.css` triggered a clear `No runner configured for .css files` error inside the Output panel with no command chip. |
+| ![19 run persisted](screenshots/19-run-persisted.jpg) | Reload restored the resized Output panel in its idle state and reopened the saved `run-demo.ts` draft. |

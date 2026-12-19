@@ -311,26 +311,24 @@ export function App(): ReactElement {
                   : 'flex min-h-0 min-w-0 flex-1 flex-col'
               }
             >
-              <div className="flex min-h-0 min-w-0 flex-1">
-                <StudioPane
-                  workspace={workspace}
-                  explorerVisible={layout.explorer}
-                  agentVisible={layout.agent}
-                  practice={practice}
-                  practiceSaved={practiceSaved}
-                  practiceSaving={practiceSaving}
-                  onShowExplorer={() => show('explorer')}
-                  onShowAgent={() => show('agent')}
-                  onSavePractice={(code) => void handleSavePractice(code)}
-                  onExitPractice={exitPractice}
-                  onOpenFile={(path) => void openPracticedFile(path)}
-                  onSaveFile={saveEditorFile}
-                  onPracticeFile={startPractice}
-                  onRunFile={runFile}
-                />
-              </div>
+              <StudioPane
+                workspace={workspace}
+                explorerVisible={layout.explorer}
+                agentVisible={layout.agent}
+                practice={practice}
+                practiceSaved={practiceSaved}
+                practiceSaving={practiceSaving}
+                onShowExplorer={() => show('explorer')}
+                onShowAgent={() => show('agent')}
+                onSavePractice={(code) => void handleSavePractice(code)}
+                onExitPractice={exitPractice}
+                onOpenFile={(path) => void openPracticedFile(path)}
+                onSaveFile={saveEditorFile}
+                onPracticeFile={startPractice}
+                onRunFile={runFile}
+              />
 
-              {run.open ? (
+              {layout.runOutput ? (
                 <div
                   className="resizer"
                   role="separator"
@@ -340,7 +338,7 @@ export function App(): ReactElement {
                 />
               ) : null}
 
-              {run.open ? (
+              {layout.runOutput ? (
                 <OutputPanel
                   state={run.state}
                   height={layout.runOutputHeight}

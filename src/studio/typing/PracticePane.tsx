@@ -27,7 +27,7 @@ export function PracticePane(props: Props): ReactElement {
   const completed = typing.state.finishedAt !== null;
 
   return (
-    <section className="relative flex h-full min-h-0 flex-col bg-canvas">
+    <section className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-canvas">
       <TypingHeader
         path={session.path}
         language={session.language}

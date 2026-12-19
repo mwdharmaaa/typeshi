@@ -5,11 +5,9 @@ import type { RunState } from './run-state';
 
 export type RunApi = {
   state: RunState;
-  open: boolean;
   run: (path: string) => void;
   stop: () => void;
   clear: () => void;
-  close: () => void;
   reset: () => void;
 };
 
@@ -26,7 +24,6 @@ function closeSocket(socket: WebSocket | null): void {
 
 export function useRun(onOpen: () => void): RunApi {
   const [state, setState] = useState<RunState>(EMPTY_RUN);
-  const [open, setOpen] = useState(false);
   const socketRef = useRef<WebSocket | null>(null);
   const runIdRef = useRef(0);
 
@@ -38,7 +35,6 @@ export function useRun(onOpen: () => void): RunApi {
       socketRef.current = null;
 
       setState(startRunState(path));
-      setOpen(true);
       onOpen();
 
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
@@ -93,14 +89,11 @@ export function useRun(onOpen: () => void): RunApi {
     );
   }, []);
 
-  const close = useCallback(() => setOpen(false), []);
-
   const reset = useCallback(() => {
     runIdRef.current += 1;
     closeSocket(socketRef.current);
     socketRef.current = null;
     setState(EMPTY_RUN);
-    setOpen(false);
   }, []);
 
   useEffect(
@@ -112,5 +105,5 @@ export function useRun(onOpen: () => void): RunApi {
     [],
   );
 
-  return { state, open, run, stop, clear, close, reset };
+  return { state, run, stop, clear, reset };
 }

@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T02:03:44.139Z",
-  "verifiedPackages": 6,
+  "generatedAt": "2026-12-19T02:36:57.183Z",
+  "verifiedPackages": 7,
   "openGaps": 0,
   "packages": [
     {
@@ -91,6 +91,20 @@
       "markdown": "../tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.pdf",
       "seal": "6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9"
+    },
+    {
+      "scope": "task",
+      "id": "task-010",
+      "title": "Add local HTML preview to the run flow",
+      "packagePath": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 3,
+      "manifest": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/manifest.json",
+      "markdown": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.pdf",
+      "seal": "af9d736567e64bd2de12060e93f41d3ed71c8e84ed9e2390912f0d5aa936597b"
     }
   ],
   "screenshots": [
@@ -351,6 +365,33 @@
       "feature": "run",
       "relativePath": "screenshots/studio/run/persisted.png",
       "sha256": "691b80322def8aaeff7c995cae9d2b72952e66820b24a5d9395ded5753156f81",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-preview-html",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/html-preview.png",
+      "sha256": "e4a30afbfc0e8505bf641c0d1a5a7083a1b251d23dee1de32b6eeb77385a9a40",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-preview-html-rerun",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/html-rerun.png",
+      "sha256": "abc82ef35a9fc1f9671f244c50f397897d67499adfb2e5bc51a9b7caf1c0bf10",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-preview-html-reloaded",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/html-reloaded.png",
+      "sha256": "760f8bdd01ffc439df47f100598024ee391e937de0bf81626cb5e12586460236",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

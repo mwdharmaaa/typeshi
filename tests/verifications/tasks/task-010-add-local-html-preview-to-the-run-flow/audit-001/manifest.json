@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-010",
+    "title": "Add local HTML preview to the run flow",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "html-preview",
+        "priority": "must",
+        "statement": "Running an HTML or HTM file from the editor saves pending edits and opens a local Preview panel that renders the file with relative CSS, JavaScript, and workspace assets."
+      },
+      {
+        "id": "preview-controls",
+        "priority": "must",
+        "statement": "Preview exposes path chip, local status, Reload preview, and Hide preview inside the resizable persisted Output slot and reruns when the HTML is run again."
+      },
+      {
+        "id": "preview-isolation",
+        "priority": "must",
+        "statement": "The loopback preview route jails workspace paths, serves correct MIME types with no-store and frame isolation headers, and the sandboxed iframe blocks parent studio document access."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task010-r1-20261219",
+    "screenshots": 3,
+    "generatedAt": 1797647817183,
+    "markdownSha256": "39e101d747960fc3e6d30b131b22f958d06d93b16722ffef5c9d2cec24d323cc",
+    "pdfSha256": "8cfa3db02b6e6dd51aa44befc59986f0c390b23827018199b417d49b711af935",
+    "seal": "af9d736567e64bd2de12060e93f41d3ed71c8e84ed9e2390912f0d5aa936597b",
+    "packagePath": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task010-r1-20261219",
+      "screenshots": 3,
+      "generatedAt": "2026-12-19T02:36:57.183Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-preview-html",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Local HTML preview with relative CSS and JS",
+      "expected": "The Preview panel opens under the editor with the path chip, local status, Reload and Hide actions, and renders the HTML with sibling CSS and JavaScript inside a sandboxed white iframe.",
+      "feature": "preview",
+      "kind": "default",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/html-preview.png",
+      "sha256": "e4a30afbfc0e8505bf641c0d1a5a7083a1b251d23dee1de32b6eeb77385a9a40",
+      "auditType": "task",
+      "auditId": "task-010"
+    },
+    {
+      "id": "studio-preview-html-rerun",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Edited HTML rerun through Ctrl+Enter",
+      "expected": "The draft saves to disk, the Modified chip clears, and the Preview reloads to show the new paragraph in light text inside the dark card.",
+      "feature": "preview",
+      "kind": "rerun",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/html-rerun.png",
+      "sha256": "abc82ef35a9fc1f9671f244c50f397897d67499adfb2e5bc51a9b7caf1c0bf10",
+      "auditType": "task",
+      "auditId": "task-010"
+    },
+    {
+      "id": "studio-preview-html-reloaded",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Disk edit applied through Reload preview",
+      "expected": "Reload preview refreshes the iframe from disk and shows the added Reloaded after disk edit line while the editor draft and Preview controls stay mounted.",
+      "feature": "preview",
+      "kind": "reloaded",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/html-reloaded.png",
+      "sha256": "760f8bdd01ffc439df47f100598024ee391e937de0bf81626cb5e12586460236",
+      "auditType": "task",
+      "auditId": "task-010"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task010-r1-20261219",
+    "gitCommit": "b3f64f6303618e5106fb0914ef892717f632be8f",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

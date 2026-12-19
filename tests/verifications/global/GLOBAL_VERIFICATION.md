@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-19T02:03:44.139Z
+- Generated: 2026-12-19T02:36:57.183Z
 - Project: typeshi
-- Verified packages: 6
+- Verified packages: 7
 - Open gaps: 0
 
 ## Executive Result
 
-All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, the explicit practice exit control with Escape handling, and the active-file Run flow with its resizable Output panel. No open verification gaps remain.
+All seven Typeshi task packages are sealed at 100/100 with 32 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, the explicit practice exit control with Escape handling, the active-file Run flow with its resizable Output panel, and the local HTML Preview panel with relative CSS and JavaScript loading, Ctrl+Enter rerun, and disk reload. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -21,6 +21,7 @@ All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron sc
 | task | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | 1 | VERIFIED | 100/100 | 4 |
 | task | `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` | 1 | VERIFIED | 100/100 | 8 |
+| task | `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` | 1 | VERIFIED | 100/100 | 3 |
 
 ## Verified Pages and Features
 
@@ -55,6 +56,9 @@ All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron sc
 | / | run | studio-run-failure | 100/100 | [studio-run-failure](#studio-run-failure) |
 | / | run | studio-run-unsupported | 100/100 | [studio-run-unsupported](#studio-run-unsupported) |
 | / | run | studio-run-persisted | 100/100 | [studio-run-persisted](#studio-run-persisted) |
+| / | preview | studio-preview-html | 100/100 | [studio-preview-html](#studio-preview-html) |
+| / | preview | studio-preview-html-rerun | 100/100 | [studio-preview-html-rerun](#studio-preview-html-rerun) |
+| / | preview | studio-preview-html-reloaded | 100/100 | [studio-preview-html-reloaded](#studio-preview-html-reloaded) |
 
 ## Global Evidence Gallery
 
@@ -435,6 +439,45 @@ All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron sc
 - Screenshot path: `screenshots/studio/run/persisted.png`
 - SHA-256: `691b80322def8aaeff7c995cae9d2b72952e66820b24a5d9395ded5753156f81`
 
+### studio-preview-html
+
+![Local HTML preview with relative CSS and JS](screenshots/studio/preview/html-preview.png)
+
+- Scope: `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` (revision 1)
+- Page: `/`
+- Feature: preview (default)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/preview/html-preview.png`
+- SHA-256: `e4a30afbfc0e8505bf641c0d1a5a7083a1b251d23dee1de32b6eeb77385a9a40`
+
+### studio-preview-html-rerun
+
+![Edited HTML rerun through Ctrl+Enter](screenshots/studio/preview/html-rerun.png)
+
+- Scope: `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` (revision 1)
+- Page: `/`
+- Feature: preview (rerun)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/preview/html-rerun.png`
+- SHA-256: `abc82ef35a9fc1f9671f244c50f397897d67499adfb2e5bc51a9b7caf1c0bf10`
+
+### studio-preview-html-reloaded
+
+![Disk edit applied through Reload preview](screenshots/studio/preview/html-reloaded.png)
+
+- Scope: `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` (revision 1)
+- Page: `/`
+- Feature: preview (reloaded)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/preview/html-reloaded.png`
+- SHA-256: `760f8bdd01ffc439df47f100598024ee391e937de0bf81626cb5e12586460236`
+
 ## Gaps
 
 - None.
@@ -443,5 +486,5 @@ All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron sc
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 29 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`
+- Verified screenshots: 32 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `af9d736567e64bd2de12060e93f41d3ed71c8e84ed9e2390912f0d5aa936597b`

@@ -4,7 +4,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 
 ## Current status
 
-- Verified packages: 6
+- Verified packages: 7
 - Minimum score: 100/100
 - Open gaps: 0
 
@@ -18,6 +18,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 | task-007 | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | verified | 100/100 |
 | task-008 | `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` | verified | 100/100 |
 | task-009 | `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` | verified | 100/100 |
+| task-010 | `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` | verified | 100/100 |
 
 ## Reproduce the evidence
 

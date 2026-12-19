@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T02:03:44.139Z",
+  "generatedAt": "2026-12-19T02:36:57.183Z",
   "packages": [
     {
       "scope": "task",
@@ -86,6 +86,20 @@
       "manifest": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/manifest.json",
       "markdown": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-010",
+      "title": "Add local HTML preview to the run flow",
+      "packagePath": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task010-r1-20261219",
+      "screenshots": 3,
+      "manifest": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/manifest.json",
+      "markdown": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

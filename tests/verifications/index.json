@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T04:04:24.701Z",
+  "generatedAt": "2026-12-19T04:30:57.587Z",
   "packages": [
     {
       "scope": "task",
@@ -114,6 +114,20 @@
       "manifest": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/manifest.json",
       "markdown": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-012",
+      "title": "Preview CSS through linked HTML and detect nested HTML project entry",
+      "packagePath": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task012-r1-20261219",
+      "screenshots": 2,
+      "manifest": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/manifest.json",
+      "markdown": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

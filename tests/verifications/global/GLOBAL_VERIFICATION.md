@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-19T04:04:24.701Z
+- Generated: 2026-12-19T04:30:57.587Z
 - Project: typeshi
-- Verified packages: 8
+- Verified packages: 9
 - Open gaps: 0
 
 ## Executive Result
 
-All eight Typeshi task packages are sealed at 100/100 with 35 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, the explicit practice exit control with Escape handling, the active-file Run flow, the floating browser-like HTML Preview window, and the project runner with Run options menu, multi-file project output, hidden idle Output, and active agent context indicator. No open verification gaps remain.
+All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash reply, mistake-tolerant practice, the editable editor plus reference pane, explicit practice exit, active-file Run flow, floating HTML Preview window, project runner with Run options menu and agent context indicator, and CSS run preview resolution with nested HTML project detection. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -23,6 +23,7 @@ All eight Typeshi task packages are sealed at 100/100 with 35 reviewed Electron 
 | task | `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` | 1 | VERIFIED | 100/100 | 8 |
 | task | `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` | 2 | VERIFIED | 100/100 | 3 |
 | task | `tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001` | 1 | VERIFIED | 100/100 | 3 |
+| task | `tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 
 ## Verified Pages and Features
 
@@ -63,6 +64,8 @@ All eight Typeshi task packages are sealed at 100/100 with 35 reviewed Electron 
 | / | project | studio-project-run-options | 100/100 | [studio-project-run-options](#studio-project-run-options) |
 | / | project | studio-project-run-output | 100/100 | [studio-project-run-output](#studio-project-run-output) |
 | / | output | studio-output-idle-removed | 100/100 | [studio-output-idle-removed](#studio-output-idle-removed) |
+| / | preview | studio-css-run-source | 100/100 | [studio-css-run-source](#studio-css-run-source) |
+| / | preview | studio-css-run-preview | 100/100 | [studio-css-run-preview](#studio-css-run-preview) |
 
 ## Global Evidence Gallery
 
@@ -520,6 +523,32 @@ All eight Typeshi task packages are sealed at 100/100 with 35 reviewed Electron 
 - Screenshot path: `screenshots/studio/run/idle-output-removed.png`
 - SHA-256: `f59a901adc766f5a6f0d1f09f524af41f32bb0aa98348a508bc17ce68f67963b`
 
+### studio-css-run-source
+
+![CSS file ready to run](screenshots/studio/preview/css-source.png)
+
+- Scope: `tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001` (revision 1)
+- Page: `/`
+- Feature: preview (source)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/preview/css-source.png`
+- SHA-256: `5ac32d0fcff10566c42cd2d461f1bef4935987ebc86d029c5f9c55756bb09aa6`
+
+### studio-css-run-preview
+
+![CSS run opens linked HTML preview](screenshots/studio/preview/css-preview.png)
+
+- Scope: `tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001` (revision 1)
+- Page: `/`
+- Feature: preview (css-link)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/preview/css-preview.png`
+- SHA-256: `b1964d20f2a9be879f03e59f3653b20dbf7ad910c8b2ec58a579d000206a4d1f`
+
 ## Gaps
 
 - None.
@@ -528,5 +557,5 @@ All eight Typeshi task packages are sealed at 100/100 with 35 reviewed Electron 
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 35 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`
+- Verified screenshots: 37 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`, `e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4`

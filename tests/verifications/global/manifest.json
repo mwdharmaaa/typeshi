@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T04:04:24.701Z",
-  "verifiedPackages": 8,
+  "generatedAt": "2026-12-19T04:30:57.587Z",
+  "verifiedPackages": 9,
   "openGaps": 0,
   "packages": [
     {
@@ -119,6 +119,20 @@
       "markdown": "../tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.pdf",
       "seal": "fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706"
+    },
+    {
+      "scope": "task",
+      "id": "task-012",
+      "title": "Preview CSS through linked HTML and detect nested HTML project entry",
+      "packagePath": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 2,
+      "manifest": "../tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/manifest.json",
+      "markdown": "../tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.pdf",
+      "seal": "e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4"
     }
   ],
   "screenshots": [
@@ -433,6 +447,24 @@
       "feature": "output",
       "relativePath": "screenshots/studio/run/idle-output-removed.png",
       "sha256": "f59a901adc766f5a6f0d1f09f524af41f32bb0aa98348a508bc17ce68f67963b",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-css-run-source",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/css-source.png",
+      "sha256": "5ac32d0fcff10566c42cd2d461f1bef4935987ebc86d029c5f9c55756bb09aa6",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-css-run-preview",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/css-preview.png",
+      "sha256": "b1964d20f2a9be879f03e59f3653b20dbf7ad910c8b2ec58a579d000206a4d1f",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

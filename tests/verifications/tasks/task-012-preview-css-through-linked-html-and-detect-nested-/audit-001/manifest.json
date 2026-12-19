@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-012",
+    "title": "Preview CSS through linked HTML and detect nested HTML project entry",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "css-preview-run",
+        "priority": "must",
+        "statement": "Running CSS resolves the linked HTML page by href, query/hash stripping, workspace absolute path, or sibling index fallback and opens floating Preview; missing HTML reports a clear error."
+      },
+      {
+        "id": "nested-html-project",
+        "priority": "must",
+        "statement": "HTML project entry detection prefers root index.html or index.htm, then the shallowest nested index entry, and returns a preview plan for nested HTML folders."
+      },
+      {
+        "id": "run-protocol",
+        "priority": "must",
+        "statement": "The run socket sends a preview event for CSS targets without spawning a process and useRun opens the floating Preview overlay with no idle Output."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task012-r1-20261219",
+    "screenshots": 2,
+    "generatedAt": 1797654657588,
+    "markdownSha256": "464707fb9b968c5920dd9515d5da4e8757f81952a5c070e589df72ea1907a01d",
+    "pdfSha256": "36437957262224c063229912bbc9d093bf6c62bb15c3fb77028c5e444517258d",
+    "seal": "e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4",
+    "packagePath": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task012-r1-20261219",
+      "screenshots": 2,
+      "generatedAt": "2026-12-19T04:30:57.587Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-css-run-source",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "CSS file ready to run",
+      "expected": "The editor shows snippets/preview-demo.css with CSS chip, Run action, and active Agent context while no idle Output panel is rendered.",
+      "feature": "preview",
+      "kind": "source",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/css-source.png",
+      "sha256": "5ac32d0fcff10566c42cd2d461f1bef4935987ebc86d029c5f9c55756bb09aa6",
+      "auditType": "task",
+      "auditId": "task-012"
+    },
+    {
+      "id": "studio-css-run-preview",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "CSS run opens linked HTML preview",
+      "expected": "Running snippets/preview-demo.css opens the floating Preview window on linked snippets/preview-demo.html with applied card styles, script text, Reload preview, and Close preview.",
+      "feature": "preview",
+      "kind": "css-link",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/css-preview.png",
+      "sha256": "b1964d20f2a9be879f03e59f3653b20dbf7ad910c8b2ec58a579d000206a4d1f",
+      "auditType": "task",
+      "auditId": "task-012"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task012-r1-20261219",
+    "gitCommit": "9348627a45cc36131336671c3b13f8e3a2b1fee6",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

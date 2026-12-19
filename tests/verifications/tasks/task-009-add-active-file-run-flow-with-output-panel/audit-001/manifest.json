@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-009",
+    "title": "Add active file run flow with output panel",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "run-flow",
+        "priority": "must",
+        "statement": "Running the active file from the editor saves pending edits first, executes it in the active workspace, and streams clean stdout and stderr into an in-editor Output panel."
+      },
+      {
+        "id": "run-control",
+        "priority": "must",
+        "statement": "The Output panel exposes command, status, elapsed time, exit code, Stop, Clear, and Hide controls with persisted visibility and resizable height."
+      },
+      {
+        "id": "run-errors",
+        "priority": "must",
+        "statement": "Unsupported files and failing processes produce clear error states while keeping the editor and interactive terminal usable."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task009-r1-20261219",
+    "screenshots": 8,
+    "generatedAt": 1797645824139,
+    "markdownSha256": "143d3f2450d9d0dfac39f7fb1442543b9a9af457ba33fde9a7cfe73f58629f52",
+    "pdfSha256": "4e95f76e4993a74c46fa6909efb16404c084fd65e3e002bd665efd16d919574b",
+    "seal": "6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9",
+    "packagePath": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task009-r1-20261219",
+      "screenshots": 8,
+      "generatedAt": "2026-12-19T02:03:44.139Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-run-editor-control",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Run control in editor toolbar",
+      "expected": "The active file shows a primary Run action with Copy, Save, and Practice in the editor toolbar while the Output panel stays closed.",
+      "feature": "run",
+      "kind": "control",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/editor-control.png",
+      "sha256": "862e58f00ab79f0698b2d76c93ea751debd418b4a435682b1961c65f04a647d6",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-success",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Successful run with clean Output panel",
+      "expected": "Running run-demo.ts opens the Output panel showing node snippets/run-demo.ts, exit 0, elapsed time, light stdout lines, and a danger-red stderr tip while the terminal stays separate.",
+      "feature": "run",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/success.png",
+      "sha256": "47af2837fedb95672dd428b835e3756e0e1611d39062ea1060a4588c9d163eb9",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-running",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Live running state with Stop action",
+      "expected": "A long-running task shows running status, a live elapsed timer, streamed output, and a visible Stop button in the Output header.",
+      "feature": "run",
+      "kind": "running",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/running.png",
+      "sha256": "b10099ccf8761bf3c247a44576dcf7a715ffd041b3b873f108b8bc6afcfbaaac",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-stopped",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Stopped run after stop and output resize",
+      "expected": "Clicking Stop stops the task, removes the Stop button, reports stopped with final duration, and preserves the resized Output height.",
+      "feature": "run",
+      "kind": "stopped",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/stopped.png",
+      "sha256": "a8142d94933a7ab19cc0b1011e5b357ac61a39546f2ee3d2ac432147f66c3787",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-keyboard-edited",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Ctrl+Enter saves dirty draft before running",
+      "expected": "A modified editor draft is saved to disk and executed by Ctrl+Enter with the new output line and no Modified chip remaining.",
+      "feature": "run",
+      "kind": "keyboard",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/keyboard-edited.png",
+      "sha256": "4496f0dc90d251c91601c9c485434e3b4df703ec8bd833053e8e6b4e71c8982e",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-failure",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Failing run with stdout and red stderr",
+      "expected": "A failing Python script reports exit 3 with a danger-red status, light stdout, and red stderr after ANSI escape stripping.",
+      "feature": "run",
+      "kind": "error",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/failure.png",
+      "sha256": "47e05d556ea3e84064255e8d4baa6116c6ee49aa922a13bb29a02e0a238d9619",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-unsupported",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Unsupported file error state",
+      "expected": "Running an unsupported CSS file keeps the editor open and shows No runner configured for .css files inside the Output panel with error status and no command chip.",
+      "feature": "run",
+      "kind": "error",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/unsupported.png",
+      "sha256": "bfc48c533a4044790a1a6885402353427380157c3c552d2b4f26af3ff4910ae3",
+      "auditType": "task",
+      "auditId": "task-009"
+    },
+    {
+      "id": "studio-run-persisted",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Persisted Output panel after reload",
+      "expected": "Reloading restores the Output panel open at its resized height in idle state and reopens the saved editor draft.",
+      "feature": "run",
+      "kind": "persisted",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/persisted.png",
+      "sha256": "691b80322def8aaeff7c995cae9d2b72952e66820b24a5d9395ded5753156f81",
+      "auditType": "task",
+      "auditId": "task-009"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task009-r1-20261219",
+    "gitCommit": "2895143a6b11e3c59751be0a48d6f96e00f5338e",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

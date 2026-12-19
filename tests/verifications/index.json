@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T00:33:21.311Z",
+  "generatedAt": "2026-12-19T02:03:44.139Z",
   "packages": [
     {
       "scope": "task",
@@ -72,6 +72,20 @@
       "manifest": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/manifest.json",
       "markdown": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-009",
+      "title": "Add active file run flow with output panel",
+      "packagePath": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task009-r1-20261219",
+      "screenshots": 8,
+      "manifest": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/manifest.json",
+      "markdown": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

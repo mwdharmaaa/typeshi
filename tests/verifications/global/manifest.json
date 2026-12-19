@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T00:33:21.311Z",
-  "verifiedPackages": 5,
+  "generatedAt": "2026-12-19T02:03:44.139Z",
+  "verifiedPackages": 6,
   "openGaps": 0,
   "packages": [
     {
@@ -77,6 +77,20 @@
       "markdown": "../tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.pdf",
       "seal": "e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77"
+    },
+    {
+      "scope": "task",
+      "id": "task-009",
+      "title": "Add active file run flow with output panel",
+      "packagePath": "tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 8,
+      "manifest": "../tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/manifest.json",
+      "markdown": "../tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001/VERIFICATION.pdf",
+      "seal": "6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9"
     }
   ],
   "screenshots": [
@@ -265,6 +279,78 @@
       "feature": "editor",
       "relativePath": "screenshots/studio/editor/after-exit.png",
       "sha256": "c533c0b41eb04789c91fb4baff97dabf3b2f777eb469aa8c1a03a145184e6805",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-editor-control",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/editor-control.png",
+      "sha256": "862e58f00ab79f0698b2d76c93ea751debd418b4a435682b1961c65f04a647d6",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-success",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/success.png",
+      "sha256": "47af2837fedb95672dd428b835e3756e0e1611d39062ea1060a4588c9d163eb9",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-running",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/running.png",
+      "sha256": "b10099ccf8761bf3c247a44576dcf7a715ffd041b3b873f108b8bc6afcfbaaac",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-stopped",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/stopped.png",
+      "sha256": "a8142d94933a7ab19cc0b1011e5b357ac61a39546f2ee3d2ac432147f66c3787",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-keyboard-edited",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/keyboard-edited.png",
+      "sha256": "4496f0dc90d251c91601c9c485434e3b4df703ec8bd833053e8e6b4e71c8982e",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-failure",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/failure.png",
+      "sha256": "47e05d556ea3e84064255e8d4baa6116c6ee49aa922a13bb29a02e0a238d9619",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-unsupported",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/unsupported.png",
+      "sha256": "bfc48c533a4044790a1a6885402353427380157c3c552d2b4f26af3ff4910ae3",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-run-persisted",
+      "feature": "run",
+      "relativePath": "screenshots/studio/run/persisted.png",
+      "sha256": "691b80322def8aaeff7c995cae9d2b72952e66820b24a5d9395ded5753156f81",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

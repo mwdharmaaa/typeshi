@@ -4,7 +4,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 
 ## Current status
 
-- Verified packages: 5
+- Verified packages: 6
 - Minimum score: 100/100
 - Open gaps: 0
 
@@ -17,6 +17,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 | task-005 | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | verified | 100/100 |
 | task-007 | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | verified | 100/100 |
 | task-008 | `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` | verified | 100/100 |
+| task-009 | `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` | verified | 100/100 |
 
 ## Reproduce the evidence
 

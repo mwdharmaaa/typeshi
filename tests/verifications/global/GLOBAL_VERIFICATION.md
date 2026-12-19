@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-19T00:33:21.311Z
+- Generated: 2026-12-19T02:03:44.139Z
 - Project: typeshi
-- Verified packages: 5
+- Verified packages: 6
 - Open gaps: 0
 
 ## Executive Result
 
-All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, and the explicit practice exit control with Escape handling. No open verification gaps remain.
+All six Typeshi task packages are sealed at 100/100 with 29 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, the explicit practice exit control with Escape handling, and the active-file Run flow with its resizable Output panel. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -20,6 +20,7 @@ All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron s
 | task | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | 1 | VERIFIED | 100/100 | 4 |
 | task | `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` | 1 | VERIFIED | 100/100 | 2 |
+| task | `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` | 1 | VERIFIED | 100/100 | 8 |
 
 ## Verified Pages and Features
 
@@ -46,6 +47,14 @@ All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron s
 | / | reference | studio-reference-maximized | 100/100 | [studio-reference-maximized](#studio-reference-maximized) |
 | / | practice | studio-practice-exit-control | 100/100 | [studio-practice-exit-control](#studio-practice-exit-control) |
 | / | editor | studio-workspace-editor-restored | 100/100 | [studio-workspace-editor-restored](#studio-workspace-editor-restored) |
+| / | run | studio-run-editor-control | 100/100 | [studio-run-editor-control](#studio-run-editor-control) |
+| / | run | studio-run-success | 100/100 | [studio-run-success](#studio-run-success) |
+| / | run | studio-run-running | 100/100 | [studio-run-running](#studio-run-running) |
+| / | run | studio-run-stopped | 100/100 | [studio-run-stopped](#studio-run-stopped) |
+| / | run | studio-run-keyboard-edited | 100/100 | [studio-run-keyboard-edited](#studio-run-keyboard-edited) |
+| / | run | studio-run-failure | 100/100 | [studio-run-failure](#studio-run-failure) |
+| / | run | studio-run-unsupported | 100/100 | [studio-run-unsupported](#studio-run-unsupported) |
+| / | run | studio-run-persisted | 100/100 | [studio-run-persisted](#studio-run-persisted) |
 
 ## Global Evidence Gallery
 
@@ -322,6 +331,110 @@ All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron s
 - Screenshot path: `screenshots/studio/editor/after-exit.png`
 - SHA-256: `c533c0b41eb04789c91fb4baff97dabf3b2f777eb469aa8c1a03a145184e6805`
 
+### studio-run-editor-control
+
+![Run control in editor toolbar](screenshots/studio/run/editor-control.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (control)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/editor-control.png`
+- SHA-256: `862e58f00ab79f0698b2d76c93ea751debd418b4a435682b1961c65f04a647d6`
+
+### studio-run-success
+
+![Successful run with clean Output panel](screenshots/studio/run/success.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (success)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/success.png`
+- SHA-256: `47af2837fedb95672dd428b835e3756e0e1611d39062ea1060a4588c9d163eb9`
+
+### studio-run-running
+
+![Live running state with Stop action](screenshots/studio/run/running.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (running)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/running.png`
+- SHA-256: `b10099ccf8761bf3c247a44576dcf7a715ffd041b3b873f108b8bc6afcfbaaac`
+
+### studio-run-stopped
+
+![Stopped run after stop and output resize](screenshots/studio/run/stopped.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (stopped)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/stopped.png`
+- SHA-256: `a8142d94933a7ab19cc0b1011e5b357ac61a39546f2ee3d2ac432147f66c3787`
+
+### studio-run-keyboard-edited
+
+![Ctrl+Enter saves dirty draft before running](screenshots/studio/run/keyboard-edited.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (keyboard)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/keyboard-edited.png`
+- SHA-256: `4496f0dc90d251c91601c9c485434e3b4df703ec8bd833053e8e6b4e71c8982e`
+
+### studio-run-failure
+
+![Failing run with stdout and red stderr](screenshots/studio/run/failure.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (error)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/failure.png`
+- SHA-256: `47e05d556ea3e84064255e8d4baa6116c6ee49aa922a13bb29a02e0a238d9619`
+
+### studio-run-unsupported
+
+![Unsupported file error state](screenshots/studio/run/unsupported.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (error)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/unsupported.png`
+- SHA-256: `bfc48c533a4044790a1a6885402353427380157c3c552d2b4f26af3ff4910ae3`
+
+### studio-run-persisted
+
+![Persisted Output panel after reload](screenshots/studio/run/persisted.png)
+
+- Scope: `tasks/task-009-add-active-file-run-flow-with-output-panel/audit-001` (revision 1)
+- Page: `/`
+- Feature: run (persisted)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/run/persisted.png`
+- SHA-256: `691b80322def8aaeff7c995cae9d2b72952e66820b24a5d9395ded5753156f81`
+
 ## Gaps
 
 - None.
@@ -330,5 +443,5 @@ All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron s
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 21 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`
+- Verified screenshots: 29 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`

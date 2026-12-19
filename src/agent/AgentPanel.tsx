@@ -16,6 +16,7 @@ import { AgentReply } from './AgentReply';
 type Props = {
   status: AgentStatus | null;
   chat: AgentChat;
+  contextPath: string | null;
   onPractice: (segment: CodeSegment) => void;
   onReference: (id: string, segment: CodeSegment) => void;
   onSave: (segment: CodeSegment) => void;
@@ -201,13 +202,22 @@ export function AgentPanel(props: Props): ReactElement {
               }
             }}
             rows={2}
-            placeholder="Ask for a snippet to reference..."
+            placeholder="Ask for code or an edit in this workspace..."
             aria-label="Prompt the agent"
             className="block max-h-40 min-h-[58px] w-full resize-none bg-transparent px-3 pt-2.5 text-[12.5px] leading-relaxed text-ink outline-none placeholder:text-muted"
             spellCheck={false}
           />
-          <div className="flex items-center justify-between px-2 pb-2">
-            <span className="text-[10px] text-muted">Enter to send, shift+enter for a line</span>
+          <div className="flex items-center justify-between gap-2 px-2 pb-2">
+            <span
+              className="min-w-0 truncate text-[10px] text-muted"
+              title={
+                props.contextPath
+                  ? `Agent reads ${props.contextPath} and workspace files`
+                  : 'Agent reads workspace files'
+              }
+            >
+              {props.contextPath ? `Context: ${props.contextPath}` : 'Workspace context on'}
+            </span>
             {props.chat.busy ? (
               <button
                 type="button"

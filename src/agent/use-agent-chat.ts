@@ -19,7 +19,10 @@ export type AgentChat = {
   clear: () => void;
 };
 
-export function useAgentChat(credentials: AgentCredentials | null): AgentChat {
+export function useAgentChat(
+  credentials: AgentCredentials | null,
+  activePath: string | null,
+): AgentChat {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
@@ -67,6 +70,7 @@ export function useAgentChat(credentials: AgentCredentials | null): AgentChat {
         await streamAgent(
           history,
           credentials,
+          activePath,
           (event) => {
             if (event.type === 'delta') {
               updateMessage(assistantId, (message) => ({
@@ -105,7 +109,7 @@ export function useAgentChat(credentials: AgentCredentials | null): AgentChat {
         setBusy(false);
       }
     },
-    [credentials, messages, updateMessage],
+    [activePath, credentials, messages, updateMessage],
   );
 
   const stop = useCallback(() => {

@@ -3,13 +3,14 @@ import type { AgentCredentials, AgentMessage, AgentStreamEvent } from '@shared/t
 export async function streamAgent(
   messages: AgentMessage[],
   credentials: AgentCredentials | null,
+  activePath: string | null,
   onEvent: (event: AgentStreamEvent) => void,
   signal: AbortSignal,
 ): Promise<void> {
   const response = await fetch('/api/agent', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages, credentials }),
+    body: JSON.stringify({ messages, credentials, activePath }),
     signal,
   });
 

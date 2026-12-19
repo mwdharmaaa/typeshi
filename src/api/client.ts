@@ -1,3 +1,4 @@
+import type { ProjectPlanResponse } from '@shared/run';
 import type { AgentStatus, FilePayload, WorkspaceTree } from '@shared/types';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -41,4 +42,7 @@ export const api = {
     }),
 
   agentStatus: (): Promise<AgentStatus> => request<AgentStatus>('/api/agent/status'),
+
+  projectPlan: (): Promise<ProjectPlanResponse> =>
+    request<ProjectPlanResponse>('/api/project/plan'),
 };

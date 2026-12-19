@@ -146,10 +146,6 @@ export function OutputPanel({ state, height, onStop, onClear, onClose }: Props):
           <p className="text-muted">Finished with no output.</p>
         ) : state.status === 'stopped' ? (
           <p className="text-muted">Run stopped before producing output.</p>
-        ) : state.status === 'idle' ? (
-          <p className="text-muted">
-            Press Run or Ctrl+Enter in the editor to execute the active file.
-          </p>
         ) : (
           <p className="text-muted">
             {state.exitCode !== null ? `Exited with code ${state.exitCode}.` : 'Run failed.'}

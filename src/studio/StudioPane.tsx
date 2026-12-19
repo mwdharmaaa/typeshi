@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import type { ProjectRunPlan } from '@shared/run';
 import { CodeView } from './CodeView';
 import { EmptyState } from './EmptyState';
 import { PracticePane } from './typing/PracticePane';
@@ -21,6 +22,8 @@ type Props = {
   onSaveFile: (path: string, content: string) => Promise<boolean>;
   onPracticeFile: (file: OpenFile, code?: string) => void;
   onRunFile: (path: string) => void;
+  projectPlan: ProjectRunPlan | null;
+  onRunProject: (plan: ProjectRunPlan) => void;
 };
 
 export function StudioPane(props: Props): ReactElement {
@@ -54,9 +57,11 @@ export function StudioPane(props: Props): ReactElement {
         {activeFile ? (
           <CodeView
             file={activeFile}
+            projectPlan={props.projectPlan}
             onSave={(content) => props.onSaveFile(activeFile.path, content)}
             onPractice={(code) => props.onPracticeFile(activeFile, code)}
             onRun={props.onRunFile}
+            onRunProject={props.onRunProject}
           />
         ) : openingPath ? (
           <div className="grid h-full place-items-center text-[12px] text-muted">

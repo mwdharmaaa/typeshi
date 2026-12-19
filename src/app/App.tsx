@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { ProjectRunPlan } from '@shared/run';
 import type { AgentCredentials, AgentStatus, CodeSegment } from '@shared/types';
 import { api } from '@/api/client';
 import { AgentPanel } from '@/agent/AgentPanel';
@@ -41,13 +42,16 @@ export function App(): ReactElement {
   const run = useRun(showRunOutput);
   const resetRun = run.reset;
   const runFile = run.run;
+  const runProject = run.runProject;
   const closePreview = run.closePreview;
   const previewOpen = run.preview !== null;
   const reference = useReference();
   const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
-  const chat = useAgentChat(credentials);
+  const chat = useAgentChat(credentials, workspace.activePath);
+  const outputVisible = layout.runOutput && run.state.status !== 'idle';
 
   const [workspaceEpoch, setWorkspaceEpoch] = useState(0);
+  const [projectPlan, setProjectPlan] = useState<ProjectRunPlan | null>(null);
   const [envAgentStatus, setEnvAgentStatus] = useState<AgentStatus | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [practice, setPractice] = useState<PracticeSession | null>(null);
@@ -73,6 +77,26 @@ export function App(): ReactElement {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    api
+      .projectPlan()
+      .then((response) => {
+        if (!cancelled) setProjectPlan(response.plan);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setProjectPlan(null);
+          notifyError(errorMessage(error));
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [notifyError, workspace.tree, workspaceEpoch]);
 
   const exitPractice = useCallback(() => {
     setPractice(null);
@@ -335,9 +359,11 @@ export function App(): ReactElement {
                 onSaveFile={saveEditorFile}
                 onPracticeFile={startPractice}
                 onRunFile={runFile}
+                projectPlan={projectPlan}
+                onRunProject={runProject}
               />
 
-              {layout.runOutput ? (
+              {outputVisible ? (
                 <div
                   className="resizer"
                   role="separator"
@@ -347,7 +373,7 @@ export function App(): ReactElement {
                 />
               ) : null}
 
-              {layout.runOutput ? (
+              {outputVisible ? (
                 <OutputPanel
                   state={run.state}
                   height={layout.runOutputHeight}
@@ -405,6 +431,7 @@ export function App(): ReactElement {
           <AgentPanel
             status={agentStatus}
             chat={chat}
+            contextPath={workspace.activePath}
             onPractice={startPracticeFromAgent}
             onReference={reference.openItem}
             onSave={(segment) => void saveAgentFile(segment)}

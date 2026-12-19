@@ -1,0 +1,266 @@
+import path from 'node:path';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { _electron as electron, expect, test } from '@playwright/test';
+import type { ElectronApplication, Locator, Page } from '@playwright/test';
+
+const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
+const SHOTS_DIR = path.join(PROJECT_ROOT, 'docs', 'preview', 'screenshots');
+const EVIDENCE_DIR = path.join(PROJECT_ROOT, 'test-results', 'evidence');
+
+async function shot(page: Page, name: string): Promise<void> {
+  const stem = name.replace(/\.(?:jpe?g|png)$/i, '');
+  await page.screenshot({
+    path: path.join(SHOTS_DIR, `${stem}.jpg`),
+    type: 'jpeg',
+    quality: 80,
+    animations: 'disabled',
+  });
+  await page.screenshot({
+    path: path.join(EVIDENCE_DIR, `${stem}.png`),
+    type: 'png',
+    animations: 'disabled',
+  });
+}
+
+async function waitToastsClear(page: Page): Promise<void> {
+  await expect(page.getByRole('status')).toHaveCount(0);
+}
+
+function childEnv(userDataDir: string): Record<string, string> {
+  const env: Record<string, string> = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    if (typeof value === 'string') env[key] = value;
+  }
+  env.TYPESHI_USER_DATA_DIR = userDataDir;
+  env.TYPESHI_DISABLE_SANDBOX = '1';
+  env.TYPESHI_DISABLE_GPU = '1';
+  env.NODE_ENV = 'production';
+  return env;
+}
+
+function treeItem(page: Page, name: string): Locator {
+  return page.getByRole('treeitem').filter({ has: page.getByText(name, { exact: true }) });
+}
+
+test('run active file flow streams output in the editor with stop, failure, keyboard save, and persistence', async () => {
+  await mkdir(SHOTS_DIR, { recursive: true });
+  await mkdir(EVIDENCE_DIR, { recursive: true });
+
+  const scratch = await mkdtemp(path.join(tmpdir(), 'typeshi-run-e2e-'));
+  const workspaceDir = path.join(scratch, 'workspace');
+  const userDataDir = path.join(scratch, 'user-data');
+  await cp(path.join(PROJECT_ROOT, 'e2e', 'workspace'), workspaceDir, { recursive: true });
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'run-demo.ts'),
+    [
+      "const topics: string[] = ['variables', 'loops', 'functions'];",
+      'for (const [index, topic] of topics.entries()) {',
+      '  console.log(`${index + 1}. ${topic}`);',
+      '}',
+      "console.error('tip: save before you run');",
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'long-task.js'),
+    [
+      "console.log('worker started');",
+      'let tick = 0;',
+      'const timer = setInterval(() => {',
+      '  tick += 1;',
+      '  console.log(`heartbeat ${tick}`);',
+      '}, 150);',
+      'setTimeout(() => {',
+      '  clearInterval(timer);',
+      "  console.log('worker finished');",
+      '}, 30000);',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'failing.py'),
+    [
+      "print('checking answers')",
+      'import sys',
+      "sys.stderr.write('\\x1b[31merror: expected 42, got 41\\x1b[0m\\n')",
+      'sys.exit(3)',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+
+  let app: ElectronApplication | null = null;
+  const consoleErrors: string[] = [];
+
+  try {
+    app = await electron.launch({
+      args: [
+        '.',
+        '--no-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--workspace',
+        workspaceDir,
+        '--port',
+        '0',
+      ],
+      cwd: PROJECT_ROOT,
+      env: childEnv(userDataDir),
+      timeout: 60_000,
+    });
+
+    const page = await app.firstWindow({ timeout: 60_000 });
+    page.on('console', (message) => {
+      if (message.type() === 'error') consoleErrors.push(message.text());
+    });
+    page.on('pageerror', (error) => consoleErrors.push(String(error)));
+
+    await page.waitForLoadState('domcontentloaded');
+    await app.evaluate(({ BrowserWindow }) => {
+      const window = BrowserWindow.getAllWindows()[0];
+      window?.setBounds({ x: 0, y: 0, width: 1920, height: 1080 });
+    });
+    await page.waitForFunction(() => window.innerWidth >= 1800 && window.innerHeight >= 1000);
+
+    const editor = page.getByTestId('code-editor');
+    const output = page.locator('section[aria-label="Output"]');
+    const status = page.getByTestId('run-status');
+    const runLog = page.getByTestId('run-output');
+    const runButton = page.getByRole('button', { name: 'Run', exact: true });
+    const stopButton = page.getByRole('button', { name: 'Stop', exact: true });
+
+    await expect(treeItem(page, 'run-demo.ts')).toBeVisible();
+    await expect(output).toHaveCount(0);
+
+    await treeItem(page, 'run-demo.ts').click();
+    await expect(editor).toHaveValue(/const topics/);
+    await expect(runButton).toBeVisible();
+    await expect(runButton).toHaveAttribute('title', 'Run file (Ctrl+Enter)');
+    await shot(page, '12-run-editor-control.jpg');
+
+    await runButton.click();
+    await expect(output).toBeVisible();
+    await expect(status).toHaveAttribute('data-status', 'passed');
+    await expect(status).toContainText('exit 0');
+    await expect(output.getByText('node snippets/run-demo.ts', { exact: true })).toBeVisible();
+    await expect(runLog).toContainText('1. variables');
+    await expect(runLog).toContainText('2. loops');
+    await expect(runLog).toContainText('3. functions');
+    await expect(runLog).toContainText('tip: save before you run');
+    await expect(page.getByTestId('run-duration')).toBeVisible();
+    await waitToastsClear(page);
+    await shot(page, '13-run-success.jpg');
+
+    await output.getByTitle('Clear output').click();
+    await expect(status).toHaveAttribute('data-status', 'idle');
+    await expect(runLog).toContainText(
+      'Press Run or Ctrl+Enter in the editor to execute the active file.',
+    );
+    await output.getByTitle('Hide output').click();
+    await expect(output).toHaveCount(0);
+
+    await treeItem(page, 'long-task.js').click();
+    await expect(editor).toHaveValue(/worker started/);
+    await runButton.click();
+    await expect(output).toBeVisible();
+    await expect(status).toHaveAttribute('data-status', 'running');
+    await expect(status).toContainText('running');
+    await expect(output.getByText('node snippets/long-task.js', { exact: true })).toBeVisible();
+    await expect(runLog).toContainText('worker started');
+    await expect(runLog).toContainText(/heartbeat \d+/);
+    await expect(stopButton).toBeVisible();
+    await expect(page.getByTestId('run-duration')).toContainText(/ms|s/);
+    await shot(page, '14-run-running.jpg');
+
+    const resizer = page.getByRole('separator', { name: 'Resize output' });
+    await expect(resizer).toBeVisible();
+    const beforeResize = (await output.boundingBox())?.height ?? 0;
+    const resizerBox = await resizer.boundingBox();
+    expect(resizerBox).toBeTruthy();
+    if (resizerBox) {
+      const startX = resizerBox.x + resizerBox.width / 2;
+      const startY = resizerBox.y + resizerBox.height / 2;
+      await page.mouse.move(startX, startY);
+      await page.mouse.down();
+      await page.mouse.move(startX, startY - 80, { steps: 5 });
+      await page.mouse.up();
+      await expect
+        .poll(async () => (await output.boundingBox())?.height ?? 0)
+        .toBeGreaterThan(beforeResize + 40);
+    }
+    const resizedHeight = (await output.boundingBox())?.height ?? 0;
+
+    await stopButton.click();
+    await expect(status).toHaveAttribute('data-status', 'stopped');
+    await expect(status).toContainText('stopped');
+    await expect(stopButton).toHaveCount(0);
+    await expect(runLog).toContainText('worker started');
+    await shot(page, '15-run-stopped.jpg');
+
+    await treeItem(page, 'run-demo.ts').click();
+    await expect(editor).toHaveValue(/const topics/);
+    const editedDemo = `${await editor.inputValue()}console.log('edited before run');\n`;
+    await editor.fill(editedDemo);
+    await expect(page.getByText('modified', { exact: true })).toBeVisible();
+    await editor.focus();
+    await page.keyboard.press('Control+Enter');
+    await expect(status).toHaveAttribute('data-status', 'passed');
+    await expect(status).toContainText('exit 0');
+    await expect(runLog).toContainText('edited before run');
+    await expect
+      .poll(async () => readFile(path.join(workspaceDir, 'snippets', 'run-demo.ts'), 'utf8'))
+      .toBe(editedDemo);
+    await expect(page.getByText('modified', { exact: true })).toHaveCount(0);
+    await waitToastsClear(page);
+    await shot(page, '16-run-keyboard-edited.jpg');
+
+    await treeItem(page, 'failing.py').click();
+    await expect(editor).toHaveValue(/checking answers/);
+    await runButton.click();
+    await expect(status).toHaveAttribute('data-status', 'failed');
+    await expect(status).toContainText('exit 3');
+    await expect(output.getByText('python3 snippets/failing.py', { exact: true })).toBeVisible();
+    await expect(runLog.locator('span.text-ink')).toContainText('checking answers');
+    await expect(runLog.locator('span.text-danger')).toContainText('error: expected 42, got 41');
+    await shot(page, '17-run-failure.jpg');
+
+    await treeItem(page, 'card.css').click();
+    await expect(editor).toHaveValue(/\.card/);
+    await runButton.click();
+    await expect(status).toHaveAttribute('data-status', 'error');
+    await expect(status).toContainText('error');
+    await expect(output.getByRole('alert')).toHaveText('No runner configured for .css files');
+    await expect(stopButton).toHaveCount(0);
+    await shot(page, '18-run-unsupported.jpg');
+
+    await output.getByTitle('Clear output').click();
+    await expect(status).toHaveAttribute('data-status', 'idle');
+    await expect(runLog).toContainText(
+      'Press Run or Ctrl+Enter in the editor to execute the active file.',
+    );
+
+    await page.reload();
+    await expect(treeItem(page, 'run-demo.ts')).toBeVisible();
+    await expect(output).toBeVisible();
+    await expect(status).toHaveAttribute('data-status', 'idle');
+    await expect
+      .poll(async () => Math.round((await output.boundingBox())?.height ?? 0))
+      .toBe(Math.round(resizedHeight));
+    await treeItem(page, 'run-demo.ts').click();
+    await expect(editor).toHaveValue(/edited before run/);
+    await shot(page, '19-run-persisted.jpg');
+
+    expect(consoleErrors).toEqual([]);
+
+    const closed = app.waitForEvent('close');
+    await page.getByRole('button', { name: 'Close window' }).click();
+    await closed;
+    app = null;
+  } finally {
+    if (app) await app.close().catch(() => undefined);
+    await rm(scratch, { recursive: true, force: true });
+  }
+});

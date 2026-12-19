@@ -1,3 +1,4 @@
+import type { AgentAttachment } from '../../../shared/attachments.ts';
 import type { AgentMessage } from '../../../shared/types.ts';
 import type { AgentConfig } from '../agent-config.ts';
 import type { EmitEvent } from '../demo-stream.ts';
@@ -5,6 +6,7 @@ import type { EmitEvent } from '../demo-stream.ts';
 export type LiveStreamArgs = {
   config: AgentConfig;
   messages: AgentMessage[];
+  attachments?: AgentAttachment[];
   systemPrompt?: string;
   emit: EmitEvent;
   signal: AbortSignal;

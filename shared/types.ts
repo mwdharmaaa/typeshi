@@ -1,3 +1,5 @@
+import type { AgentAttachment } from './attachments.ts';
+
 export type FileKind = 'file' | 'dir';
 
 export type FileNode = {
@@ -47,6 +49,7 @@ export type AgentRequest = {
   messages: AgentMessage[];
   credentials?: AgentCredentials | null;
   activePath?: string | null;
+  attachments?: AgentAttachment[];
 };
 
 export type AgentStreamEvent =

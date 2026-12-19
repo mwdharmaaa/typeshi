@@ -1,8 +1,14 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { MAX_AGENT_REQUEST_BYTES } from '../../shared/attachments.ts';
 import type { AgentMessage, AgentRequest, AgentStreamEvent } from '../../shared/types.ts';
 import { HttpError, readJsonBody, sendJson } from '../http/json.ts';
 import type { AgentConfig } from './agent-config.ts';
 import { toAgentStatus } from './agent-config.ts';
+import {
+  buildImageAttachmentsNotice,
+  buildTextAttachmentsContext,
+  sanitizeAttachments,
+} from './agent-attachments.ts';
 import { buildAgentSystemPrompt } from './agent-prompt.ts';
 import { resolveAgentConfig } from './credentials.ts';
 import { buildWorkspaceContext } from './workspace-context.ts';
@@ -58,8 +64,9 @@ export async function handleAgentRequest(
     throw new HttpError(404, 'Unknown agent endpoint');
   }
 
-  const body = await readJsonBody<AgentRequest>(req);
+  const body = await readJsonBody<AgentRequest>(req, MAX_AGENT_REQUEST_BYTES);
   const messages = sanitizeMessages(body.messages);
+  const attachments = sanitizeAttachments(body.attachments);
   const requestConfig = resolveAgentConfig(body.credentials, config);
   const activePath = typeof body.activePath === 'string' ? body.activePath.trim() : '';
   const latestPrompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
@@ -67,7 +74,12 @@ export async function handleAgentRequest(
     requestConfig.mode === 'live'
       ? await buildWorkspaceContext(workspaceRoot, activePath, latestPrompt)
       : '';
-  const systemPrompt = buildAgentSystemPrompt(workspaceContext);
+  const contextParts = [
+    workspaceContext,
+    buildTextAttachmentsContext(attachments),
+    buildImageAttachmentsNotice(attachments),
+  ].filter((part) => part.length > 0);
+  const systemPrompt = buildAgentSystemPrompt(requestConfig.mode === 'live' ? contextParts.join('\n\n') : '');
 
   res.writeHead(200, {
     'content-type': 'text/event-stream; charset=utf-8',
@@ -89,6 +101,7 @@ export async function handleAgentRequest(
       await streamLiveReply({
         config: requestConfig,
         messages,
+        attachments,
         systemPrompt,
         emit,
         signal: controller.signal,

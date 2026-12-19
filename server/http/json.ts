@@ -27,15 +27,19 @@ export function sendError(res: ServerResponse, status: number, message: string):
   sendJson(res, status, body);
 }
 
-export async function readJsonBody<T>(req: IncomingMessage): Promise<T> {
+export async function readJsonBody<T>(
+  req: IncomingMessage,
+  maxBytes: number = MAX_BODY_BYTES,
+): Promise<T> {
   const chunks: Buffer[] = [];
   let size = 0;
 
   for await (const chunk of req) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buffer.byteLength;
-    if (size > MAX_BODY_BYTES) {
-      throw new HttpError(413, 'Request body is larger than 1 MB');
+    if (size > maxBytes) {
+      const limitMb = Math.round(maxBytes / (1024 * 1024));
+      throw new HttpError(413, `Request body is larger than ${limitMb} MB`);
     }
     chunks.push(buffer);
   }

@@ -37,7 +37,7 @@ const TEXT_ATTACHMENT: AgentAttachment = {
   kind: 'text',
   name: 'spec.txt',
   mimeType: 'text/plain',
-  size: 29,
+  size: 31,
   content: 'Use blue buttons from the spec.',
 };
 
@@ -85,7 +85,7 @@ test('sanitizeAttachments normalizes valid image and text attachments and names'
       kind: 'text',
       name: 'spec.txt',
       mimeType: 'text/plain',
-      size: 29,
+      size: 31,
       content: 'Use blue buttons from the spec.',
     },
   ]);

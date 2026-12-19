@@ -1,3 +1,5 @@
+import type { AgentAttachment, AgentImageAttachment } from '../../../shared/attachments.ts';
+import type { AgentMessage } from '../../../shared/types.ts';
 import { AGENT_SYSTEM_PROMPT } from '../agent-prompt.ts';
 import { providerFetch } from './request.ts';
 import { readSseData } from './sse.ts';
@@ -5,6 +7,59 @@ import type { LiveStreamArgs, ProviderChunkError } from './types.ts';
 import { providerError } from './types.ts';
 
 const ANTHROPIC_VERSION = '2023-06-01';
+
+type AnthropicContentPart =
+  | { type: 'text'; text: string }
+  | {
+      type: 'image';
+      source: { type: 'base64'; media_type: AgentImageAttachment['mimeType']; data: string };
+    };
+
+type AnthropicMessage = {
+  role: 'user' | 'assistant';
+  content: string | AnthropicContentPart[];
+};
+
+export function buildAnthropicMessages(
+  messages: AgentMessage[],
+  attachments: AgentAttachment[] = [],
+): AnthropicMessage[] {
+  const images = attachments.filter(
+    (attachment): attachment is AgentImageAttachment => attachment.kind === 'image',
+  );
+  if (images.length === 0) {
+    return messages.map((message) => ({ role: message.role, content: message.content }));
+  }
+
+  let lastUserIndex = -1;
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    if (messages[index].role === 'user') {
+      lastUserIndex = index;
+      break;
+    }
+  }
+
+  return messages.map((message, index) => {
+    if (index !== lastUserIndex) {
+      return { role: message.role, content: message.content };
+    }
+
+    return {
+      role: message.role,
+      content: [
+        { type: 'text', text: message.content },
+        ...images.map((image) => ({
+          type: 'image' as const,
+          source: {
+            type: 'base64' as const,
+            media_type: image.mimeType,
+            data: image.dataBase64,
+          },
+        })),
+      ],
+    };
+  });
+}
 
 type AnthropicChunk = ProviderChunkError & {
   type?: string;
@@ -54,7 +109,7 @@ export async function streamAnthropic(args: LiveStreamArgs): Promise<void> {
       temperature: 0.4,
       stream: true,
       system: args.systemPrompt ?? AGENT_SYSTEM_PROMPT,
-      messages,
+      messages: buildAnthropicMessages(messages, args.attachments),
     }),
     signal,
   });

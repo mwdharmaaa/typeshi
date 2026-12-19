@@ -1,3 +1,4 @@
+import type { AgentAttachment, AgentImageAttachment } from '../../../shared/attachments.ts';
 import type { AgentMessage } from '../../../shared/types.ts';
 import { AGENT_SYSTEM_PROMPT } from '../agent-prompt.ts';
 import { providerFetch } from './request.ts';
@@ -32,11 +33,37 @@ export function parseGeminiPayload(payload: string): string | null {
   return text.length > 0 ? text : null;
 }
 
-function toGeminiContents(messages: AgentMessage[]): unknown[] {
-  return messages.map((message) => ({
-    role: message.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: message.content }],
-  }));
+export function buildGeminiContents(
+  messages: AgentMessage[],
+  attachments: AgentAttachment[] = [],
+): unknown[] {
+  const images = attachments.filter(
+    (attachment): attachment is AgentImageAttachment => attachment.kind === 'image',
+  );
+  let lastUserIndex = -1;
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    if (messages[index].role === 'user') {
+      lastUserIndex = index;
+      break;
+    }
+  }
+
+  return messages.map((message, index) => {
+    const parts: unknown[] = [{ text: message.content }];
+
+    if (index === lastUserIndex) {
+      for (const image of images) {
+        parts.push({
+          inline_data: { mime_type: image.mimeType, data: image.dataBase64 },
+        });
+      }
+    }
+
+    return {
+      role: message.role === 'assistant' ? 'model' : 'user',
+      parts,
+    };
+  });
 }
 
 export async function streamGemini(args: LiveStreamArgs): Promise<void> {
@@ -52,7 +79,7 @@ export async function streamGemini(args: LiveStreamArgs): Promise<void> {
     },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: args.systemPrompt ?? AGENT_SYSTEM_PROMPT }] },
-      contents: toGeminiContents(messages),
+      contents: buildGeminiContents(messages, args.attachments),
       generationConfig: { temperature: 0.4 },
     }),
     signal,

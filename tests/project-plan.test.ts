@@ -146,6 +146,33 @@ test('go.mod, Python entry files, HTML projects, and Cargo projects are detected
   assert.equal(await detectProjectRunPlan(empty), null);
 });
 
+test('nested index.html projects are detected shallowest first when no root entry exists', async () => {
+  const nested = await makeWorkspace({
+    'deep/site/index.html': '<h1>deep</h1>\n',
+    'snippets/index.html': '<h1>nested</h1>\n',
+  });
+  assert.deepEqual(await detectProjectRunPlan(nested), {
+    kind: 'preview',
+    label: 'Preview snippets/index.html',
+    display: 'Preview snippets/index.html',
+    path: 'snippets/index.html',
+  });
+
+  const nestedHtm = await makeWorkspace({ 'pages/index.htm': '<h1>home</h1>\n' });
+  assert.deepEqual(await detectProjectRunPlan(nestedHtm), {
+    kind: 'preview',
+    label: 'Preview pages/index.htm',
+    display: 'Preview pages/index.htm',
+    path: 'pages/index.htm',
+  });
+
+  const rootWins = await makeWorkspace({
+    'index.html': '<h1>root</h1>\n',
+    'snippets/index.html': '<h1>nested</h1>\n',
+  });
+  assert.equal((await detectProjectRunPlan(rootWins))?.path, 'index.html');
+});
+
 test('malformed typeshi.json falls through to the next detected runner', async () => {
   const root = await makeWorkspace({
     'typeshi.json': '{not json',

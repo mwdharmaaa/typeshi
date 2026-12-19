@@ -91,6 +91,11 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     ].join('\n'),
     'utf8',
   );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'unsupported.tsx'),
+    'export const App = () => null;\n',
+    'utf8',
+  );
 
   const previewHtml = [
     '<!doctype html>',
@@ -282,12 +287,12 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(runLog.locator('span.text-danger')).toContainText('error: expected 42, got 41');
     await shot(page, '17-run-failure.jpg');
 
-    await treeItem(page, 'card.css').click();
-    await expect(editor).toHaveValue(/\.card/);
+    await treeItem(page, 'unsupported.tsx').click();
+    await expect(editor).toHaveValue(/export const App/);
     await runButton.click();
     await expect(status).toHaveAttribute('data-status', 'error');
     await expect(status).toContainText('error');
-    await expect(output.getByRole('alert')).toHaveText('No runner configured for .css files');
+    await expect(output.getByRole('alert')).toHaveText('No runner configured for .tsx files');
     await expect(stopButton).toHaveCount(0);
     await shot(page, '18-run-unsupported.jpg');
 
@@ -390,6 +395,19 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(preview).toHaveCount(0);
     await expect(output).toHaveCount(0);
     await expect(editor).toBeVisible();
+
+    await treeItem(page, 'preview-demo.css').click();
+    await expect(editor).toHaveValue(/demo-card/);
+    await shot(page, '26a-run-css-source.jpg');
+    await runButton.click();
+    await expect(preview).toBeVisible();
+    await expect(preview.getByText('snippets/preview-demo.html', { exact: true })).toBeVisible();
+    await expect(previewFrame.getByRole('heading', { name: 'Local preview' })).toBeVisible();
+    await expect(previewFrame.getByText('Script ran locally')).toBeVisible();
+    await shot(page, '26-run-css-preview.jpg');
+    await preview.getByRole('button', { name: 'Close preview', exact: true }).click();
+    await expect(preview).toHaveCount(0);
+    await expect(output).toHaveCount(0);
 
     expect(consoleErrors).toEqual([]);
 

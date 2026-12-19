@@ -170,7 +170,9 @@ test('nested index.html projects are detected shallowest first when no root entr
     'index.html': '<h1>root</h1>\n',
     'snippets/index.html': '<h1>nested</h1>\n',
   });
-  assert.equal((await detectProjectRunPlan(rootWins))?.path, 'index.html');
+  const rootPlan = await detectProjectRunPlan(rootWins);
+  assert.equal(rootPlan?.kind, 'preview');
+  if (rootPlan?.kind === 'preview') assert.equal(rootPlan.path, 'index.html');
 });
 
 test('malformed typeshi.json falls through to the next detected runner', async () => {

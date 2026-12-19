@@ -176,13 +176,21 @@ test(
   'run websocket rejects unsupported, missing, and escaping files without spawning',
   { timeout: 15_000 },
   async () => {
-    const root = await makeWorkspace({ 'card.css': '.card { color: red; }\n' });
+    const root = await makeWorkspace({
+      'card.css': '.card { color: red; }\n',
+      'component.tsx': 'export const App = () => null;\n',
+    });
     const server = await startServer(root);
 
     try {
-      const unsupported = await collectRun(server, 'card.css');
+      const unsupported = await collectRun(server, 'component.tsx');
       assert.deepEqual(unsupported, [
-        { type: 'error', message: 'No runner configured for .css files' },
+        { type: 'error', message: 'No runner configured for .tsx files' },
+      ]);
+
+      const cssWithoutHtml = await collectRun(server, 'card.css');
+      assert.deepEqual(cssWithoutHtml, [
+        { type: 'error', message: 'No HTML preview found for card.css' },
       ]);
 
       const missing = await collectRun(server, 'missing.ts');

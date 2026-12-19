@@ -5,6 +5,7 @@ import type { AgentConfig } from './agent/agent-config.ts';
 import { sendJson } from './http/json.ts';
 import { serveStatic } from './http/static.ts';
 import { attachUpgradeRoutes } from './http/upgrade.ts';
+import { isPreviewPathname } from './preview/preview-routes.ts';
 import { createRunUpgrade } from './run/socket.ts';
 import { createTerminalUpgrade } from './terminal/socket.ts';
 
@@ -41,7 +42,7 @@ export function createStudioServer(options: StudioServerOptions): {
       return;
     }
 
-    if (url.pathname.startsWith('/api/')) {
+    if (url.pathname.startsWith('/api/') || isPreviewPathname(url.pathname)) {
       void handleApi(req, res, { workspaceRoot: resolveWorkspaceRoot(), agentConfig }, url);
       return;
     }

@@ -4,6 +4,7 @@ import { isSameOrigin } from './http/origin.ts';
 import type { AgentConfig } from './agent/agent-config.ts';
 import { toAgentStatus } from './agent/agent-config.ts';
 import { handleAgentRequest } from './agent/agent-routes.ts';
+import { handlePreviewRequest, isPreviewPathname } from './preview/preview-routes.ts';
 import { WorkspacePathError } from './workspace/paths.ts';
 import { handleWorkspaceRequest } from './workspace/workspace-routes.ts';
 
@@ -26,6 +27,11 @@ export async function handleApi(
   try {
     if (url.pathname === '/api/health') {
       sendJson(res, 200, { ok: true, agent: toAgentStatus(context.agentConfig) });
+      return;
+    }
+
+    if (isPreviewPathname(url.pathname)) {
+      await handlePreviewRequest(req, res, context.workspaceRoot, url);
       return;
     }
 

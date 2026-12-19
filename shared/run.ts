@@ -1,5 +1,10 @@
 export const MAX_RUN_OUTPUT_BYTES = 256 * 1024;
 
+export function isHtmlPreviewPath(path: string): boolean {
+  const lower = path.toLowerCase();
+  return lower.endsWith('.html') || lower.endsWith('.htm');
+}
+
 export type RunStreamName = 'stdout' | 'stderr';
 
 export type RunClientMessage = { type: 'stop' };

@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isHtmlPreviewPath } from '@shared/run';
 import type { RunClientMessage, RunServerEvent } from '@shared/run';
+import { openPreview, reloadPreview as bumpPreview } from './preview-state';
+import type { PreviewState } from './preview-state';
 import { applyRunEvent, EMPTY_RUN, errorRunState, startRunState } from './run-state';
 import type { RunState } from './run-state';
 
 export type RunApi = {
   state: RunState;
+  preview: PreviewState | null;
   run: (path: string) => void;
   stop: () => void;
   clear: () => void;
   reset: () => void;
+  reloadPreview: () => void;
 };
 
 function closeSocket(socket: WebSocket | null): void {
@@ -24,6 +29,7 @@ function closeSocket(socket: WebSocket | null): void {
 
 export function useRun(onOpen: () => void): RunApi {
   const [state, setState] = useState<RunState>(EMPTY_RUN);
+  const [preview, setPreview] = useState<PreviewState | null>(null);
   const socketRef = useRef<WebSocket | null>(null);
   const runIdRef = useRef(0);
 
@@ -34,6 +40,14 @@ export function useRun(onOpen: () => void): RunApi {
       closeSocket(socketRef.current);
       socketRef.current = null;
 
+      if (isHtmlPreviewPath(path)) {
+        setState(EMPTY_RUN);
+        setPreview((current) => openPreview(current, path));
+        onOpen();
+        return;
+      }
+
+      setPreview(null);
       setState(startRunState(path));
       onOpen();
 
@@ -89,11 +103,16 @@ export function useRun(onOpen: () => void): RunApi {
     );
   }, []);
 
+  const reloadPreview = useCallback(() => {
+    setPreview((current) => bumpPreview(current));
+  }, []);
+
   const reset = useCallback(() => {
     runIdRef.current += 1;
     closeSocket(socketRef.current);
     socketRef.current = null;
     setState(EMPTY_RUN);
+    setPreview(null);
   }, []);
 
   useEffect(
@@ -105,5 +124,5 @@ export function useRun(onOpen: () => void): RunApi {
     [],
   );
 
-  return { state, run, stop, clear, reset };
+  return { state, preview, run, stop, clear, reset, reloadPreview };
 }

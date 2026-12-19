@@ -15,6 +15,7 @@ import { ToastStack, useToasts } from '@/lib/toasts';
 import { ReferencePane } from '@/reference/ReferencePane';
 import { useReference } from '@/reference/use-reference';
 import { OutputPanel } from '@/run/OutputPanel';
+import { PreviewPanel } from '@/run/PreviewPanel';
 import { useRun } from '@/run/use-run';
 import { StudioPane } from '@/studio/StudioPane';
 import type { PracticeSession } from '@/studio/typing/practice-session';
@@ -339,13 +340,22 @@ export function App(): ReactElement {
               ) : null}
 
               {layout.runOutput ? (
-                <OutputPanel
-                  state={run.state}
-                  height={layout.runOutputHeight}
-                  onStop={run.stop}
-                  onClear={run.clear}
-                  onClose={hideRunOutput}
-                />
+                run.preview ? (
+                  <PreviewPanel
+                    preview={run.preview}
+                    height={layout.runOutputHeight}
+                    onReload={run.reloadPreview}
+                    onClose={hideRunOutput}
+                  />
+                ) : (
+                  <OutputPanel
+                    state={run.state}
+                    height={layout.runOutputHeight}
+                    onStop={run.stop}
+                    onClear={run.clear}
+                    onClose={hideRunOutput}
+                  />
+                )
               ) : null}
             </div>
 

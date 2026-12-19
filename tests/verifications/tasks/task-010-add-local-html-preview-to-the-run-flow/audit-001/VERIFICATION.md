@@ -2,20 +2,20 @@
 
 - Status: **VERIFIED**
 - Package score: **100/100**
-- Revision: 1
-- Generated: 2026-12-19T02:36:57.183Z
+- Revision: 2
+- Generated: 2026-12-19T02:51:46.562Z
 - Project: typeshi
 - Target: Electron 45 loopback studio on 127.0.0.1 (ephemeral port)
-- Run: typeshi-task010-r1-20261219
-- Git commit: `b3f64f6303618e5106fb0914ef892717f632be8f`
+- Run: typeshi-task010-r2-20261219
+- Git commit: `49cb7902c2f176fac0218bef0851eb51289395ea`
 - Audit scope: task `task-010`
 - Browser: Electron 45.7.0 (Chromium) at 1919x1079
 - Vision model: `deepseek-v4.1-flash`
-- Task spec SHA-256: `004b895fad1694d752187e55dc623bd90a4209b5364813b5d4ebb9d24376e5d4`
+- Task spec SHA-256: `143bb5eb4c137c9d027071b1ead2f9b8bdb76ef90aa04052e3fb766e6e2dc422`
 
 ## Executive Result
 
-Typeshi now runs HTML files locally instead of rejecting them. Pressing Run or Ctrl/Cmd+Enter on an `.html` or `.htm` file saves pending edits and opens a Preview panel under the editor with path chip, local status, Reload preview, and Hide preview controls. The loopback server serves workspace files under `/preview/` with MIME types, workspace path jailing, no-store caching, and frame isolation headers, and the iframe sandbox allows scripts without granting parent studio document access. Relative CSS and JavaScript load beside the page, rerunning the HTML refreshes the preview from the saved draft, and Reload preview refreshes it from disk. All three required states reached 100/100 with goal and intent PASS.
+Typeshi runs HTML files locally in a floating browser-like Preview window instead of docking them under the editor or rejecting them. Run or Ctrl/Cmd+Enter saves pending edits and opens a Preview dialog over a dimmed backdrop covering nearly the full viewport with path chip, local status, Reload preview, and a visible X Close preview button. The loopback `/preview/` route serves workspace assets with MIME types, path jailing, and frame isolation headers while the sandboxed iframe allows scripts without parent studio document access. X or Escape closes the window, running again reopens it from the saved draft, and Reload preview reads disk. All three required states reached 100/100 in revision 2 with goal and intent PASS.
 
 ## Coverage
 
@@ -32,17 +32,17 @@ Typeshi now runs HTML files locally instead of rejecting them. Pressing Run or C
 
 | Goal | Priority | Requirement |
 | :--- | :--- | :--- |
-| html-preview | must | Running an HTML or HTM file saves pending edits and renders it locally with relative CSS, JavaScript, and workspace assets. |
-| preview-controls | must | Preview shows path chip, local status, Reload preview, and Hide preview in the resizable persisted Output slot and reruns on Run. |
-| preview-isolation | must | Preview jails workspace paths, serves safe MIME and caching headers, and blocks parent studio document access from the sandboxed iframe. |
+| html-preview | must | Running HTML saves pending edits and opens a floating Preview window rendering relative CSS, JavaScript, and workspace assets. |
+| preview-controls | must | Floating Preview shows path chip, local status, Reload preview, and visible X Close; X or Escape closes it, rerun reopens, Reload reads disk. |
+| preview-isolation | must | Preview jails workspace paths with safe MIME and caching headers, and the sandboxed iframe blocks parent studio document access. |
 
 ## Work Performed
 
 | # | Page | Feature | Interaction | Expected | Goal | Intent | Score | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | / | preview | Open snippets/preview-demo.html and click Run. | Preview opens with path chip, local status, loaded CSS card, and script-updated text in a sandboxed iframe. | PASS | PASS | 100/100 | [studio-preview-html](#studio-preview-html) |
-| 2 | / | preview | Edit the HTML draft and press Control+Enter in the editor. | Draft saves, Modified clears, and the iframe shows the new light demo-note line. | PASS | PASS | 100/100 | [studio-preview-html-rerun](#studio-preview-html-rerun) |
-| 3 | / | preview | Change the HTML on disk and click Reload preview. | Iframe refreshes with the new disk line while the draft and controls stay mounted, then Hide collapses Preview. | PASS | PASS | 100/100 | [studio-preview-html-reloaded](#studio-preview-html-reloaded) |
+| 1 | / | preview | Open snippets/preview-demo.html and click Run. | Floating Preview covers nearly the full viewport with path chip, local status, Reload, X Close, loaded CSS card, and script text in a sandboxed iframe. | PASS | PASS | 100/100 | [studio-preview-html](#studio-preview-html) |
+| 2 | / | preview | Click Close preview X, edit the HTML draft, and press Control+Enter. | Editor returns, draft saves, Modified clears, and floating Preview reopens with the light new line. | PASS | PASS | 100/100 | [studio-preview-html-rerun](#studio-preview-html-rerun) |
+| 3 | / | preview | Change the HTML on disk, click Reload preview, then press Escape. | Floating iframe refreshes with the disk line, Escape closes it, and Output behind is visible again. | PASS | PASS | 100/100 | [studio-preview-html-reloaded](#studio-preview-html-reloaded) |
 
 ## Coverage Ledger
 
@@ -56,61 +56,62 @@ Typeshi now runs HTML files locally instead of rejecting them. Pressing Run or C
 
 ### studio-preview-html
 
-![Local HTML preview with relative CSS and JS](screenshots/run-001/studio/preview/html-preview.png)
+![Floating browser-like HTML preview window](screenshots/run-002/studio/preview/html-preview.png)
 
 - Page: `/` (Electron loopback studio)
 - Feature: preview (default)
 - Interaction: Open snippets/preview-demo.html and click Run.
-- Expected: The Preview panel opens under the editor with the path chip, local status, Reload and Hide actions, and renders the HTML with sibling CSS and JavaScript inside a sandboxed white iframe.
-- Description: The editor shows snippets/preview-demo.html at 16 lines and 378 B with the HTML chip and Copy, Save, primary Run, and Practice actions. Below it, the Preview header shows the eye icon, PREVIEW label, chip snippets/preview-demo.html, a neutral local status dot, Reload preview and Hide preview icon buttons. The white iframe canvas renders a dark rounded demo-card using computed background rgb(17, 17, 17) and border-radius 16px from sibling preview-demo.css, with the Local preview heading and Script ran locally text injected by preview-demo.js. Electron e2e also confirmed the sandboxed frame cannot read window.parent.document.
+- Expected: Run opens a floating browser-like Preview dialog over a dimmed backdrop covering nearly the full viewport, with path chip, local status, Reload preview, visible X Close, and the page with relative CSS and JavaScript in a sandboxed iframe.
+- Description: A floating Preview dialog covers nearly the full 1920x1080 viewport over a dimmed backdrop with rounded corners, border, shadow, and a header showing the snippets/preview-demo.html chip, local status, Reload preview, and Close preview X button. The white iframe renders the dark rounded demo-card from sibling preview-demo.css with Local preview and Script ran locally from preview-demo.js. E2e verified viewport geometry and aria-modal, X close restoring the editor, and blocked parent document access.
 - Goal achieved: YES
 - Matches intent: YES
 - Score: 100/100
 - Review verdict: pass
-- Screenshot path: `screenshots/run-001/studio/preview/html-preview.png`
-- Revision captured: 1
+- Screenshot path: `screenshots/run-002/studio/preview/html-preview.png`
+- Revision captured: 2
 - Issues: none
 - Recommendations: none
 
 ### studio-preview-html-rerun
 
-![Edited HTML rerun through Ctrl+Enter](screenshots/run-001/studio/preview/html-rerun.png)
+![Edited HTML reopens floating preview through Ctrl+Enter](screenshots/run-002/studio/preview/html-rerun.png)
 
 - Page: `/` (Electron loopback studio)
 - Feature: preview (rerun)
-- Interaction: Append a demo-note paragraph inside the HTML draft, then press Control+Enter in the editor.
-- Expected: The draft saves to disk, the Modified chip clears, and the Preview reloads to show the new paragraph in light text inside the dark card.
-- Description: The preview-demo.html editor shows 17 lines and 442 B with the new class demo-note paragraph present and no Modified chip remaining after Ctrl+Enter. The Preview panel keeps the snippets/preview-demo.html chip, local status, Reload and Hide actions, and its iframe now renders Script ran locally followed by the light Edited and rerun from the editor line inside the dark rounded card. Electron e2e verified the saved file on disk matched the draft and the rerun iframe contained the new text.
+- Interaction: Close the preview with the X button, append a demo-note paragraph to the HTML draft, then press Control+Enter in the editor.
+- Expected: Closing X restores the editor, the draft saves, Modified clears, and Ctrl+Enter reopens the floating Preview with the new light-text paragraph in the dark card.
+- Description: After Close preview restored the editor, e2e edited preview-demo.html to 17 lines and 442 B, pressed Control+Enter, and confirmed the disk file matched with no Modified chip. The floating Preview reopened over the dimmed backdrop with the saved path chip, local status, Reload preview, and Close preview X button, showing Script ran locally followed by Edited and rerun from the editor inside the dark rounded card.
 - Goal achieved: YES
 - Matches intent: YES
 - Score: 100/100
 - Review verdict: pass
-- Screenshot path: `screenshots/run-001/studio/preview/html-rerun.png`
-- Revision captured: 1
+- Screenshot path: `screenshots/run-002/studio/preview/html-rerun.png`
+- Revision captured: 2
 - Issues: none
 - Recommendations: none
 
 ### studio-preview-html-reloaded
 
-![Disk edit applied through Reload preview](screenshots/run-001/studio/preview/html-reloaded.png)
+![Disk edit applied through Reload preview in floating window](screenshots/run-002/studio/preview/html-reloaded.png)
 
 - Page: `/` (Electron loopback studio)
 - Feature: preview (reloaded)
-- Interaction: Write an extra demo-note paragraph to snippets/preview-demo.html on disk, then click Reload preview.
-- Expected: Reload preview refreshes the iframe from disk and shows the added Reloaded after disk edit line while the editor draft and Preview controls stay mounted.
-- Description: After the external disk edit and Reload preview click, the Preview iframe shows Script ran locally, Edited and rerun from the editor, and the new Reloaded after disk edit line inside the dark rounded card. The Preview header keeps the path chip, local status, Reload and Hide actions, the editor keeps its 17-line saved draft visible above, and the interactive bash terminal remains separate below. Electron e2e then clicked Hide preview and confirmed both Preview and Output sections unmounted.
+- Interaction: Write an extra demo-note paragraph to snippets/preview-demo.html on disk, click Reload preview in the floating window, then press Escape.
+- Expected: Reload preview refreshes the floating iframe from disk with the added Reloaded after disk edit line while window chrome stays mounted, then Escape closes the preview and restores the Output panel.
+- Description: After an external disk edit and Reload preview click, the floating iframe shows Script ran locally, Edited and rerun from the editor, and Reloaded after disk edit in the dark rounded card. The header keeps the path chip, local status, Reload preview, and Close preview X button. E2e then pressed Escape, confirmed the Preview dialog unmounted, and verified the Output panel behind was visible again.
 - Goal achieved: YES
 - Matches intent: YES
 - Score: 100/100
 - Review verdict: pass
-- Screenshot path: `screenshots/run-001/studio/preview/html-reloaded.png`
-- Revision captured: 1
+- Screenshot path: `screenshots/run-002/studio/preview/html-reloaded.png`
+- Revision captured: 2
 - Issues: none
 - Recommendations: none
 
 ## Findings and Fixes
 
-- Screenshot review finding: the first preview fixture styled the new demo-note text with a dark color inside the dark card, so the rerun and reload states existed in the DOM but were invisible in the screenshots. Changed the fixture note color to light text with top margin, reran the full containerized suite, and captured fresh 100/100 screenshots for all three states.
+- Revision 2 finding from user feedback: the docked Preview panel under the editor did not feel like running a page in a browser, and its close control was a subtle Hide icon in the panel header. Replaced the docked panel with a floating browser-like Preview dialog over a dimmed backdrop covering nearly the full app viewport, with rounded corners, border, drop shadow, a window-style header, a visible X Close preview button, and Escape close, and HTML runs no longer open the Output slot.
+- Fix verification: Electron e2e confirmed the dialog bounding box is within 64 pixels of the viewport width and height, the backdrop covers the viewport, X close restores the editor, Ctrl+Enter after editing saves and reopens the floating window, Reload preview refreshes from disk, Escape closes the window, the sandboxed iframe cannot access the parent document, and all three fresh run-002 screenshots scored 100/100.
 - No open findings remain in the sealed evidence set.
 
 ## Blocked and Untested Items
@@ -128,20 +129,21 @@ Typeshi now runs HTML files locally instead of rejecting them. Pressing Run or C
 
 ## Existing Evidence Audit
 
-- The portable auditor passed before this package was added: ok true, 6 existing packages verified, 0 issues.
-- Existing task-001, task-002, task-005, task-007, task-008, and task-009 packages remain sealed and verified at 100/100; this is the first revision for task-010.
+- The portable auditor passed before this revision was added: ok true, 7 existing packages verified, 0 issues.
+- Revision 1 of task-010 remains preserved in `screenshots/run-001/` and the revision history; revision 2 replaces the latest evidence with fresh run-002 screenshots and a new seal at 100/100.
 
 ## Revision History
 
 | Revision | Status | Score | Run | Screenshots | Generated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | verified | 100/100 | typeshi-task010-r1-20261219 | 3 | 2026-12-19T02:36:57.183Z |
+| 2 | verified | 100/100 | typeshi-task010-r2-20261219 | 3 | 2026-12-19T02:51:46.562Z |
 
 ## Verification Seal
 
 - Manifest: `manifest.json`
 - PDF: `VERIFICATION.pdf`
-- Seal: af9d736567e64bd2de12060e93f41d3ed71c8e84ed9e2390912f0d5aa936597b
+- Seal: 2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f
 - Screenshot hashes: 3 files hashed in the manifest.
 
 ## Artifacts and Reproduce Commands

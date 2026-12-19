@@ -4,7 +4,7 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T02:36:57.183Z",
+  "generatedAt": "2026-12-19T02:51:46.562Z",
   "verifiedPackages": 7,
   "openGaps": 0,
   "packages": [
@@ -97,14 +97,14 @@
       "id": "task-010",
       "title": "Add local HTML preview to the run flow",
       "packagePath": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001",
-      "revision": 1,
+      "revision": 2,
       "status": "verified",
       "score": 100,
       "screenshots": 3,
       "manifest": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/manifest.json",
       "markdown": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.pdf",
-      "seal": "af9d736567e64bd2de12060e93f41d3ed71c8e84ed9e2390912f0d5aa936597b"
+      "seal": "2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f"
     }
   ],
   "screenshots": [
@@ -373,7 +373,7 @@
       "id": "studio-preview-html",
       "feature": "preview",
       "relativePath": "screenshots/studio/preview/html-preview.png",
-      "sha256": "e4a30afbfc0e8505bf641c0d1a5a7083a1b251d23dee1de32b6eeb77385a9a40",
+      "sha256": "ede83a7a5b98fcb78cfe4d1d206fcbf46474db1a3e3752e3c745a32ec44299b5",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true
@@ -382,7 +382,7 @@
       "id": "studio-preview-html-rerun",
       "feature": "preview",
       "relativePath": "screenshots/studio/preview/html-rerun.png",
-      "sha256": "abc82ef35a9fc1f9671f244c50f397897d67499adfb2e5bc51a9b7caf1c0bf10",
+      "sha256": "a06c6150f541c7d69beacb6f8143043b4837b2d218b2fc95856f70a9f4084141",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true
@@ -391,7 +391,7 @@
       "id": "studio-preview-html-reloaded",
       "feature": "preview",
       "relativePath": "screenshots/studio/preview/html-reloaded.png",
-      "sha256": "760f8bdd01ffc439df47f100598024ee391e937de0bf81626cb5e12586460236",
+      "sha256": "6c0bd7e3f4355ee68392cdd2666fe9014be5c73ba50374ef2f42f98b209f81b3",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

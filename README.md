@@ -14,7 +14,7 @@ Typeshi is a standalone Electron desktop app for Linux that packages the Typealo
 - Bundled starter workspace copied into `~/Documents/Typeshi` on first launch, with the bundled `workspace/` tree as the seed.
 - Workspace explorer with file tree, inline file creation, two-step delete, and refresh.
 - Editable code editor with line numbers, live line and byte metadata, modified indicator, Copy, Save, Ctrl/Cmd+S, and an optional Practice drill.
-- Active-file runner with a Run button and Ctrl/Cmd+Enter that saves pending edits, resolves `.ts`/`.js` through the bundled Node runtime, `.go` through `go run`, `.py` through `python3`, and `.sh` through `bash`, and streams stdout and stderr into a resizable Output panel with command chip, live status, elapsed time, exit code, Stop, Clear, and Close controls.
+- Active-file runner with a Run button and Ctrl/Cmd+Enter that saves pending edits, resolves `.ts`/`.js` through the bundled Node runtime, `.go` through `go run`, `.py` through `python3`, and `.sh` through `bash`, streams stdout and stderr into a resizable Output panel with command chip, live status, elapsed time, exit code, Stop, Clear, and Close controls, and renders `.html`/`.htm` files as a local sandboxed Preview panel instead of spawning a shell command.
 - Resizable AI reference pane with file tabs, line numbers, tokenized syntax highlighting, Copy, close controls, and a maximize toggle that expands over the editor area without unmounting editor state.
 - Typing surface that allows mistakes with red wrong characters and a blinking red error caret, supports backspace, blocks paste, follows indentation on Enter, tracks errors, accuracy, progress, and WPM, and exits through a labeled Exit practice button or the Esc shortcut.
 - Agent panel that streams replies, parses fenced code into line-numbered cards, and offers Save file, Reference, Practice, and Copy actions.
@@ -43,6 +43,7 @@ Renderer (Vite build in dist/)
 Key implementation files:
 
 - `server/app-server.ts` builds the loopback studio server and accepts a workspace getter.
+- `server/preview/preview-routes.ts` serves workspace HTML, CSS, JavaScript, fonts, and media for the local Preview panel with MIME types, workspace jailing, no-store caching, and frame isolation headers.
 - `server/terminal/socket.ts` spawns each PTY in the current workspace directory and sets `TERM_PROGRAM=typeshi`.
 - `electron/main.ts` owns the app lifecycle, single-instance lock, CLI arguments, server startup and port fallback, window policy, and graceful shutdown.
 - `electron/lib/ipc.ts` validates the sender window for every IPC call and exposes window, workspace, and credential channels.
@@ -114,8 +115,9 @@ Window and IPC hardening:
 - `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, and no Node globals in the renderer.
 - Every `ipcMain.handle` call rejects senders that are not the main window web contents.
 - New windows are denied and navigation away from the loopback studio origin is blocked.
-- The studio server listens on `127.0.0.1` only, requiring same-origin requests for the API and terminal WebSocket.
+- The studio server listens on `127.0.0.1` only, requiring same-origin requests for the API, preview route, and terminal and run WebSockets.
 - Workspace file paths are jailed inside the active workspace root; traversal, absolute paths, and null bytes are rejected.
+- Preview documents load inside an iframe sandbox with `allow-scripts` only, so local HTML can run scripts without gaining same-origin access to the studio, while preview responses send `frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`, and `cache-control: no-store`.
 - The Chrome Content Security Policy restricts scripts, objects, base URIs, and form actions.
 
 Browser development mode (`npm run dev`) keeps the original local storage key `typeshi:agent:v1` because no Electron bridge is present.
@@ -128,9 +130,11 @@ Agent code cards show line numbers and a Reference action. Reference pins the sn
 
 ## Running the active file
 
-Press Run in the editor toolbar or Ctrl/Cmd+Enter while the editor is focused. Unsaved editor content is written to disk first so the output always matches the draft on screen. Typeshi resolves the runtime from the active file extension and spawns it in the active workspace root: `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, and `.cjs` use the bundled Node runtime through `ELECTRON_RUN_AS_NODE`, `.go` uses `go run`, `.py` uses `python3`, and `.sh` uses `bash`. Unsupported extensions such as `.css` fail inside the Output panel with a clear message instead of guessing a command.
+Press Run in the editor toolbar or Ctrl/Cmd+Enter while the editor is focused. Unsaved editor content is written to disk first so the output always matches the draft on screen. Typeshi resolves the runtime from the active file extension and spawns it in the active workspace root: `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, and `.cjs` use the bundled Node runtime through `ELECTRON_RUN_AS_NODE`, `.go` uses `go run`, `.py` uses `python3`, and `.sh` uses `bash`. `.html` and `.htm` files open the local Preview panel instead of spawning a process. Unsupported extensions such as `.css` fail inside the Output panel with a clear message instead of guessing a command.
 
 The Output panel opens under the editor, separate from the interactive terminal. It shows the command, a live running status with elapsed time, and stdout in light text with stderr in danger red after ANSI escape codes are stripped. When the process exits it reports `exit 0`, the failing exit code, `stopped`, or `failed`, plus the final duration. Stop sends SIGTERM to the process group and escalates to SIGKILL after 400 ms. Runs are capped at 256 KB of output, the WebSocket runner requires same-origin upgrades and workspace-jailed paths, and closing the socket or switching workspaces kills the process tree. Drag the Output separator to resize the panel; its visibility and height persist across reloads. Clear resets a finished run or empties the log of a running one, and Hide collapses the panel until the next Run.
+
+HTML files use the same Run action and layout slot for live preview. The Preview panel shows the active path chip, a `local` status, Reload preview, and Hide preview, and it occupies the resizable panel under the editor. Relative `<link>`, `<script>`, image, and font URLs resolve against `/preview/<active-file-path>` on the loopback studio server, so a page in `snippets/` can load sibling CSS and JavaScript files from the workspace without a separate dev server. Running the HTML again saves the draft and reloads the preview; Reload preview reloads the current file from disk. The iframe is sandboxed with `allow-scripts` only, so scripts can update the page but cannot access the parent studio document. `.css` files alone still report an unsupported runner error; open the HTML file that links the stylesheet to see styled output.
 
 ## Typing rules
 
@@ -172,6 +176,7 @@ The Electron e2e flow covers:
 - Reloading to confirm layout persistence and workspace restore.
 - Saving DeepSeek `deepseek-v4-pro` credentials into the vault, checking no secret reaches local storage, checking mode `0600` and encryption-if-available, reloading, and clearing back to demo mode.
 - Running the active file flow: Run opens the Output panel with command, exit 0, stdout, and red stderr; Clear returns to idle and Hide collapses the panel; a long task shows running status with Stop and live output, resizes Output, then stops; dirty editor content saves through Ctrl+Enter before running; a failing Python script reports exit 3 with stripped ANSI stderr; `card.css` reports a clear unsupported error; reload preserves Output visibility and resized height.
+- Local HTML preview flow: Run on `snippets/preview-demo.html` opens the Preview panel with the path chip, local status, white iframe canvas, computed card styles from sibling CSS, and script-updated text from sibling JavaScript while sandbox isolation blocks parent document access; editing the HTML and pressing Ctrl+Enter reruns and saves it; editing the file on disk and clicking Reload preview refreshes the iframe; Hide preview collapses the panel.
 - Running `echo typeshi-ok` in the real terminal.
 - Switching to a second workspace through the native dialog IPC path, verifying the explorer, `state.json`, and the new PTY working directory, plus the reveal-folder path.
 - Maximizing and closing the window, then confirming the loopback server shut down.
@@ -198,10 +203,11 @@ electron/lib/         Launch args, app state, workspace seeding, vault, IPC
 packaging/            Debian postinst and postrm scripts
 scripts/              Electron bundler, icon generator, Debian packagers, resource budget
 server/               HTTP API, agent providers, workspace jail, PTY socket
+server/preview/       Workspace preview asset route for local HTML files
 server/run/           Runner spec, output sanitizer, and run WebSocket
 shared/               DTOs, credential validation, desktop bridge contract
 src/                  React renderer (app shell, studio, explorer, agent, terminal)
-src/run/              Run state, hook, and Output panel
+src/run/              Run state, hook, Output panel, and Preview panel
 tests/                Node unit tests for engine, server, and desktop modules
 e2e/                  Playwright Electron spec and workspace fixture
 workspace/            Starter workspace copied on first launch

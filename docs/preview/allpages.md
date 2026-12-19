@@ -25,3 +25,6 @@ Every image is captured by the Playwright Electron flows in `e2e/electron.spec.t
 | ![17 run failure](screenshots/17-run-failure.jpg) | `failing.py` finished with `exit 3`, showing light stdout and danger-red stderr after ANSI escape stripping. |
 | ![18 run unsupported](screenshots/18-run-unsupported.jpg) | `card.css` triggered a clear `No runner configured for .css files` error inside the Output panel with no command chip. |
 | ![19 run persisted](screenshots/19-run-persisted.jpg) | Reload restored the resized Output panel in its idle state and reopened the saved `run-demo.ts` draft. |
+| ![20 run html preview](screenshots/20-run-html-preview.jpg) | `preview-demo.html` opened from Run renders in the Preview panel with path chip, local status, sibling CSS card styling, and script-updated text inside a white iframe canvas. |
+| ![21 run html edited preview](screenshots/21-run-html-edited-preview.jpg) | `preview-demo.html` edited and rerun with Ctrl+Enter shows the saved draft line and the new Edited and rerun from the editor line in the rendered card. |
+| ![22 run html reloaded preview](screenshots/22-run-html-reloaded-preview.jpg) | Reload preview after an external disk edit refreshes the iframe with the new Reloaded after disk edit line while the editor draft stays mounted. |

@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T02:51:46.562Z",
-  "verifiedPackages": 7,
+  "generatedAt": "2026-12-19T04:04:24.701Z",
+  "verifiedPackages": 8,
   "openGaps": 0,
   "packages": [
     {
@@ -105,6 +105,20 @@
       "markdown": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.pdf",
       "seal": "2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f"
+    },
+    {
+      "scope": "task",
+      "id": "task-011",
+      "title": "Add workspace-aware agent context and project runner",
+      "packagePath": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 3,
+      "manifest": "../tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/manifest.json",
+      "markdown": "../tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.pdf",
+      "seal": "fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706"
     }
   ],
   "screenshots": [
@@ -392,6 +406,33 @@
       "feature": "preview",
       "relativePath": "screenshots/studio/preview/html-reloaded.png",
       "sha256": "6c0bd7e3f4355ee68392cdd2666fe9014be5c73ba50374ef2f42f98b209f81b3",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-project-run-options",
+      "feature": "project",
+      "relativePath": "screenshots/studio/project/run-options.png",
+      "sha256": "86babcca3bcfde0a0c3a24bbfb0e2e82c49e0eb3b2cca66027b9ccb1277183d0",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-project-run-output",
+      "feature": "project",
+      "relativePath": "screenshots/studio/project/project-run.png",
+      "sha256": "a9e03e8ec0a4da5a585e67e54c5fad8efd760382779460f620ed9e1ac9649c9f",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-output-idle-removed",
+      "feature": "output",
+      "relativePath": "screenshots/studio/run/idle-output-removed.png",
+      "sha256": "f59a901adc766f5a6f0d1f09f524af41f32bb0aa98348a508bc17ce68f67963b",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

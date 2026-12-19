@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-011",
+    "title": "Add workspace-aware agent context and project runner",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "clean-idle-output",
+        "priority": "must",
+        "statement": "Empty idle Output panel and placeholder are removed; Output appears only for non-idle runs and hides after Clear or empty reload."
+      },
+      {
+        "id": "project-runner",
+        "priority": "must",
+        "statement": "Run options lists active file and detected project actions, streams multi-file project commands into Output, and previews root HTML projects."
+      },
+      {
+        "id": "agent-workspace-context",
+        "priority": "must",
+        "statement": "Live prompts send activePath, inject bounded workspace file context into the provider system prompt, and show the context path in the Agent footer."
+      },
+      {
+        "id": "provider-network",
+        "priority": "must",
+        "statement": "Provider requests prefer IPv4 DNS results and include underlying fetch cause codes in errors."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task011-r1-20261219",
+    "screenshots": 3,
+    "generatedAt": 1797653064701,
+    "markdownSha256": "bc67f4450267dc55a2c49ffc1c28c22fcf6f8d67a1ecd9f9353be2c73ec0d605",
+    "pdfSha256": "46b5d8cadae081e3807c861724231b0ba3b386dde131d95f64c60919c3fea196",
+    "seal": "fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706",
+    "packagePath": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task011-r1-20261219",
+      "screenshots": 3,
+      "generatedAt": "2026-12-19T04:04:24.701Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-project-run-options",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Run options menu with project runner and agent context",
+      "expected": "The Run options menu lists Active file index.js with Ctrl+Enter and Project Run project npm run start while the Agent footer shows Context: index.js.",
+      "feature": "project",
+      "kind": "menu",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/project/run-options.png",
+      "sha256": "86babcca3bcfde0a0c3a24bbfb0e2e82c49e0eb3b2cca66027b9ccb1277183d0",
+      "auditType": "task",
+      "auditId": "task-011"
+    },
+    {
+      "id": "studio-project-run-output",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Multi-file project run through npm start",
+      "expected": "The Output panel streams npm run start and prints two-file project ok from index.js and helper.js with exit 0.",
+      "feature": "project",
+      "kind": "success",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/project/project-run.png",
+      "sha256": "a9e03e8ec0a4da5a585e67e54c5fad8efd760382779460f620ed9e1ac9649c9f",
+      "auditType": "task",
+      "auditId": "task-011"
+    },
+    {
+      "id": "studio-output-idle-removed",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Cleared Output leaves no idle panel",
+      "expected": "Clicking Clear removes the Output panel and its resizer completely, leaving the editor full height with no idle placeholder or empty panel.",
+      "feature": "output",
+      "kind": "removed",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/run/idle-output-removed.png",
+      "sha256": "f59a901adc766f5a6f0d1f09f524af41f32bb0aa98348a508bc17ce68f67963b",
+      "auditType": "task",
+      "auditId": "task-011"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task011-r1-20261219",
+    "gitCommit": "e4cb26b1e3b018753b07ead06113f5947a55e1c0",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

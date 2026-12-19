@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T02:51:46.562Z",
+  "generatedAt": "2026-12-19T04:04:24.701Z",
   "packages": [
     {
       "scope": "task",
@@ -100,6 +100,20 @@
       "manifest": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/manifest.json",
       "markdown": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-011",
+      "title": "Add workspace-aware agent context and project runner",
+      "packagePath": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task011-r1-20261219",
+      "screenshots": 3,
+      "manifest": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/manifest.json",
+      "markdown": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

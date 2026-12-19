@@ -117,6 +117,14 @@ export function TerminalIcon(props: IconProps): ReactNode {
   );
 }
 
+export function PaperclipIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M11.2 4.8l-5 5a2.1 2.1 0 0 0 3 3l5.2-5.2a3.4 3.4 0 0 0-4.8-4.8L4.3 8.1a4.7 4.7 0 0 0 6.6 6.6l4.5-4.5" />
+    </Glyph>
+  );
+}
+
 export function PlayIcon(props: IconProps): ReactNode {
   return (
     <Glyph {...props}>

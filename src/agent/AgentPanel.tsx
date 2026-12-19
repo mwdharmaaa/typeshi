@@ -1,17 +1,18 @@
 import type { ReactElement } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { AgentStatus, CodeSegment } from '@shared/types';
 import {
   ArrowRightIcon,
   CloseIcon,
   EraserIcon,
-  SendIcon,
+  RestartIcon,
   SettingsIcon,
   SparkIcon,
-  StopIcon,
 } from '@/components/icons';
-import type { AgentChat } from './use-agent-chat';
 import { AgentReply } from './AgentReply';
+import { AgentComposer } from './composer/AgentComposer';
+import { UserPromptMessage } from './message/UserPromptMessage';
+import type { AgentChat } from './use-agent-chat';
 
 type Props = {
   status: AgentStatus | null;
@@ -22,6 +23,7 @@ type Props = {
   onSave: (segment: CodeSegment) => void;
   onConfigure: () => void;
   onClose: () => void;
+  onError: (message: string) => void;
 };
 
 const SUGGESTIONS = [
@@ -31,7 +33,6 @@ const SUGGESTIONS = [
 ];
 
 export function AgentPanel(props: Props): ReactElement {
-  const [draft, setDraft] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
   const live = props.status?.mode === 'live';
 
@@ -39,12 +40,6 @@ export function AgentPanel(props: Props): ReactElement {
     const node = scrollRef.current;
     if (node) node.scrollTop = node.scrollHeight;
   }, [props.chat.messages]);
-
-  const submit = (): void => {
-    if (props.chat.busy || !draft.trim()) return;
-    void props.chat.send(draft);
-    setDraft('');
-  };
 
   return (
     <aside className="flex w-[392px] flex-none flex-col border-l border-line bg-panel">
@@ -103,7 +98,7 @@ export function AgentPanel(props: Props): ReactElement {
               What should I write for you?
             </h2>
             <p className="mx-auto mt-1 max-w-[280px] text-center text-[12px] leading-relaxed text-soft">
-              Ask for one file. Pin the reply as reference, save it, or retype it.
+              Ask for one file, attach an image or spec, pin the reply as reference, save it, or retype it.
             </p>
 
             <div className="mt-4 space-y-1.5">
@@ -143,13 +138,14 @@ export function AgentPanel(props: Props): ReactElement {
             )}
           </div>
         ) : (
-          props.chat.messages.map((message) =>
+          props.chat.messages.map((message, index) =>
             message.role === 'user' ? (
-              <div key={message.id} className="flex justify-end">
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-xl rounded-br-sm bg-ink px-3 py-2 text-[12.5px] leading-relaxed text-canvas">
-                  {message.content}
-                </div>
-              </div>
+              <UserPromptMessage
+                key={message.id}
+                message={message}
+                busy={props.chat.busy}
+                onEditAndResend={props.chat.editAndResend}
+              />
             ) : (
               <div key={message.id} className="flex items-start gap-2">
                 <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-md bg-ink text-canvas">
@@ -174,8 +170,35 @@ export function AgentPanel(props: Props): ReactElement {
 
                   {message.error ? (
                     <div className="mt-2 rounded-lg border border-danger-line bg-danger-surface px-2.5 py-2 text-[11.5px] leading-relaxed text-danger">
-                      {message.error}
+                      <p>{message.error}</p>
+                      <button
+                        type="button"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md border border-danger-line px-2 py-1 text-[10.5px] font-medium text-danger transition-colors hover:bg-[#261412] disabled:opacity-40"
+                        aria-label="Retry response"
+                        title="Retry response"
+                        disabled={props.chat.busy}
+                        onClick={() => void props.chat.retry()}
+                      >
+                        <RestartIcon size={11} />
+                        Retry
+                      </button>
                     </div>
+                  ) : null}
+
+                  {index === props.chat.messages.length - 1 &&
+                  !message.streaming &&
+                  !message.error &&
+                  !props.chat.busy ? (
+                    <button
+                      type="button"
+                      className="mt-2 inline-flex items-center gap-1 text-[10px] text-muted transition-colors hover:text-ink disabled:opacity-40"
+                      aria-label="Regenerate response"
+                      title="Regenerate response"
+                      onClick={() => void props.chat.retry()}
+                    >
+                      <RestartIcon size={10} />
+                      Regenerate
+                    </button>
                   ) : null}
                 </div>
               </div>
@@ -184,62 +207,13 @@ export function AgentPanel(props: Props): ReactElement {
         )}
       </div>
 
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
-        }}
-        className="flex-none border-t border-line p-3"
-      >
-        <div className="rounded-xl border border-line bg-surface transition-shadow focus-within:border-line-strong focus-within:ring-2 focus-within:ring-white/10">
-          <textarea
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && !event.shiftKey) {
-                event.preventDefault();
-                submit();
-              }
-            }}
-            rows={2}
-            placeholder="Ask for code or an edit in this workspace..."
-            aria-label="Prompt the agent"
-            className="block max-h-40 min-h-[58px] w-full resize-none bg-transparent px-3 pt-2.5 text-[12.5px] leading-relaxed text-ink outline-none placeholder:text-muted"
-            spellCheck={false}
-          />
-          <div className="flex items-center justify-between gap-2 px-2 pb-2">
-            <span
-              className="min-w-0 truncate text-[10px] text-muted"
-              title={
-                props.contextPath
-                  ? `Agent reads ${props.contextPath} and workspace files`
-                  : 'Agent reads workspace files'
-              }
-            >
-              {props.contextPath ? `Context: ${props.contextPath}` : 'Workspace context on'}
-            </span>
-            {props.chat.busy ? (
-              <button
-                type="button"
-                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-canvas"
-                onClick={props.chat.stop}
-                title="Stop generating"
-              >
-                <StopIcon size={13} />
-              </button>
-            ) : (
-              <button
-                type="submit"
-                className="grid h-7 w-7 place-items-center rounded-lg bg-ink text-canvas transition-opacity disabled:opacity-30"
-                disabled={!draft.trim()}
-                title="Send prompt"
-              >
-                <SendIcon size={14} />
-              </button>
-            )}
-          </div>
-        </div>
-      </form>
+      <AgentComposer
+        busy={props.chat.busy}
+        contextPath={props.contextPath}
+        onSend={props.chat.send}
+        onStop={props.chat.stop}
+        onError={props.onError}
+      />
     </aside>
   );
 }

@@ -1,16 +1,18 @@
+import type { AgentAttachment } from '@shared/attachments';
 import type { AgentCredentials, AgentMessage, AgentStreamEvent } from '@shared/types';
 
 export async function streamAgent(
   messages: AgentMessage[],
   credentials: AgentCredentials | null,
   activePath: string | null,
+  attachments: AgentAttachment[],
   onEvent: (event: AgentStreamEvent) => void,
   signal: AbortSignal,
 ): Promise<void> {
   const response = await fetch('/api/agent', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ messages, credentials, activePath }),
+    body: JSON.stringify({ messages, credentials, activePath, attachments }),
     signal,
   });
 

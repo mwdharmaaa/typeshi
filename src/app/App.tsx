@@ -437,6 +437,7 @@ export function App(): ReactElement {
             onSave={(segment) => void saveAgentFile(segment)}
             onConfigure={() => setSettingsOpen(true)}
             onClose={() => toggle('agent')}
+            onError={notifyError}
           />
         ) : null}
       </div>

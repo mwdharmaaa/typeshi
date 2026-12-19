@@ -185,6 +185,16 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(editor).toHaveValue(/const topics/);
     await expect(runButton).toBeVisible();
     await expect(runButton).toHaveAttribute('title', 'Run file (Ctrl+Enter)');
+    const runOptions = page.getByRole('button', { name: 'Run options', exact: true });
+    await runOptions.click();
+    const optionsMenu = page.getByRole('menu', { name: 'Run options' });
+    await expect(optionsMenu).toBeVisible();
+    await expect(
+      optionsMenu.getByRole('menuitem', { name: /No project runner detected/ }),
+    ).toBeVisible();
+    await expect(runOptions).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(optionsMenu).toHaveCount(0);
     await shot(page, '12-run-editor-control.jpg');
 
     await runButton.click();
@@ -201,12 +211,8 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await shot(page, '13-run-success.jpg');
 
     await output.getByTitle('Clear output').click();
-    await expect(status).toHaveAttribute('data-status', 'idle');
-    await expect(runLog).toContainText(
-      'Press Run or Ctrl+Enter in the editor to execute the active file.',
-    );
-    await output.getByTitle('Hide output').click();
     await expect(output).toHaveCount(0);
+    await expect(page.getByRole('separator', { name: 'Resize output' })).toHaveCount(0);
 
     await treeItem(page, 'long-task.js').click();
     await expect(editor).toHaveValue(/worker started/);
@@ -246,6 +252,9 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(runLog).toContainText('worker started');
     await shot(page, '15-run-stopped.jpg');
 
+    await output.getByTitle('Hide output').click();
+    await expect(output).toHaveCount(0);
+
     await treeItem(page, 'run-demo.ts').click();
     await expect(editor).toHaveValue(/const topics/);
     const editedDemo = `${await editor.inputValue()}console.log('edited before run');\n`;
@@ -283,20 +292,21 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await shot(page, '18-run-unsupported.jpg');
 
     await output.getByTitle('Clear output').click();
-    await expect(status).toHaveAttribute('data-status', 'idle');
-    await expect(runLog).toContainText(
-      'Press Run or Ctrl+Enter in the editor to execute the active file.',
-    );
+    await expect(output).toHaveCount(0);
 
     await page.reload();
     await expect(treeItem(page, 'run-demo.ts')).toBeVisible();
+    await expect(output).toHaveCount(0);
+    await treeItem(page, 'run-demo.ts').click();
+    await expect(editor).toHaveValue(/edited before run/);
+    await runButton.click();
     await expect(output).toBeVisible();
-    await expect(status).toHaveAttribute('data-status', 'idle');
+    await expect(status).toHaveAttribute('data-status', 'passed');
+    await expect(runLog).toContainText('edited before run');
     await expect
       .poll(async () => Math.round((await output.boundingBox())?.height ?? 0))
       .toBe(Math.round(resizedHeight));
-    await treeItem(page, 'run-demo.ts').click();
-    await expect(editor).toHaveValue(/edited before run/);
+    await waitToastsClear(page);
     await shot(page, '19-run-persisted.jpg');
 
     const preview = page.getByTestId('preview-overlay');
@@ -378,7 +388,8 @@ test('run active file flow streams output in the editor with stop, failure, keyb
 
     await page.keyboard.press('Escape');
     await expect(preview).toHaveCount(0);
-    await expect(output).toBeVisible();
+    await expect(output).toHaveCount(0);
+    await expect(editor).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
 

@@ -124,6 +124,26 @@ test('desktop studio flow across panels, vault, workspace switching, and window 
     await expect(surface).toBeFocused();
     await shot(page, '03-practice.jpg');
 
+    await page.getByRole('button', { name: 'Exit practice', exact: true }).click();
+    await expect(surface).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Practice', exact: true }).click();
+    await expect(surface).toBeVisible();
+    await expect(surface).toBeFocused();
+
+    await page.keyboard.press('Control+,');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(surface).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(surface).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Practice', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Practice', exact: true }).click();
+    await expect(surface).toBeVisible();
+    await expect(surface).toBeFocused();
+
     const content = await readFile(FIXTURE, 'utf8');
     const wrongChar = content[0] === 'x' ? 'y' : 'x';
     await page.keyboard.type(wrongChar);

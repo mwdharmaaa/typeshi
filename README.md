@@ -15,7 +15,7 @@ Typeshi is a standalone Electron desktop app for Linux that packages the Typealo
 - Workspace explorer with file tree, inline file creation, two-step delete, and refresh.
 - Editable code editor with line numbers, live line and byte metadata, modified indicator, Copy, Save, Ctrl/Cmd+S, and an optional Practice drill.
 - Resizable AI reference pane with file tabs, line numbers, tokenized syntax highlighting, Copy, close controls, and a maximize toggle that expands over the editor area without unmounting editor state.
-- Typing surface that allows mistakes with red wrong characters and a blinking red error caret, supports backspace, blocks paste, follows indentation on Enter, and tracks errors, accuracy, progress, and WPM.
+- Typing surface that allows mistakes with red wrong characters and a blinking red error caret, supports backspace, blocks paste, follows indentation on Enter, tracks errors, accuracy, progress, and WPM, and exits through a labeled Exit practice button or the Esc shortcut.
 - Agent panel that streams replies, parses fenced code into line-numbered cards, and offers Save file, Reference, Practice, and Copy actions.
 - Real interactive terminal over a WebSocket-backed PTY rooted at the active workspace, with resize, clear, and restart.
 - Collapsible explorer, agent, and terminal panels. Panel layout and terminal height persist in local storage.
@@ -127,7 +127,7 @@ Agent code cards show line numbers and a Reference action. Reference pins the sn
 
 ## Typing rules
 
-Practice mode is an optional drill; the main editor itself never locks or matches against a target. In practice, the target file is fixed. Each keystroke is compared with the next target character and entered at the cursor, so a typo advances progress instead of being rejected. Wrong typed characters stay visible in danger red, and the active caret blinks red after a mistake while correct typing returns it to white. Backspace rewinds inside the typed prefix so mistakes can be corrected, while historical errors remain counted for accuracy. Paste, drop, and multiline input are blocked.
+Practice mode is an optional drill; the main editor itself never locks or matches against a target. In practice, the target file is fixed. Each keystroke is compared with the next target character and entered at the cursor, so a typo advances progress instead of being rejected. Wrong typed characters stay visible in danger red, and the active caret blinks red after a mistake while correct typing returns it to white. Backspace rewinds inside the typed prefix so mistakes can be corrected, while historical errors remain counted for accuracy. Paste, drop, and multiline input are blocked. Leave practice with the labeled Exit practice button in the header or press Esc while the agent settings dialog is closed.
 
 Auto-indent is enabled by default. Pressing Enter at the end of a line consumes the target line break, trailing whitespace, and the next line's indentation as assisted characters. Assisted characters count as reproduced content but not as typed keystrokes, keeping WPM honest. Toggle it off in the practice header to type every space.
 
@@ -141,6 +141,7 @@ Completing a session writes the exact source back to the active workspace file t
 | `Ctrl/Cmd+Shift+A` | Toggle agent |
 | Ctrl/Cmd+Backtick | Toggle terminal |
 | `Ctrl/Cmd+S` | Save the active editor file |
+| `Esc` | Exit the active practice session |
 | `Ctrl/Cmd+,` | Open agent settings |
 | `Enter` | Send agent prompt |
 | `Shift+Enter` | New line in agent prompt |
@@ -158,7 +159,7 @@ Completing a session writes the exact source back to the active workspace file t
 The Electron e2e flow covers:
 
 - Launching through the preload bridge and verifying desktop window controls and workspace switcher.
-- Opening and practicing `snippets/fizzbuzz.ts` to completion and saving the file.
+- Opening `snippets/fizzbuzz.ts`, verifying the labeled Exit practice button and Escape shortcut exit practice while the settings dialog absorbs its own Escape, then re-entering and practicing to completion and saving the file.
 - Streaming an offline demo agent reply, pinning it into the resizable reference pane, resizing and maximizing the pane, editing and saving `snippets/fizzbuzz.ts` with both the Save button and Ctrl+S while checking the reference line numbers, then saving the agent file and toggling every panel.
 - Reloading to confirm layout persistence and workspace restore.
 - Saving DeepSeek `deepseek-v4-pro` credentials into the vault, checking no secret reaches local storage, checking mode `0600` and encryption-if-available, reloading, and clearing back to demo mode.

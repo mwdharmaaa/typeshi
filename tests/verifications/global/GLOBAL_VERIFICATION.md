@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-19T04:30:57.587Z
+- Generated: 2026-12-19T08:11:27.216Z
 - Project: typeshi
-- Verified packages: 9
+- Verified packages: 10
 - Open gaps: 0
 
 ## Executive Result
 
-All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash reply, mistake-tolerant practice, the editable editor plus reference pane, explicit practice exit, active-file Run flow, floating HTML Preview window, project runner with Run options menu and agent context indicator, and CSS run preview resolution with nested HTML project detection. No open verification gaps remain.
+All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, live DeepSeek reply, practice mode, editable editor plus reference pane, practice exit, active-file Run flow, floating HTML Preview window, project runner with agent context indicator, CSS run preview resolution, and the Agent composer with image and text attachments, inline prompt editing, and reply regeneration. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -24,6 +24,7 @@ All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron s
 | task | `tasks/task-010-add-local-html-preview-to-the-run-flow/audit-001` | 2 | VERIFIED | 100/100 | 3 |
 | task | `tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001` | 1 | VERIFIED | 100/100 | 3 |
 | task | `tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001` | 1 | VERIFIED | 100/100 | 2 |
+| task | `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` | 1 | VERIFIED | 100/100 | 3 |
 
 ## Verified Pages and Features
 
@@ -66,6 +67,9 @@ All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron s
 | / | output | studio-output-idle-removed | 100/100 | [studio-output-idle-removed](#studio-output-idle-removed) |
 | / | preview | studio-css-run-source | 100/100 | [studio-css-run-source](#studio-css-run-source) |
 | / | preview | studio-css-run-preview | 100/100 | [studio-css-run-preview](#studio-css-run-preview) |
+| / | attachments | studio-agent-attachment-composer | 100/100 | [studio-agent-attachment-composer](#studio-agent-attachment-composer) |
+| / | attachments | studio-agent-sent-attachments | 100/100 | [studio-agent-sent-attachments](#studio-agent-sent-attachments) |
+| / | agent-edit | studio-agent-prompt-edited | 100/100 | [studio-agent-prompt-edited](#studio-agent-prompt-edited) |
 
 ## Global Evidence Gallery
 
@@ -549,6 +553,45 @@ All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron s
 - Screenshot path: `screenshots/studio/preview/css-preview.png`
 - SHA-256: `b1964d20f2a9be879f03e59f3653b20dbf7ad910c8b2ec58a579d000206a4d1f`
 
+### studio-agent-attachment-composer
+
+![Composer with image and text attachments](screenshots/studio/agent/attachments-composer.png)
+
+- Scope: `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` (revision 1)
+- Page: `/`
+- Feature: attachments (composer)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/attachments-composer.png`
+- SHA-256: `2f6a6d74dab699842ba61017ab9ce8baa64f7ac8703c852056ad24c125a4dc31`
+
+### studio-agent-sent-attachments
+
+![Sent prompt keeps image and text attachment chips](screenshots/studio/agent/sent-attachments.png)
+
+- Scope: `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` (revision 1)
+- Page: `/`
+- Feature: attachments (sent)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/sent-attachments.png`
+- SHA-256: `7031dd231d2d84333089a9296cb73109ef140ba14b1353c7f26bea3dd28a12bc`
+
+### studio-agent-prompt-edited
+
+![Edited prompt preserves attachments and resends](screenshots/studio/agent/prompt-edited.png)
+
+- Scope: `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent-edit (edited)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/prompt-edited.png`
+- SHA-256: `850477cc9b8937abdccfa810d5eedf5a77eb710ef29f2da8cb5f111a6f2daab3`
+
 ## Gaps
 
 - None.
@@ -557,5 +600,5 @@ All nine Typeshi task packages are sealed at 100/100 with 37 reviewed Electron s
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 37 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`, `e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4`
+- Verified screenshots: 40 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`, `e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4`, `3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24`

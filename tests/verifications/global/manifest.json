@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T04:30:57.587Z",
-  "verifiedPackages": 9,
+  "generatedAt": "2026-12-19T08:11:27.216Z",
+  "verifiedPackages": 10,
   "openGaps": 0,
   "packages": [
     {
@@ -133,6 +133,20 @@
       "markdown": "../tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.pdf",
       "seal": "e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4"
+    },
+    {
+      "scope": "task",
+      "id": "task-013",
+      "title": "Add agent prompt editing and image and file attachments",
+      "packagePath": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 3,
+      "manifest": "../tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/manifest.json",
+      "markdown": "../tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.pdf",
+      "seal": "3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24"
     }
   ],
   "screenshots": [
@@ -465,6 +479,33 @@
       "feature": "preview",
       "relativePath": "screenshots/studio/preview/css-preview.png",
       "sha256": "b1964d20f2a9be879f03e59f3653b20dbf7ad910c8b2ec58a579d000206a4d1f",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-attachment-composer",
+      "feature": "attachments",
+      "relativePath": "screenshots/studio/agent/attachments-composer.png",
+      "sha256": "2f6a6d74dab699842ba61017ab9ce8baa64f7ac8703c852056ad24c125a4dc31",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-sent-attachments",
+      "feature": "attachments",
+      "relativePath": "screenshots/studio/agent/sent-attachments.png",
+      "sha256": "7031dd231d2d84333089a9296cb73109ef140ba14b1353c7f26bea3dd28a12bc",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-prompt-edited",
+      "feature": "agent-edit",
+      "relativePath": "screenshots/studio/agent/prompt-edited.png",
+      "sha256": "850477cc9b8937abdccfa810d5eedf5a77eb710ef29f2da8cb5f111a6f2daab3",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

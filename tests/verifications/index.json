@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T04:30:57.587Z",
+  "generatedAt": "2026-12-19T08:11:27.216Z",
   "packages": [
     {
       "scope": "task",
@@ -128,6 +128,20 @@
       "manifest": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/manifest.json",
       "markdown": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-013",
+      "title": "Add agent prompt editing and image and file attachments",
+      "packagePath": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task013-r1-20261219",
+      "screenshots": 3,
+      "manifest": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/manifest.json",
+      "markdown": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

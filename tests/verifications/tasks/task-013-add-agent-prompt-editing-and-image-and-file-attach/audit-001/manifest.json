@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-013",
+    "title": "Add agent prompt editing and image and file attachments",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "attachment-composer",
+        "priority": "must",
+        "statement": "Agent composer attaches supported images and text/code files via picker, drag and drop, or paste, shows removable chips with thumbnails or icons and metadata, and enforces count and size limits."
+      },
+      {
+        "id": "multimodal-send",
+        "priority": "must",
+        "statement": "Sending validates attachments server-side, appends text files to system context, adds images as provider-native multimodal parts for OpenAI-compatible, Anthropic, and Gemini, and keeps chips on the sent user message."
+      },
+      {
+        "id": "prompt-edit-regenerate",
+        "priority": "must",
+        "statement": "Sent prompts edit inline with attachments preserved, later replies truncate, failed replies retry, and the latest reply regenerates with busy and stop handling intact."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task013-r1-20261219",
+    "screenshots": 3,
+    "generatedAt": 1797667887216,
+    "markdownSha256": "01c4d38088376d5317240de86721e6415af6e46533ccf49491251796887ba6e6",
+    "pdfSha256": "1369eddd071fb2921c2a5ed077cbcaff2af9af2e314edafb069e79243a1fa0ca",
+    "seal": "3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24",
+    "packagePath": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task013-r1-20261219",
+      "screenshots": 3,
+      "generatedAt": "2026-12-19T08:11:27.216Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-agent-attachment-composer",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Composer with image and text attachments",
+      "expected": "The composer shows removable chips for the attached image and text file with thumbnail or icon, size metadata, and the paperclip picker while the active context path stays visible.",
+      "feature": "attachments",
+      "kind": "composer",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/attachments-composer.png",
+      "sha256": "2f6a6d74dab699842ba61017ab9ce8baa64f7ac8703c852056ad24c125a4dc31",
+      "auditType": "task",
+      "auditId": "task-013"
+    },
+    {
+      "id": "studio-agent-sent-attachments",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Sent prompt keeps image and text attachment chips",
+      "expected": "The user bubble shows the prompt and both attachment chips with an Edit action, the assistant reply renders its code card with Regenerate beneath it, and the composer clears.",
+      "feature": "attachments",
+      "kind": "sent",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/sent-attachments.png",
+      "sha256": "7031dd231d2d84333089a9296cb73109ef140ba14b1353c7f26bea3dd28a12bc",
+      "auditType": "task",
+      "auditId": "task-013"
+    },
+    {
+      "id": "studio-agent-prompt-edited",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Edited prompt preserves attachments and resends",
+      "expected": "The user bubble shows the edited prompt with both attachment chips preserved, the fresh reply renders, and the composer stays clear and ready.",
+      "feature": "agent-edit",
+      "kind": "edited",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/prompt-edited.png",
+      "sha256": "850477cc9b8937abdccfa810d5eedf5a77eb710ef29f2da8cb5f111a6f2daab3",
+      "auditType": "task",
+      "auditId": "task-013"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task013-r1-20261219",
+    "gitCommit": "4c8e335e49d0a045748b5e040b5a6aa9d1b85729",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

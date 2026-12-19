@@ -5,6 +5,7 @@ import type { AgentConfig } from './agent/agent-config.ts';
 import { toAgentStatus } from './agent/agent-config.ts';
 import { handleAgentRequest } from './agent/agent-routes.ts';
 import { handlePreviewRequest, isPreviewPathname } from './preview/preview-routes.ts';
+import { handleProjectRequest } from './run/project-routes.ts';
 import { WorkspacePathError } from './workspace/paths.ts';
 import { handleWorkspaceRequest } from './workspace/workspace-routes.ts';
 
@@ -37,6 +38,11 @@ export async function handleApi(
 
     if (url.pathname.startsWith('/api/agent')) {
       await handleAgentRequest(req, res, context.agentConfig, url);
+      return;
+    }
+
+    if (url.pathname.startsWith('/api/project')) {
+      await handleProjectRequest(req, res, context.workspaceRoot, url);
       return;
     }
 

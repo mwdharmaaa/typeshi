@@ -9,6 +9,7 @@ import type { UpgradeHandler } from '../http/upgrade.ts';
 import { isSameOrigin } from '../http/origin.ts';
 import { resolveInside, WorkspacePathError } from '../workspace/paths.ts';
 import { sanitizeOutputChunk } from './output.ts';
+import { detectProjectRunPlan } from './project-plan.ts';
 import { resolveRunner, UnsupportedRunFileError } from './runner-spec.ts';
 
 const KILL_GRACE_MS = 400;
@@ -57,9 +58,103 @@ function killProcessTree(child: ChildProcess): void {
   timer.unref();
 }
 
+type RunTarget = {
+  path: string;
+  label: string;
+  command: string;
+  file: string;
+  args: string[];
+  env: Record<string, string>;
+};
+
+async function resolveRunTarget(
+  url: URL,
+  root: string,
+): Promise<{ target: RunTarget } | { error: string }> {
+  if (url.searchParams.get('project') === '1') {
+    let plan: Awaited<ReturnType<typeof detectProjectRunPlan>>;
+
+    try {
+      plan = await detectProjectRunPlan(root);
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : 'Unable to detect project runner' };
+    }
+
+    if (!plan) {
+      return {
+        error:
+          'No project runner detected. Add a package.json script, go.mod, main.py, index.html, or typeshi.json run command.',
+      };
+    }
+
+    if (plan.kind === 'preview') {
+      return { error: 'Project preview opens in the Preview window' };
+    }
+
+    return {
+      target: {
+        path: plan.label,
+        label: 'project',
+        command: plan.display,
+        file: plan.file,
+        args: plan.args,
+        env: plan.env,
+      },
+    };
+  }
+
+  const relative = (url.searchParams.get('path') ?? '').trim();
+
+  if (!relative) {
+    return { error: 'A file path is required' };
+  }
+
+  let absolute: string;
+
+  try {
+    absolute = resolveInside(root, relative);
+  } catch (error) {
+    return { error: error instanceof WorkspacePathError ? error.message : 'Invalid workspace path' };
+  }
+
+  const info = await lstat(absolute).catch(() => null);
+
+  if (!info) {
+    return { error: `File not found: ${relative}` };
+  }
+
+  if (!info.isFile()) {
+    return { error: `Only files can be run: ${relative}` };
+  }
+
+  let runner: ReturnType<typeof resolveRunner>;
+
+  try {
+    runner = resolveRunner(relative);
+  } catch (error) {
+    return {
+      error:
+        error instanceof UnsupportedRunFileError
+          ? error.message
+          : 'No runner configured for this file',
+    };
+  }
+
+  return {
+    target: {
+      path: relative,
+      label: runner.label,
+      command: runner.display,
+      file: runner.file,
+      args: runner.args,
+      env: runner.env,
+    },
+  };
+}
+
 async function startRun(
   client: WebSocket,
-  rawPath: string | null,
+  url: URL,
   root: string,
   children: Set<ChildProcess>,
 ): Promise<void> {
@@ -68,46 +163,16 @@ async function startRun(
     if (client.readyState === WebSocket.OPEN) client.close();
   };
 
-  const relative = (rawPath ?? '').trim();
+  const resolved = await resolveRunTarget(url, root);
 
-  if (!relative) {
-    closeWithError('A file path is required');
-    return;
-  }
-
-  let absolute: string;
-
-  try {
-    absolute = resolveInside(root, relative);
-  } catch (error) {
-    closeWithError(error instanceof WorkspacePathError ? error.message : 'Invalid workspace path');
-    return;
-  }
-
-  const info = await lstat(absolute).catch(() => null);
-
-  if (!info) {
-    closeWithError(`File not found: ${relative}`);
-    return;
-  }
-
-  if (!info.isFile()) {
-    closeWithError(`Only files can be run: ${relative}`);
-    return;
-  }
-
-  let runner: ReturnType<typeof resolveRunner>;
-
-  try {
-    runner = resolveRunner(relative);
-  } catch (error) {
-    closeWithError(
-      error instanceof UnsupportedRunFileError ? error.message : 'No runner configured for this file',
-    );
+  if ('error' in resolved) {
+    closeWithError(resolved.error);
     return;
   }
 
   if (client.readyState !== WebSocket.OPEN) return;
+
+  const target = resolved.target;
 
   const startedAt = Date.now();
   let stopped = false;
@@ -119,15 +184,15 @@ async function startRun(
     stderr: new StringDecoder('utf8'),
   };
 
-  const child = spawn(runner.file, runner.args, {
+  const child = spawn(target.file, target.args, {
     cwd: root,
-    env: buildRunEnv(runner.env),
+    env: buildRunEnv(target.env),
     stdio: ['ignore', 'pipe', 'pipe'],
     detached: process.platform !== 'win32',
   });
 
   children.add(child);
-  send(client, { type: 'started', path: relative, command: runner.display });
+  send(client, { type: 'started', path: target.path, command: target.command });
 
   const emit = (stream: RunStreamName, raw: string): void => {
     const text = sanitizeOutputChunk(raw);
@@ -164,7 +229,7 @@ async function startRun(
     if (settled) return;
     settled = true;
     children.delete(child);
-    closeWithError(`Failed to start ${runner.label}: ${error.message}`);
+    closeWithError(`Failed to start ${target.label}: ${error.message}`);
   });
 
   child.on('close', (code, signal) => {
@@ -223,7 +288,7 @@ export function createRunUpgrade(workingDirectory: string | (() => string)): Run
       client.on('close', () => clients.delete(client));
 
       const url = new URL(request.url ?? '/', 'http://localhost');
-      void startRun(client, url.searchParams.get('path'), resolveWorkingDirectory(), children).catch(
+      void startRun(client, url, resolveWorkingDirectory(), children).catch(
         (error: unknown) => {
           const message = error instanceof Error ? error.message : 'Unable to start run';
           send(client, { type: 'error', message });

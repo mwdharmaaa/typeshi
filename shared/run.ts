@@ -9,6 +9,28 @@ export type RunStreamName = 'stdout' | 'stderr';
 
 export type RunClientMessage = { type: 'stop' };
 
+export type ProjectCommandPlan = {
+  kind: 'command';
+  label: string;
+  display: string;
+  file: string;
+  args: string[];
+  env: Record<string, string>;
+};
+
+export type ProjectPreviewPlan = {
+  kind: 'preview';
+  label: string;
+  display: string;
+  path: string;
+};
+
+export type ProjectRunPlan = ProjectCommandPlan | ProjectPreviewPlan;
+
+export type ProjectPlanResponse = {
+  plan: ProjectRunPlan | null;
+};
+
 export type RunServerEvent =
   | { type: 'started'; path: string; command: string }
   | { type: 'output'; stream: RunStreamName; data: string }

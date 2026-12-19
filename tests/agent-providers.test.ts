@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { getDefaultResultOrder } from 'node:dns';
 import test from 'node:test';
 import { parseAnthropicPayload } from '../server/agent/providers/anthropic.ts';
+import { describeProviderFetchError } from '../server/agent/providers/request.ts';
 import { parseGeminiPayload } from '../server/agent/providers/gemini.ts';
 import {
   buildOpenAiHeaders,
@@ -108,4 +110,14 @@ test('sse parsing handles frames split across chunks', async () => {
   for await (const frame of readSseData(body)) frames.push(frame);
 
   assert.deepEqual(frames, ['{"a":1}', '{"b":2}', '{"c":3}']);
+});
+
+test('provider networking prefers IPv4 and describes fetch failure causes', () => {
+  assert.equal(getDefaultResultOrder(), 'ipv4first');
+
+  const cause = Object.assign(new Error('connect timeout'), { code: 'ETIMEDOUT' });
+  const error = new TypeError('fetch failed', { cause });
+  assert.equal(describeProviderFetchError(error), 'fetch failed (ETIMEDOUT)');
+  assert.equal(describeProviderFetchError(new Error('socket hang up')), 'socket hang up');
+  assert.equal(describeProviderFetchError('offline'), 'network error');
 });

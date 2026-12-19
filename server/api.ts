@@ -37,7 +37,7 @@ export async function handleApi(
     }
 
     if (url.pathname.startsWith('/api/agent')) {
-      await handleAgentRequest(req, res, context.agentConfig, url);
+      await handleAgentRequest(req, res, context.agentConfig, url, context.workspaceRoot);
       return;
     }
 

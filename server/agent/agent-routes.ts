@@ -3,7 +3,9 @@ import type { AgentMessage, AgentRequest, AgentStreamEvent } from '../../shared/
 import { HttpError, readJsonBody, sendJson } from '../http/json.ts';
 import type { AgentConfig } from './agent-config.ts';
 import { toAgentStatus } from './agent-config.ts';
+import { buildAgentSystemPrompt } from './agent-prompt.ts';
 import { resolveAgentConfig } from './credentials.ts';
+import { buildWorkspaceContext } from './workspace-context.ts';
 import { pickDemoReply } from './demo-snippets.ts';
 import { streamDemoReply } from './demo-stream.ts';
 import { streamLiveReply } from './live-stream.ts';
@@ -45,6 +47,7 @@ export async function handleAgentRequest(
   res: ServerResponse,
   config: AgentConfig,
   url: URL,
+  workspaceRoot: string,
 ): Promise<void> {
   if (url.pathname === '/api/agent/status' && req.method === 'GET') {
     sendJson(res, 200, toAgentStatus(config));
@@ -58,6 +61,13 @@ export async function handleAgentRequest(
   const body = await readJsonBody<AgentRequest>(req);
   const messages = sanitizeMessages(body.messages);
   const requestConfig = resolveAgentConfig(body.credentials, config);
+  const activePath = typeof body.activePath === 'string' ? body.activePath.trim() : '';
+  const latestPrompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
+  const workspaceContext =
+    requestConfig.mode === 'live'
+      ? await buildWorkspaceContext(workspaceRoot, activePath, latestPrompt)
+      : '';
+  const systemPrompt = buildAgentSystemPrompt(workspaceContext);
 
   res.writeHead(200, {
     'content-type': 'text/event-stream; charset=utf-8',
@@ -76,7 +86,13 @@ export async function handleAgentRequest(
 
   try {
     if (requestConfig.mode === 'live') {
-      await streamLiveReply({ config: requestConfig, messages, emit, signal: controller.signal });
+      await streamLiveReply({
+        config: requestConfig,
+        messages,
+        systemPrompt,
+        emit,
+        signal: controller.signal,
+      });
     } else {
       const prompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
       await streamDemoReply(pickDemoReply(prompt), emit, controller.signal);

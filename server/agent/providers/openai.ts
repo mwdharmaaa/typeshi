@@ -56,7 +56,10 @@ export async function streamOpenAi(args: LiveStreamArgs): Promise<void> {
       model: config.model,
       stream: true,
       temperature: 0.4,
-      messages: [{ role: 'system', content: AGENT_SYSTEM_PROMPT }, ...messages],
+      messages: [
+        { role: 'system', content: args.systemPrompt ?? AGENT_SYSTEM_PROMPT },
+        ...messages,
+      ],
     }),
     signal,
   });

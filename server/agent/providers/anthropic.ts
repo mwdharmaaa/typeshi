@@ -53,7 +53,7 @@ export async function streamAnthropic(args: LiveStreamArgs): Promise<void> {
       max_tokens: 2048,
       temperature: 0.4,
       stream: true,
-      system: AGENT_SYSTEM_PROMPT,
+      system: args.systemPrompt ?? AGENT_SYSTEM_PROMPT,
       messages,
     }),
     signal,

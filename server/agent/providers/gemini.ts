@@ -51,7 +51,7 @@ export async function streamGemini(args: LiveStreamArgs): Promise<void> {
       ...(config.apiKey ? { 'x-goog-api-key': config.apiKey } : {}),
     },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: AGENT_SYSTEM_PROMPT }] },
+      systemInstruction: { parts: [{ text: args.systemPrompt ?? AGENT_SYSTEM_PROMPT }] },
       contents: toGeminiContents(messages),
       generationConfig: { temperature: 0.4 },
     }),

@@ -46,6 +46,7 @@ export type AgentMessage = {
 export type AgentRequest = {
   messages: AgentMessage[];
   credentials?: AgentCredentials | null;
+  activePath?: string | null;
 };
 
 export type AgentStreamEvent =

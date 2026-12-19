@@ -5,6 +5,7 @@ import type { EmitEvent } from '../demo-stream.ts';
 export type LiveStreamArgs = {
   config: AgentConfig;
   messages: AgentMessage[];
+  systemPrompt?: string;
   emit: EmitEvent;
   signal: AbortSignal;
 };

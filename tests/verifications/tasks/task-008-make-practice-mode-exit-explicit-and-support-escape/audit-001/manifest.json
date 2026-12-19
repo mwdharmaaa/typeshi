@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-008",
+    "title": "Make practice mode exit explicit and support Escape",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "explicit-exit",
+        "priority": "must",
+        "statement": "The practice header exposes a labeled Exit practice control that closes practice and restores the workspace editor."
+      },
+      {
+        "id": "escape-exit",
+        "priority": "must",
+        "statement": "Escape closes active practice when agent settings is closed while the settings dialog absorbs its own Escape without closing practice."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task008-r1-20261219",
+    "screenshots": 2,
+    "generatedAt": 1797640401318,
+    "markdownSha256": "9edf3d57db512a20e29c55a2261d10bb36d073eb976a4a0f6c08a37bb15e4372",
+    "pdfSha256": "075061ce48ed657f79d6c67e0661c64537b68f3b2b565f2257f01518ddb6e83a",
+    "seal": "e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77",
+    "packagePath": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task008-r1-20261219",
+      "screenshots": 2,
+      "generatedAt": "2026-12-19T00:33:21.311Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-practice-exit-control",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Practice exit control",
+      "expected": "Practice header shows a labeled Exit practice button with back-arrow icon and Esc tooltip while the typing surface stays focused.",
+      "feature": "practice",
+      "kind": "control",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/practice/exit-control.png",
+      "sha256": "83cf2ff1c360a147f6e101273a4fa831bb544a35f7f5b547b6d6fd3326d1197e",
+      "auditType": "task",
+      "auditId": "task-008"
+    },
+    {
+      "id": "studio-workspace-editor-restored",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Workspace editor after exiting practice",
+      "expected": "The workspace editor returns after exiting practice with the editable file and Practice action available to start again.",
+      "feature": "editor",
+      "kind": "restored",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/editor/after-exit.png",
+      "sha256": "c533c0b41eb04789c91fb4baff97dabf3b2f777eb469aa8c1a03a145184e6805",
+      "auditType": "task",
+      "auditId": "task-008"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task008-r1-20261219",
+    "gitCommit": "02113bcc1c1e865a5639b515a2157361b4f8e1ee",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-18T23:36:16.986Z",
-  "verifiedPackages": 4,
+  "generatedAt": "2026-12-19T00:33:21.311Z",
+  "verifiedPackages": 5,
   "openGaps": 0,
   "packages": [
     {
@@ -63,6 +63,20 @@
       "markdown": "../tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.pdf",
       "seal": "0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63"
+    },
+    {
+      "scope": "task",
+      "id": "task-008",
+      "title": "Make practice mode exit explicit and support Escape",
+      "packagePath": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 2,
+      "manifest": "../tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/manifest.json",
+      "markdown": "../tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.pdf",
+      "seal": "e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77"
     }
   ],
   "screenshots": [
@@ -233,6 +247,24 @@
       "feature": "reference",
       "relativePath": "screenshots/studio/reference/maximized.png",
       "sha256": "4037e4196e131fd7f775c91f35a4b0bd10af4362623cf8de31d2835de94bc638",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-practice-exit-control",
+      "feature": "practice",
+      "relativePath": "screenshots/studio/practice/exit-control.png",
+      "sha256": "83cf2ff1c360a147f6e101273a4fa831bb544a35f7f5b547b6d6fd3326d1197e",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-workspace-editor-restored",
+      "feature": "editor",
+      "relativePath": "screenshots/studio/editor/after-exit.png",
+      "sha256": "c533c0b41eb04789c91fb4baff97dabf3b2f777eb469aa8c1a03a145184e6805",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

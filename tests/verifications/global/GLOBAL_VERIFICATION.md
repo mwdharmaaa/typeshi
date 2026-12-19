@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-18T23:36:16.986Z
+- Generated: 2026-12-19T00:33:21.311Z
 - Project: typeshi
-- Verified packages: 4
+- Verified packages: 5
 - Open gaps: 0
 
 ## Executive Result
 
-All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, and the editable editor plus resizable reference pane workflow. No open verification gaps remain.
+All five Typeshi task packages are sealed at 100/100 with 21 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, a live DeepSeek V4.1 Flash 1214 reply, mistake-tolerant practice with a blinking red error caret, the editable editor plus resizable reference pane workflow, and the explicit practice exit control with Escape handling. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -19,6 +19,7 @@ All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron s
 | task | `tasks/task-002-add-opencode-go-provider-and-configure-deepseek-v4/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-005-allow-mistakes-in-practice-mode-with-blinking-red-caret/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001` | 1 | VERIFIED | 100/100 | 4 |
+| task | `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 
 ## Verified Pages and Features
 
@@ -43,6 +44,8 @@ All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron s
 | / | agent | studio-agent-reference-card | 100/100 | [studio-agent-reference-card](#studio-agent-reference-card) |
 | / | reference | studio-reference-split-edited | 100/100 | [studio-reference-split-edited](#studio-reference-split-edited) |
 | / | reference | studio-reference-maximized | 100/100 | [studio-reference-maximized](#studio-reference-maximized) |
+| / | practice | studio-practice-exit-control | 100/100 | [studio-practice-exit-control](#studio-practice-exit-control) |
+| / | editor | studio-workspace-editor-restored | 100/100 | [studio-workspace-editor-restored](#studio-workspace-editor-restored) |
 
 ## Global Evidence Gallery
 
@@ -293,6 +296,32 @@ All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron s
 - Screenshot path: `screenshots/studio/reference/maximized.png`
 - SHA-256: `4037e4196e131fd7f775c91f35a4b0bd10af4362623cf8de31d2835de94bc638`
 
+### studio-practice-exit-control
+
+![Practice exit control](screenshots/studio/practice/exit-control.png)
+
+- Scope: `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` (revision 1)
+- Page: `/`
+- Feature: practice (control)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/practice/exit-control.png`
+- SHA-256: `83cf2ff1c360a147f6e101273a4fa831bb544a35f7f5b547b6d6fd3326d1197e`
+
+### studio-workspace-editor-restored
+
+![Workspace editor after exiting practice](screenshots/studio/editor/after-exit.png)
+
+- Scope: `tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001` (revision 1)
+- Page: `/`
+- Feature: editor (restored)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/editor/after-exit.png`
+- SHA-256: `c533c0b41eb04789c91fb4baff97dabf3b2f777eb469aa8c1a03a145184e6805`
+
 ## Gaps
 
 - None.
@@ -301,5 +330,5 @@ All four Typeshi task packages are sealed at 100/100 with 19 reviewed Electron s
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 19 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`
+- Verified screenshots: 21 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`

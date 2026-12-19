@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-18T23:36:16.986Z",
+  "generatedAt": "2026-12-19T00:33:21.311Z",
   "packages": [
     {
       "scope": "task",
@@ -58,6 +58,20 @@
       "manifest": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/manifest.json",
       "markdown": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-007-add-editable-code-editor-and-large-resizable-ai-reference-pane/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-008",
+      "title": "Make practice mode exit explicit and support Escape",
+      "packagePath": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task008-r1-20261219",
+      "screenshots": 2,
+      "manifest": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/manifest.json",
+      "markdown": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-008-make-practice-mode-exit-explicit-and-support-escape/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {

@@ -95,7 +95,7 @@ export function applyRunEvent(state: RunState, event: RunServerEvent): RunState 
         exitCode: event.code,
         signal: event.signal,
         durationMs: event.durationMs,
-        error: event.truncated ? 'Output limit reached; run stopped.' : null,
+        error: null,
       };
     }
 

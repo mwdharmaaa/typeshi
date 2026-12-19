@@ -20,6 +20,7 @@ type Props = {
   onOpenFile: (path: string) => void;
   onSaveFile: (path: string, content: string) => Promise<boolean>;
   onPracticeFile: (file: OpenFile, code?: string) => void;
+  onRunFile: (path: string) => void;
 };
 
 export function StudioPane(props: Props): ReactElement {
@@ -55,6 +56,7 @@ export function StudioPane(props: Props): ReactElement {
             file={activeFile}
             onSave={(content) => props.onSaveFile(activeFile.path, content)}
             onPractice={(code) => props.onPracticeFile(activeFile, code)}
+            onRun={props.onRunFile}
           />
         ) : openingPath ? (
           <div className="grid h-full place-items-center text-[12px] text-muted">

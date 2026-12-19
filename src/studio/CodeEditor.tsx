@@ -5,6 +5,7 @@ type Props = {
   value: string;
   onChange: (value: string) => void;
   onSave: () => void;
+  onRun: () => void;
 };
 
 export function CodeEditor(props: Props): ReactElement {
@@ -26,6 +27,12 @@ export function CodeEditor(props: Props): ReactElement {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
       props.onSave();
+      return;
+    }
+
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      props.onRun();
       return;
     }
 

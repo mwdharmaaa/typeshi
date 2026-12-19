@@ -117,6 +117,14 @@ export function TerminalIcon(props: IconProps): ReactNode {
   );
 }
 
+export function PlayIcon(props: IconProps): ReactNode {
+  return (
+    <Glyph {...props}>
+      <path d="M5.2 3.4l7.2 4.6-7.2 4.6z" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
+}
+
 export function CloseIcon(props: IconProps): ReactNode {
   return (
     <Glyph {...props}>

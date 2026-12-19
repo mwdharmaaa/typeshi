@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
-import { CheckIcon, CopyIcon, KeyboardIcon, SaveIcon } from '@/components/icons';
+import { CheckIcon, CopyIcon, KeyboardIcon, PlayIcon, SaveIcon } from '@/components/icons';
 import { countLines, formatBytes } from '@/lib/format';
 import type { OpenFile } from '@/app/use-workspace';
 import { CodeEditor } from './CodeEditor';
@@ -9,9 +9,10 @@ type Props = {
   file: OpenFile;
   onSave: (content: string) => Promise<boolean>;
   onPractice: (code: string) => void;
+  onRun: (path: string) => void;
 };
 
-export function CodeView({ file, onSave, onPractice }: Props): ReactElement {
+export function CodeView({ file, onSave, onPractice, onRun }: Props): ReactElement {
   const [draft, setDraft] = useState(file.content);
   const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -39,9 +40,20 @@ export function CodeView({ file, onSave, onPractice }: Props): ReactElement {
     setSaving(false);
   };
 
+  const startRun = async (): Promise<void> => {
+    if (saving) return;
+    if (dirty) {
+      setSaving(true);
+      const saved = await onSave(draft);
+      setSaving(false);
+      if (!saved) return;
+    }
+    onRun(file.path);
+  };
+
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-10 flex-none items-center justify-between gap-3 border-b border-line px-3">
+      <div className="flex min-h-10 flex-none flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line px-3 py-1.5">
         <div className="flex min-w-0 items-center gap-2">
           <span className="chip">{file.language}</span>
           <span className="text-[11px] text-muted">{countLines(draft)} lines</span>
@@ -57,12 +69,22 @@ export function CodeView({ file, onSave, onPractice }: Props): ReactElement {
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn"
             disabled={!dirty || saving}
             onClick={() => void save()}
           >
             <SaveIcon size={13} />
             {saving ? 'Saving' : 'Save'}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            title="Run file (Ctrl+Enter)"
+            disabled={saving}
+            onClick={() => void startRun()}
+          >
+            <PlayIcon size={12} />
+            Run
           </button>
           <button type="button" className="btn" onClick={() => onPractice(draft)}>
             <KeyboardIcon size={14} />
@@ -72,7 +94,12 @@ export function CodeView({ file, onSave, onPractice }: Props): ReactElement {
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto bg-canvas scroll-thin">
-        <CodeEditor value={draft} onChange={setDraft} onSave={() => void save()} />
+        <CodeEditor
+          value={draft}
+          onChange={setDraft}
+          onSave={() => void save()}
+          onRun={() => void startRun()}
+        />
       </div>
     </div>
   );

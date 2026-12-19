@@ -1,6 +1,7 @@
 import { lstat, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ProjectCommandPlan, ProjectRunPlan } from '../../shared/run.ts';
+import { findHtmlProjectEntry } from './html-projects.ts';
 import { resolveRunner } from './runner-spec.ts';
 
 const MAX_CONFIG_BYTES = 64 * 1024;
@@ -123,12 +124,13 @@ export async function detectProjectRunPlan(root: string): Promise<ProjectRunPlan
     return commandPlan('python3 app.py', 'python3 app.py', 'python3', ['app.py']);
   }
 
-  if (await fileExists(root, 'index.html')) {
+  const htmlEntry = await findHtmlProjectEntry(root);
+  if (htmlEntry) {
     return {
       kind: 'preview',
-      label: 'Preview index.html',
-      display: 'Preview index.html',
-      path: 'index.html',
+      label: `Preview ${htmlEntry}`,
+      display: `Preview ${htmlEntry}`,
+      path: htmlEntry,
     };
   }
 

@@ -72,6 +72,13 @@ export function useRun(onOpen: () => void): RunApi {
           return;
         }
 
+        if (message.type === 'preview') {
+          finished = true;
+          setState(EMPTY_RUN);
+          setPreview((current) => openPreview(current, message.path));
+          return;
+        }
+
         if (message.type === 'exit' || message.type === 'error') finished = true;
         setState((current) => applyRunEvent(current, message));
       };

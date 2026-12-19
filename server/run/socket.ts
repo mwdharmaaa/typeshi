@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
 import { lstat } from 'node:fs/promises';
+import path from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import { WebSocket, WebSocketServer } from 'ws';
 import { MAX_RUN_OUTPUT_BYTES } from '../../shared/run.ts';
@@ -8,6 +9,7 @@ import type { RunClientMessage, RunServerEvent, RunStreamName } from '../../shar
 import type { UpgradeHandler } from '../http/upgrade.ts';
 import { isSameOrigin } from '../http/origin.ts';
 import { resolveInside, WorkspacePathError } from '../workspace/paths.ts';
+import { findPreviewHtmlForStyle } from './html-projects.ts';
 import { sanitizeOutputChunk } from './output.ts';
 import { detectProjectRunPlan } from './project-plan.ts';
 import { resolveRunner, UnsupportedRunFileError } from './runner-spec.ts';
@@ -67,31 +69,38 @@ type RunTarget = {
   env: Record<string, string>;
 };
 
-async function resolveRunTarget(
-  url: URL,
-  root: string,
-): Promise<{ target: RunTarget } | { error: string }> {
+type RunTargetResolution =
+  | { kind: 'target'; target: RunTarget }
+  | { kind: 'preview'; previewPath: string }
+  | { kind: 'error'; error: string };
+
+async function resolveRunTarget(url: URL, root: string): Promise<RunTargetResolution> {
   if (url.searchParams.get('project') === '1') {
     let plan: Awaited<ReturnType<typeof detectProjectRunPlan>>;
 
     try {
       plan = await detectProjectRunPlan(root);
     } catch (error) {
-      return { error: error instanceof Error ? error.message : 'Unable to detect project runner' };
+      return {
+        kind: 'error',
+        error: error instanceof Error ? error.message : 'Unable to detect project runner',
+      };
     }
 
     if (!plan) {
       return {
+        kind: 'error',
         error:
           'No project runner detected. Add a package.json script, go.mod, main.py, index.html, or typeshi.json run command.',
       };
     }
 
     if (plan.kind === 'preview') {
-      return { error: 'Project preview opens in the Preview window' };
+      return { kind: 'error', error: 'Project preview opens in the Preview window' };
     }
 
     return {
+      kind: 'target',
       target: {
         path: plan.label,
         label: 'project',
@@ -106,7 +115,7 @@ async function resolveRunTarget(
   const relative = (url.searchParams.get('path') ?? '').trim();
 
   if (!relative) {
-    return { error: 'A file path is required' };
+    return { kind: 'error', error: 'A file path is required' };
   }
 
   let absolute: string;
@@ -114,17 +123,28 @@ async function resolveRunTarget(
   try {
     absolute = resolveInside(root, relative);
   } catch (error) {
-    return { error: error instanceof WorkspacePathError ? error.message : 'Invalid workspace path' };
+    return {
+      kind: 'error',
+      error: error instanceof WorkspacePathError ? error.message : 'Invalid workspace path',
+    };
   }
 
   const info = await lstat(absolute).catch(() => null);
 
   if (!info) {
-    return { error: `File not found: ${relative}` };
+    return { kind: 'error', error: `File not found: ${relative}` };
   }
 
   if (!info.isFile()) {
-    return { error: `Only files can be run: ${relative}` };
+    return { kind: 'error', error: `Only files can be run: ${relative}` };
+  }
+
+  if (path.extname(relative).toLowerCase() === '.css') {
+    const previewPath = await findPreviewHtmlForStyle(root, relative);
+    if (!previewPath) {
+      return { kind: 'error', error: `No HTML preview found for ${relative}` };
+    }
+    return { kind: 'preview', previewPath };
   }
 
   let runner: ReturnType<typeof resolveRunner>;
@@ -133,6 +153,7 @@ async function resolveRunTarget(
     runner = resolveRunner(relative);
   } catch (error) {
     return {
+      kind: 'error',
       error:
         error instanceof UnsupportedRunFileError
           ? error.message
@@ -141,6 +162,7 @@ async function resolveRunTarget(
   }
 
   return {
+    kind: 'target',
     target: {
       path: relative,
       label: runner.label,
@@ -165,8 +187,14 @@ async function startRun(
 
   const resolved = await resolveRunTarget(url, root);
 
-  if ('error' in resolved) {
+  if (resolved.kind === 'error') {
     closeWithError(resolved.error);
+    return;
+  }
+
+  if (resolved.kind === 'preview') {
+    send(client, { type: 'preview', path: resolved.previewPath });
+    if (client.readyState === WebSocket.OPEN) client.close();
     return;
   }
 

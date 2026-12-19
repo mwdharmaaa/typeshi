@@ -74,6 +74,9 @@ export function applyRunEvent(state: RunState, event: RunServerEvent): RunState 
         startedAt: state.startedAt ?? Date.now(),
       };
 
+    case 'preview':
+      return state;
+
     case 'output':
       return {
         ...state,

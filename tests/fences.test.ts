@@ -42,3 +42,35 @@ test('leading slashes are stripped from the path', () => {
   const code = extractFirstCode('```go /cmd/main.go\npackage main\n```');
   assert.equal(code?.path, 'cmd/main.go');
 });
+
+test('multiple fenced blocks stay separate complete files', () => {
+  const reply = [
+    'The markup links the stylesheet and every style lives in the CSS file.',
+    '',
+    '```html snippets/login.html',
+    '<!DOCTYPE html>',
+    '<link rel="stylesheet" href="login.css" />',
+    '<main class="login-card">Sign in</main>',
+    '```',
+    '',
+    '```css snippets/login.css',
+    '.login-card {',
+    '  padding: 32px;',
+    '}',
+    '```',
+  ].join('\n');
+  const code = parseAgentReply(reply).filter((segment) => segment.kind === 'code');
+
+  assert.equal(code.length, 2);
+  assert.deepEqual(
+    code.map((segment) => [segment.language, segment.path, segment.code]),
+    [
+      [
+        'html',
+        'snippets/login.html',
+        '<!DOCTYPE html>\n<link rel="stylesheet" href="login.css" />\n<main class="login-card">Sign in</main>',
+      ],
+      ['css', 'snippets/login.css', '.login-card {\n  padding: 32px;\n}'],
+    ],
+  );
+});

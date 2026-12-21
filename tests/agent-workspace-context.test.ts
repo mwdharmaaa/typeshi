@@ -92,6 +92,10 @@ test('agent system prompt includes workspace context only when present', async (
   assert.equal(buildAgentSystemPrompt(''), AGENT_SYSTEM_PROMPT);
   assert.equal(buildAgentSystemPrompt('   '), AGENT_SYSTEM_PROMPT);
   assert.match(AGENT_SYSTEM_PROMPT, /Reuse existing filenames, classes, IDs, and markup/);
+  assert.match(AGENT_SYSTEM_PROMPT, /one fenced code block per file/);
+  assert.match(AGENT_SYSTEM_PROMPT, /complete file content/);
+  assert.match(AGENT_SYSTEM_PROMPT, /Never inline CSS or JavaScript/);
+  assert.doesNotMatch(AGENT_SYSTEM_PROMPT, /exactly one fenced code block/);
 
   const withContext = buildAgentSystemPrompt('Workspace files:\n- index.html');
   assert.ok(withContext.startsWith(AGENT_SYSTEM_PROMPT));

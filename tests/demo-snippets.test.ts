@@ -24,6 +24,23 @@ for (const testCase of CASES) {
   });
 }
 
+test('demo reply for separate HTML and CSS returns two complete linked files', () => {
+  const reply = pickDemoReply('coba bikin file html sama cssnya pisah');
+  const code = parseAgentReply(reply).filter((segment) => segment.kind === 'code');
+
+  assert.equal(code.length, 2);
+  assert.equal(code[0]?.language, 'html');
+  assert.equal(code[0]?.path, 'snippets/profile.html');
+  assert.equal(code[1]?.language, 'css');
+  assert.equal(code[1]?.path, 'snippets/profile.css');
+  assert.match(code[0]?.code ?? '', /<link rel="stylesheet" href="profile\.css" \/>/);
+  assert.doesNotMatch(code[0]?.code ?? '', /<style|style=/);
+  assert.match(code[0]?.code ?? '', /<\/html>$/);
+  assert.match(code[1]?.code ?? '', /\.profile-card \{/);
+  assert.equal((code[1]?.code ?? '').includes('</style>'), false);
+  assert.equal(reply.includes('\u2014'), false);
+});
+
 test('the demo selector prefers the most specific keyword', () => {
   assert.equal(
     parseAgentReply(pickDemoReply('react hook with debounce'))[1]?.kind,

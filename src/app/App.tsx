@@ -179,10 +179,14 @@ export function App(): ReactElement {
     [notify, practice, saveFile],
   );
 
-  const saveAgentFile = useCallback(
-    async (segment: CodeSegment) => {
-      const saved = await saveFile(segment.path, segment.code);
-      if (saved) notify(`Saved ${segment.path}`);
+  const saveAgentFiles = useCallback(
+    async (segments: CodeSegment[]) => {
+      const saved: string[] = [];
+      for (const segment of segments) {
+        if (await saveFile(segment.path, segment.code)) saved.push(segment.path);
+      }
+      if (saved.length === 1) notify(`Saved ${saved[0]}`);
+      if (saved.length > 1) notify(`Saved ${saved.length} files`);
     },
     [notify, saveFile],
   );
@@ -434,7 +438,8 @@ export function App(): ReactElement {
             contextPath={workspace.activePath}
             onPractice={startPracticeFromAgent}
             onReference={reference.openItem}
-            onSave={(segment) => void saveAgentFile(segment)}
+            onSave={(segment) => saveAgentFiles([segment])}
+            onSaveAll={(segments) => saveAgentFiles(segments)}
             onConfigure={() => setSettingsOpen(true)}
             onClose={() => toggle('agent')}
             onError={notifyError}

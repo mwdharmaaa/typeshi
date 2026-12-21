@@ -20,7 +20,8 @@ type Props = {
   contextPath: string | null;
   onPractice: (segment: CodeSegment) => void;
   onReference: (id: string, segment: CodeSegment) => void;
-  onSave: (segment: CodeSegment) => void;
+  onSave: (segment: CodeSegment) => void | Promise<void>;
+  onSaveAll: (segments: CodeSegment[]) => void | Promise<void>;
   onConfigure: () => void;
   onClose: () => void;
   onError: (message: string) => void;
@@ -98,7 +99,7 @@ export function AgentPanel(props: Props): ReactElement {
               What should I write for you?
             </h2>
             <p className="mx-auto mt-1 max-w-[280px] text-center text-[12px] leading-relaxed text-soft">
-              Ask for one file, attach an image or spec, pin the reply as reference, save it, or retype it.
+              Ask for one or more files, attach an image or spec, pin the reply as reference, save it, or retype it.
             </p>
 
             <div className="mt-4 space-y-1.5">
@@ -160,6 +161,7 @@ export function AgentPanel(props: Props): ReactElement {
                       onPractice={props.onPractice}
                       onReference={props.onReference}
                       onSave={props.onSave}
+                      onSaveAll={props.onSaveAll}
                     />
                   ) : message.streaming ? (
                     <span className="flex items-center gap-1.5 text-[11px] text-muted">

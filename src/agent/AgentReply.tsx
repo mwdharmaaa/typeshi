@@ -18,7 +18,8 @@ type ReplyProps = {
   streaming: boolean;
   onPractice: (segment: CodeSegment) => void;
   onReference: (id: string, segment: CodeSegment) => void;
-  onSave: (segment: CodeSegment) => void;
+  onSave: (segment: CodeSegment) => void | Promise<void>;
+  onSaveAll: (segments: CodeSegment[]) => void | Promise<void>;
 };
 
 function CodeCard(props: {
@@ -26,7 +27,7 @@ function CodeCard(props: {
   segment: CodeSegment;
   onPractice: (segment: CodeSegment) => void;
   onReference: (id: string, segment: CodeSegment) => void;
-  onSave: (segment: CodeSegment) => void;
+  onSave: (segment: CodeSegment) => void | Promise<void>;
 }): ReactElement {
   const [copied, setCopied] = useState(false);
   const { segment } = props;
@@ -98,6 +99,22 @@ function CodeCard(props: {
 
 export function AgentReply(props: ReplyProps): ReactElement {
   const segments = useMemo(() => parseAgentReply(props.content), [props.content]);
+  const codeSegments = useMemo(
+    () => segments.filter((segment): segment is CodeSegment => segment.kind === 'code'),
+    [segments],
+  );
+  const [savingAll, setSavingAll] = useState(false);
+  const canSaveAll = codeSegments.length > 1 && !props.streaming;
+
+  const saveAll = async (): Promise<void> => {
+    if (savingAll) return;
+    setSavingAll(true);
+    try {
+      await props.onSaveAll(codeSegments);
+    } finally {
+      setSavingAll(false);
+    }
+  };
 
   return (
     <div className="space-y-2.5">
@@ -120,6 +137,18 @@ export function AgentReply(props: ReplyProps): ReactElement {
           />
         ),
       )}
+      {canSaveAll ? (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            className="btn h-6 px-2 text-[11px]"
+            disabled={savingAll}
+            onClick={() => void saveAll()}
+          >
+            {savingAll ? 'Saving files...' : `Save all ${codeSegments.length} files`}
+          </button>
+        </div>
+      ) : null}
       {props.streaming ? <span className="typeshi-caret" aria-hidden="true" /> : null}
     </div>
   );

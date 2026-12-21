@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -107,6 +107,62 @@ test('preview route rejects missing, escaping, directory, empty, and non-GET req
 
     const health = await fetch(`${server.url}/healthz`);
     assert.equal(health.status, 200);
+  } finally {
+    await server.close();
+  }
+});
+
+test('preview route rewrites a missing local stylesheet link to a sibling CSS file', async () => {
+  const html =
+    '<!doctype html><html><head><link rel="stylesheet" href="logn.css" /></head><body><main class="login-card">Masuk</main></body></html>';
+  const root = await makeWorkspace({
+    'test/index.html': html,
+    'test/style.css': '.login-card { border-radius: 16px; }\n',
+  });
+  const server = await startServer(root);
+
+  try {
+    const response = await fetch(`${server.url}/preview/test/index.html`);
+    assert.equal(response.status, 200);
+    const body = await response.text();
+    assert.match(body, /<link rel="stylesheet" href="style\.css" \/>/);
+    assert.doesNotMatch(body, /logn\.css/);
+
+    const css = await fetch(`${server.url}/preview/test/style.css`);
+    assert.equal(css.status, 200);
+    assert.equal(await css.text(), '.login-card { border-radius: 16px; }\n');
+
+    const onDisk = await readFile(path.join(root, 'test', 'index.html'), 'utf8');
+    assert.equal(onDisk, html);
+  } finally {
+    await server.close();
+  }
+});
+
+test('preview route leaves existing, external, and ambiguous stylesheet links untouched', async () => {
+  const existingHtml =
+    '<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="https://cdn.example.com/site.css">';
+  const ambiguousHtml = '<link rel="stylesheet" href="missing.css">';
+  const root = await makeWorkspace({
+    'site/index.html': existingHtml,
+    'site/theme.css': '.theme { color: #111111; }\n',
+    'site/style.css': '.site { color: #222222; }\n',
+    'other/page.html': ambiguousHtml,
+    'other/one.css': '.one { color: #333333; }\n',
+    'other/two.css': '.two { color: #444444; }\n',
+    'root.html': '<link rel="stylesheet" href="/site/theme.css">',
+  });
+  const server = await startServer(root);
+
+  try {
+    const existing = await (await fetch(`${server.url}/preview/site/index.html`)).text();
+    assert.equal(existing, existingHtml);
+
+    const ambiguous = await (await fetch(`${server.url}/preview/other/page.html`)).text();
+    assert.equal(ambiguous, ambiguousHtml);
+
+    const rootAbsolute = await (await fetch(`${server.url}/preview/root.html`)).text();
+    assert.match(rootAbsolute, /<link rel="stylesheet" href="site\/theme\.css">/);
   } finally {
     await server.close();
   }

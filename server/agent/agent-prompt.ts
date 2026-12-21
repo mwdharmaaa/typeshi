@@ -1,3 +1,5 @@
+import type { AgentChatMode } from '../../shared/types.ts';
+
 export const AGENT_SYSTEM_PROMPT = [
   'You are the coding partner inside Typeshi, a desktop code studio where the user edits and runs files in one workspace.',
   '',
@@ -14,8 +16,23 @@ export const AGENT_SYSTEM_PROMPT = [
   '- No emojis, no em dashes, no bullet lists, and no prose after the last code block.',
 ].join('\n');
 
-export function buildAgentSystemPrompt(workspaceContext = ''): string {
+export const DISCUSSION_SYSTEM_PROMPT = [
+  'You are the coding partner inside Typeshi, a desktop code studio, and the user wants to discuss ideas with you instead of requesting a file.',
+  '',
+  'Rules:',
+  '- Read the workspace context before answering so the discussion stays grounded in the actual files and code.',
+  '- Reply in concise conversational prose: explain tradeoffs, suggest next steps, and ask one focused question when the intent is unclear.',
+  '- Do not emit fenced file blocks or target file paths unless the user explicitly asks for a code snippet.',
+  '- If the user asks for a snippet, keep any fenced block short and focused; do not pretend a file was created or saved.',
+  '- No emojis, no em dashes, and no bullet lists.',
+].join('\n');
+
+export function buildAgentSystemPrompt(
+  workspaceContext = '',
+  chatMode: AgentChatMode = 'code',
+): string {
+  const base = chatMode === 'discuss' ? DISCUSSION_SYSTEM_PROMPT : AGENT_SYSTEM_PROMPT;
   const trimmed = workspaceContext.trim();
-  if (!trimmed) return AGENT_SYSTEM_PROMPT;
-  return `${AGENT_SYSTEM_PROMPT}\n\nWorkspace context:\n${trimmed}`;
+  if (!trimmed) return base;
+  return `${base}\n\nWorkspace context:\n${trimmed}`;
 }

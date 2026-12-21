@@ -23,6 +23,8 @@ export type FilePayload = {
 
 export type AgentMode = 'live' | 'demo';
 
+export type AgentChatMode = 'code' | 'discuss';
+
 export const AGENT_PROVIDERS = ['openai', 'anthropic', 'gemini'] as const;
 
 export type AgentProvider = (typeof AGENT_PROVIDERS)[number];
@@ -50,6 +52,7 @@ export type AgentRequest = {
   credentials?: AgentCredentials | null;
   activePath?: string | null;
   attachments?: AgentAttachment[];
+  chatMode?: AgentChatMode;
 };
 
 export type AgentStreamEvent =

@@ -1,6 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { MAX_AGENT_REQUEST_BYTES } from '../../shared/attachments.ts';
-import type { AgentMessage, AgentRequest, AgentStreamEvent } from '../../shared/types.ts';
+import type {
+  AgentChatMode,
+  AgentMessage,
+  AgentRequest,
+  AgentStreamEvent,
+} from '../../shared/types.ts';
 import { HttpError, readJsonBody, sendJson } from '../http/json.ts';
 import type { AgentConfig } from './agent-config.ts';
 import { toAgentStatus } from './agent-config.ts';
@@ -69,6 +74,7 @@ export async function handleAgentRequest(
   const attachments = sanitizeAttachments(body.attachments);
   const requestConfig = resolveAgentConfig(body.credentials, config);
   const activePath = typeof body.activePath === 'string' ? body.activePath.trim() : '';
+  const chatMode: AgentChatMode = body.chatMode === 'discuss' ? 'discuss' : 'code';
   const latestPrompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
   const workspaceContext =
     requestConfig.mode === 'live'
@@ -79,7 +85,10 @@ export async function handleAgentRequest(
     buildTextAttachmentsContext(attachments),
     buildImageAttachmentsNotice(attachments),
   ].filter((part) => part.length > 0);
-  const systemPrompt = buildAgentSystemPrompt(requestConfig.mode === 'live' ? contextParts.join('\n\n') : '');
+  const systemPrompt = buildAgentSystemPrompt(
+    requestConfig.mode === 'live' ? contextParts.join('\n\n') : '',
+    chatMode,
+  );
 
   res.writeHead(200, {
     'content-type': 'text/event-stream; charset=utf-8',
@@ -108,7 +117,7 @@ export async function handleAgentRequest(
       });
     } else {
       const prompt = messages.filter((message) => message.role === 'user').at(-1)?.content ?? '';
-      await streamDemoReply(pickDemoReply(prompt), emit, controller.signal);
+      await streamDemoReply(pickDemoReply(prompt, chatMode), emit, controller.signal);
     }
 
     emit({ type: 'done' });

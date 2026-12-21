@@ -1,3 +1,5 @@
+import type { AgentChatMode } from '../../shared/types.ts';
+
 const DEBOUNCE = [
   'Waiting for the user to stop typing is a classic effect, and a hook keeps the timer logic in one place.',
   '',
@@ -166,6 +168,42 @@ const MATCHERS: { pattern: RegExp; reply: string }[] = [
   { pattern: /css|card|grid|layout/i, reply: CARD },
 ];
 
-export function pickDemoReply(prompt: string): string {
+const DISCUSSION_ARCHITECTURE = [
+  'Keeping structure and presentation separate is easier to maintain because HTML and CSS then change for different reasons.',
+  '',
+  'The tradeoff is that the page has to load one extra file and the link has to stay in sync. I would keep the markup semantic, put all visual rules in one stylesheet, and make the href match the stylesheet filename exactly.',
+  '',
+  'What part do you want to examine first: naming, layout rules, or how the preview loads them?',
+].join('\n');
+
+const DISCUSSION_REVIEW = [
+  'I would start by naming the behavior that feels wrong, then trace the smallest path that produces it before editing anything.',
+  '',
+  'For a next step, check the active file first, list the assumptions the code makes, and pick one change you can verify in the preview right away.',
+  '',
+  'What are you trying to change or understand better?',
+].join('\n');
+
+const DISCUSSION_DEFAULT = [
+  'Here is how I would think about it: describe the outcome you want, point out the part that feels unclear, and separate must-have behavior from nice-to-have details.',
+  '',
+  'Once those are clear, we can compare two approaches and pick the smaller one that fits the workspace you already have.',
+  '',
+  'What would you like to dig into first?',
+].join('\n');
+
+const DISCUSSION_MATCHERS: { pattern: RegExp; reply: string }[] = [
+  { pattern: /html|css|layout|style|split|pisah/i, reply: DISCUSSION_ARCHITECTURE },
+  { pattern: /review|refactor|improve|plan|next|diskusi|discuss/i, reply: DISCUSSION_REVIEW },
+];
+
+export function pickDemoReply(prompt: string, chatMode: AgentChatMode = 'code'): string {
+  if (chatMode === 'discuss') {
+    return (
+      DISCUSSION_MATCHERS.find((matcher) => matcher.pattern.test(prompt))?.reply ??
+      DISCUSSION_DEFAULT
+    );
+  }
+
   return MATCHERS.find((matcher) => matcher.pattern.test(prompt))?.reply ?? FIZZBUZZ;
 }

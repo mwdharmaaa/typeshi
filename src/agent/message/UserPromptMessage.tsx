@@ -83,16 +83,19 @@ export function UserPromptMessage({ message, busy, onEditAndResend }: Props): Re
               <AttachmentChips attachments={attachments} align="end" />
             </div>
           ) : null}
-          <button
-            type="button"
-            className="text-[10px] text-muted transition-colors hover:text-ink disabled:opacity-40"
-            aria-label="Edit prompt"
-            title="Edit prompt"
-            disabled={busy}
-            onClick={startEditing}
-          >
-            Edit
-          </button>
+          <div className="flex items-center gap-2">
+            {message.chatMode === 'discuss' ? <span className="chip">Discuss</span> : null}
+            <button
+              type="button"
+              className="text-[10px] text-muted transition-colors hover:text-ink disabled:opacity-40"
+              aria-label="Edit prompt"
+              title="Edit prompt"
+              disabled={busy}
+              onClick={startEditing}
+            >
+              Edit
+            </button>
+          </div>
         </>
       )}
     </div>

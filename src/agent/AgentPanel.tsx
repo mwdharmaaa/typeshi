@@ -27,15 +27,26 @@ type Props = {
   onError: (message: string) => void;
 };
 
-const SUGGESTIONS = [
+const CODE_SUGGESTIONS = [
   { label: 'Debounced input hook', prompt: 'Write a debounced input hook in TypeScript with React.' },
   { label: 'Binary search in Go', prompt: 'Write a binary search function in Go.' },
   { label: 'Stable card layout', prompt: 'Write a responsive card component in CSS.' },
 ];
 
+const DISCUSS_SUGGESTIONS = [
+  { label: 'Review the active file', prompt: 'What should I improve in the active file first?' },
+  { label: 'Plan before coding', prompt: 'Help me plan the next change before I write code.' },
+  {
+    label: 'Explain tradeoffs',
+    prompt: 'Walk me through the tradeoffs of splitting HTML and CSS files.',
+  },
+];
+
 export function AgentPanel(props: Props): ReactElement {
   const scrollRef = useRef<HTMLDivElement>(null);
   const live = props.status?.mode === 'live';
+  const discuss = props.chat.chatMode === 'discuss';
+  const suggestions = discuss ? DISCUSS_SUGGESTIONS : CODE_SUGGESTIONS;
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -96,14 +107,16 @@ export function AgentPanel(props: Props): ReactElement {
               <SparkIcon size={16} />
             </div>
             <h2 className="mt-3 text-center text-[13px] font-medium text-ink">
-              What should I write for you?
+              {discuss ? 'What should we talk through?' : 'What should I write for you?'}
             </h2>
             <p className="mx-auto mt-1 max-w-[280px] text-center text-[12px] leading-relaxed text-soft">
-              Ask for one or more files, attach an image or spec, pin the reply as reference, save it, or retype it.
+              {discuss
+                ? 'Ask about your workspace, compare approaches, or think out loud. Replies stay conversational with no file cards.'
+                : 'Ask for one or more files, attach an image or spec, pin the reply as reference, save it, or retype it.'}
             </p>
 
             <div className="mt-4 space-y-1.5">
-              {SUGGESTIONS.map((suggestion) => (
+              {suggestions.map((suggestion) => (
                 <button
                   key={suggestion.label}
                   type="button"
@@ -125,7 +138,9 @@ export function AgentPanel(props: Props): ReactElement {
             {live ? null : (
               <div className="mt-4 text-center">
                 <p className="text-[10.5px] leading-relaxed text-muted">
-                  Demo mode answers with a built-in snippet.
+                  {discuss
+                    ? 'Demo mode answers with a built-in discussion reply.'
+                    : 'Demo mode answers with a built-in snippet.'}
                 </p>
                 <button
                   type="button"
@@ -211,7 +226,9 @@ export function AgentPanel(props: Props): ReactElement {
 
       <AgentComposer
         busy={props.chat.busy}
+        chatMode={props.chat.chatMode}
         contextPath={props.contextPath}
+        onChatModeChange={props.chat.setChatMode}
         onSend={props.chat.send}
         onStop={props.chat.stop}
         onError={props.onError}

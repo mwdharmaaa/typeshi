@@ -1,19 +1,31 @@
 import type { FormEvent, ReactElement } from 'react';
 import { useState } from 'react';
 import type { AgentAttachment } from '@shared/attachments';
+import type { AgentChatMode } from '@shared/types';
 import { PaperclipIcon, SendIcon, StopIcon } from '@/components/icons';
 import { AttachmentChips } from './AttachmentChips';
+import { ChatModeToggle } from './ChatModeToggle';
 import { useAgentAttachments } from './use-agent-attachments';
 
 type Props = {
   busy: boolean;
+  chatMode: AgentChatMode;
   contextPath: string | null;
+  onChatModeChange: (mode: AgentChatMode) => void;
   onSend: (prompt: string, attachments: AgentAttachment[]) => Promise<void> | void;
   onStop: () => void;
   onError: (message: string) => void;
 };
 
-export function AgentComposer({ busy, contextPath, onSend, onStop, onError }: Props): ReactElement {
+export function AgentComposer({
+  busy,
+  chatMode,
+  contextPath,
+  onChatModeChange,
+  onSend,
+  onStop,
+  onError,
+}: Props): ReactElement {
   const [draft, setDraft] = useState('');
   const [dragging, setDragging] = useState(false);
   const { attachments, inputRef, addFiles, removeAttachment, clear, openPicker } =
@@ -36,6 +48,13 @@ export function AgentComposer({ busy, contextPath, onSend, onStop, onError }: Pr
 
   return (
     <form onSubmit={handleSubmit} className="flex-none border-t border-line p-3">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <ChatModeToggle mode={chatMode} busy={busy} onChange={onChatModeChange} />
+        <span className="min-w-0 truncate text-[10px] text-muted">
+          {chatMode === 'discuss' ? 'Conversation, no file cards' : 'Replies become file cards'}
+        </span>
+      </div>
+
       <div
         onDragOver={(event) => {
           event.preventDefault();
@@ -80,7 +99,11 @@ export function AgentComposer({ busy, contextPath, onSend, onStop, onError }: Pr
             }
           }}
           rows={2}
-          placeholder="Ask for code or an edit in this workspace..."
+          placeholder={
+            chatMode === 'discuss'
+              ? 'Discuss ideas, tradeoffs, or ask about this workspace...'
+              : 'Ask for code or an edit in this workspace...'
+          }
           aria-label="Prompt the agent"
           className="block max-h-40 min-h-[58px] w-full resize-none bg-transparent px-3 pt-2.5 text-[12.5px] leading-relaxed text-ink outline-none placeholder:text-muted"
           spellCheck={false}

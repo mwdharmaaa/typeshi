@@ -1,8 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
 import type { AgentAttachment } from '@shared/attachments';
-import type { AgentCredentials, AgentMessage } from '@shared/types';
+import type { AgentChatMode, AgentCredentials, AgentMessage } from '@shared/types';
 import { streamAgent } from '@/api/agent-stream';
 import { errorMessage } from '@/lib/format';
+
+const CHAT_MODE_STORAGE_KEY = 'typeshi:agent-chat-mode:v1';
 
 export type ChatMessage = {
   id: string;
@@ -10,18 +12,37 @@ export type ChatMessage = {
   content: string;
   streaming: boolean;
   error: string | null;
+  chatMode?: AgentChatMode;
   attachments?: AgentAttachment[];
 };
 
 export type AgentChat = {
   messages: ChatMessage[];
   busy: boolean;
+  chatMode: AgentChatMode;
+  setChatMode: (mode: AgentChatMode) => void;
   send: (prompt: string, attachments?: AgentAttachment[]) => Promise<void>;
   editAndResend: (id: string, content: string) => Promise<void>;
   retry: () => Promise<void>;
   stop: () => void;
   clear: () => void;
 };
+
+function readChatMode(): AgentChatMode {
+  try {
+    return window.localStorage.getItem(CHAT_MODE_STORAGE_KEY) === 'discuss' ? 'discuss' : 'code';
+  } catch {
+    return 'code';
+  }
+}
+
+function persistChatMode(mode: AgentChatMode): void {
+  try {
+    window.localStorage.setItem(CHAT_MODE_STORAGE_KEY, mode);
+  } catch {
+    // The composer still switches in memory when local storage is unavailable.
+  }
+}
 
 function toHistory(messages: ChatMessage[]): AgentMessage[] {
   return messages
@@ -35,7 +56,14 @@ export function useAgentChat(
 ): AgentChat {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [busy, setBusy] = useState(false);
+  const [chatMode, setChatModeState] = useState<AgentChatMode>(readChatMode);
   const controllerRef = useRef<AbortController | null>(null);
+
+  const setChatMode = useCallback((mode: AgentChatMode) => {
+    if (controllerRef.current) return;
+    setChatModeState(mode);
+    persistChatMode(mode);
+  }, []);
 
   const updateMessage = useCallback(
     (id: string, update: (message: ChatMessage) => ChatMessage) => {
@@ -48,6 +76,7 @@ export function useAgentChat(
     async (
       history: AgentMessage[],
       attachments: AgentAttachment[],
+      mode: AgentChatMode,
       assistantId: string,
       controller: AbortController,
     ): Promise<void> => {
@@ -57,6 +86,7 @@ export function useAgentChat(
           credentials,
           activePath,
           attachments,
+          mode,
           (event) => {
             if (event.type === 'delta') {
               updateMessage(assistantId, (message) => ({
@@ -110,6 +140,7 @@ export function useAgentChat(
         content: promptText,
         streaming: false,
         error: null,
+        chatMode,
         attachments,
       };
       const assistantId = crypto.randomUUID();
@@ -127,9 +158,9 @@ export function useAgentChat(
 
       const controller = new AbortController();
       controllerRef.current = controller;
-      await runCompletion(history, attachments, assistantId, controller);
+      await runCompletion(history, attachments, chatMode, assistantId, controller);
     },
-    [messages, runCompletion],
+    [chatMode, messages, runCompletion],
   );
 
   const editAndResend = useCallback(
@@ -142,8 +173,15 @@ export function useAgentChat(
 
       const target = messages[index];
       const attachments = target.attachments ?? [];
+      const mode = target.chatMode ?? 'code';
       const base = messages.slice(0, index);
-      const edited: ChatMessage = { ...target, content: trimmed, attachments, error: null };
+      const edited: ChatMessage = {
+        ...target,
+        content: trimmed,
+        attachments,
+        chatMode: mode,
+        error: null,
+      };
       const assistantId = crypto.randomUUID();
       const history: AgentMessage[] = [...toHistory(base), { role: 'user', content: trimmed }];
 
@@ -156,7 +194,7 @@ export function useAgentChat(
 
       const controller = new AbortController();
       controllerRef.current = controller;
-      await runCompletion(history, attachments, assistantId, controller);
+      await runCompletion(history, attachments, mode, assistantId, controller);
     },
     [messages, runCompletion],
   );
@@ -179,6 +217,7 @@ export function useAgentChat(
     const userMessage = messages[userIndex];
     const base = messages.slice(0, userIndex + 1);
     const attachments = userMessage.attachments ?? [];
+    const mode = userMessage.chatMode ?? 'code';
     const assistantId = crypto.randomUUID();
     const history: AgentMessage[] = [
       ...toHistory(base.slice(0, userIndex)),
@@ -193,7 +232,7 @@ export function useAgentChat(
 
     const controller = new AbortController();
     controllerRef.current = controller;
-    await runCompletion(history, attachments, assistantId, controller);
+    await runCompletion(history, attachments, mode, assistantId, controller);
   }, [messages, runCompletion]);
 
   const stop = useCallback(() => {
@@ -205,5 +244,5 @@ export function useAgentChat(
     setMessages([]);
   }, []);
 
-  return { messages, busy, send, editAndResend, retry, stop, clear };
+  return { messages, busy, chatMode, setChatMode, send, editAndResend, retry, stop, clear };
 }

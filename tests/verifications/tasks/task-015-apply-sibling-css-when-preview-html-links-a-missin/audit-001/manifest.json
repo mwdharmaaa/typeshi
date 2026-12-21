@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-015",
+    "title": "Apply sibling CSS when preview HTML links a missing stylesheet",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "preview-link-fallback",
+        "priority": "must",
+        "statement": "Preview HTML rewrites missing local stylesheet links to an existing sibling CSS file with preferred names or a unique CSS sibling, leaves existing, external, and ambiguous links untouched, and never mutates disk files."
+      },
+      {
+        "id": "agent-link-consistency",
+        "priority": "must",
+        "statement": "Agent system prompt requires HTML link href and script src values to match the emitted target file path relative to the HTML file."
+      },
+      {
+        "id": "preview-verified-css",
+        "priority": "must",
+        "statement": "Running style.css when linked HTML points to missing logn.css opens the preview with sibling CSS computed styles applied."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task015-r1-20261221",
+    "screenshots": 2,
+    "generatedAt": 1797836158000,
+    "markdownSha256": "7b1b07e1b9e8cc930ce56dd313e5b53265d8fc4eedb1d767337abb5a23b0ba74",
+    "pdfSha256": "786dbe8bd671cee3a4d5de4512d60b968d50143ff3e8dab6a47e0cc5a7f1ed32",
+    "seal": "0106aae86d02ca37393b878536e8ad036918cf5db0877a7f508372cdeb919faf",
+    "packagePath": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task015-r1-20261221",
+      "screenshots": 2,
+      "generatedAt": "2026-12-21T06:55:58.000Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-preview-missing-css-source",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "CSS file ready to run beside a sibling HTML that links a missing stylesheet",
+      "expected": "The editor shows test/style.css with the CSS chip, Run action, complete login card stylesheet, and Agent footer Context path while no idle Output panel is rendered.",
+      "feature": "preview",
+      "kind": "source",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/missing-css-source.png",
+      "sha256": "f7225be6ceb54d781622d0940894d1492345852f497034c8291644aadf326281",
+      "auditType": "task",
+      "auditId": "task-015"
+    },
+    {
+      "id": "studio-preview-missing-css-styled",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Running style.css opens the linked HTML preview with sibling styles applied",
+      "expected": "The linked test/page.html, whose own link points to missing logn.css, opens in the floating Preview window with the sibling style.css applied instead of unstyled HTML.",
+      "feature": "preview",
+      "kind": "sibling-css-fallback",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/preview/missing-css-styled.png",
+      "sha256": "80e8149ee3607e192860c2c96d8dbca1a194dca20e1a74ac4d9b58d4a8bbf494",
+      "auditType": "task",
+      "auditId": "task-015"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task015-r1-20261221",
+    "gitCommit": "70ce3077cf5902cf88e61791d73e672422cbebd7",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

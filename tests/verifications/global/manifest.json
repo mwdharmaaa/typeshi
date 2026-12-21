@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-21T06:05:24.000Z",
-  "verifiedPackages": 11,
+  "generatedAt": "2026-12-21T06:55:58.000Z",
+  "verifiedPackages": 12,
   "openGaps": 0,
   "packages": [
     {
@@ -161,6 +161,20 @@
       "markdown": "../tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.pdf",
       "seal": "8449f50bbe279f37f741ca4f2a4debe56eaa2dc2d4c8000532137fd7962bb6d9"
+    },
+    {
+      "scope": "task",
+      "id": "task-015",
+      "title": "Apply sibling CSS when preview HTML links a missing stylesheet",
+      "packagePath": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 2,
+      "manifest": "../tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/manifest.json",
+      "markdown": "../tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.pdf",
+      "seal": "0106aae86d02ca37393b878536e8ad036918cf5db0877a7f508372cdeb919faf"
     }
   ],
   "screenshots": [
@@ -547,6 +561,24 @@
       "feature": "agent-multifile",
       "relativePath": "screenshots/studio/agent/multi-file-editor.png",
       "sha256": "5ca0b622578e670b61e0612e0cf5354e1c395c90e9b5252ead2a8c8237acfcd5",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-preview-missing-css-source",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/missing-css-source.png",
+      "sha256": "f7225be6ceb54d781622d0940894d1492345852f497034c8291644aadf326281",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-preview-missing-css-styled",
+      "feature": "preview",
+      "relativePath": "screenshots/studio/preview/missing-css-styled.png",
+      "sha256": "80e8149ee3607e192860c2c96d8dbca1a194dca20e1a74ac4d9b58d4a8bbf494",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

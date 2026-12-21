@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-21T06:05:24.000Z",
+  "generatedAt": "2026-12-21T06:55:58.000Z",
   "packages": [
     {
       "scope": "task",
@@ -156,6 +156,20 @@
       "manifest": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/manifest.json",
       "markdown": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-015",
+      "title": "Apply sibling CSS when preview HTML links a missing stylesheet",
+      "packagePath": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task015-r1-20261221",
+      "screenshots": 2,
+      "manifest": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/manifest.json",
+      "markdown": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {
@@ -165,7 +179,7 @@
     "pdf": "global/GLOBAL_VERIFICATION.pdf",
     "manifest": "global/manifest.json",
     "path": "global/GLOBAL_VERIFICATION.md",
-    "verifiedPackages": 11
+    "verifiedPackages": 12
   },
   "gaps": []
 }

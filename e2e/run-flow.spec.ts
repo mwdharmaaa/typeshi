@@ -98,7 +98,7 @@ test('run active file flow streams output in the editor with stop, failure, keyb
   );
   await mkdir(path.join(workspaceDir, 'test'), { recursive: true });
   await writeFile(
-    path.join(workspaceDir, 'test', 'index.html'),
+    path.join(workspaceDir, 'test', 'page.html'),
     [
       '<!doctype html>',
       '<html lang="en">',
@@ -517,7 +517,7 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await shot(page, '33-preview-missing-css-source.jpg');
     await runButton.click();
     await expect(preview).toBeVisible();
-    await expect(preview.getByText('test/index.html', { exact: true })).toBeVisible();
+    await expect(preview.getByText('test/page.html', { exact: true })).toBeVisible();
     await expect(previewFrame.getByRole('heading', { name: 'Sign in' })).toBeVisible();
     await expect(previewFrame.getByText('Welcome back')).toBeVisible();
     const loginStyle = await previewFrame.locator('.login-card').evaluate((element) => {

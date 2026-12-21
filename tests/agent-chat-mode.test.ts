@@ -105,9 +105,10 @@ test('streamAgent sends the selected chatMode in the request payload', async () 
     globalThis.fetch = originalFetch;
   }
 
-  assert.ok(captured);
-  assert.equal(captured?.chatMode, 'discuss');
-  assert.equal(captured?.activePath, 'index.html');
+  const payload = captured as Record<string, unknown> | null;
+  assert.ok(payload);
+  assert.equal(payload.chatMode, 'discuss');
+  assert.equal(payload.activePath, 'index.html');
 });
 
 test('agent route forwards discuss chatMode to the live provider with workspace context', async () => {

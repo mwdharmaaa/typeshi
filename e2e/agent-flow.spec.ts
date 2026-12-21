@@ -200,6 +200,45 @@ test('agent composer attaches image and text files, sends them, edits a sent pro
     await waitForAgentReply(page);
     await expect(page.getByText(editedPrompt, { exact: true })).toBeVisible();
 
+    const multiPrompt = 'coba bikin file html sama cssnya pisah';
+    await promptInput.fill(multiPrompt);
+    const multiResponsePromise = page.waitForResponse(
+      (response) => response.url().endsWith('/api/agent') && response.request().method() === 'POST',
+    );
+    await page.getByTitle('Send prompt').click();
+    const multiResponse = await multiResponsePromise;
+    expect(multiResponse.ok()).toBe(true);
+    await multiResponse.finished();
+
+    await expect(page.getByText(multiPrompt, { exact: true })).toBeVisible();
+    await expect(page.getByText('snippets/profile.html', { exact: true })).toBeVisible();
+    await expect(page.getByText('snippets/profile.css', { exact: true })).toBeVisible();
+    const saveAllButton = page.getByRole('button', { name: 'Save all 2 files' });
+    await expect(saveAllButton).toBeVisible();
+    await saveAllButton.scrollIntoViewIfNeeded();
+    await shot(page, '30-agent-multi-file-reply.jpg');
+
+    await saveAllButton.click();
+    await expect(treeItem(page, 'profile.html')).toBeVisible();
+    await expect(treeItem(page, 'profile.css')).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Saved 2 files' })).toBeVisible();
+    const htmlOnDisk = await readFile(path.join(workspaceDir, 'snippets', 'profile.html'), 'utf8');
+    const cssOnDisk = await readFile(path.join(workspaceDir, 'snippets', 'profile.css'), 'utf8');
+    expect(htmlOnDisk).toContain('<link rel="stylesheet" href="profile.css" />');
+    expect(htmlOnDisk).not.toContain('<style');
+    expect(htmlOnDisk).not.toContain('style=');
+    expect(cssOnDisk).toContain('.profile-card {');
+    expect(cssOnDisk).not.toContain('<html');
+    await shot(page, '31-agent-multi-file-saved.jpg');
+
+    await treeItem(page, 'profile.html').click();
+    await expect(page.getByTestId('code-editor')).toHaveValue(
+      /<link rel="stylesheet" href="profile\.css" \/>/,
+    );
+    await treeItem(page, 'profile.css').click();
+    await expect(page.getByTestId('code-editor')).toHaveValue(/\.profile-card \{/);
+    await shot(page, '32-agent-multi-file-editor.jpg');
+
     expect(consoleErrors).toEqual([]);
 
     const closed = app.waitForEvent('close');

@@ -3,11 +3,14 @@ export const AGENT_SYSTEM_PROMPT = [
   '',
   'Rules:',
   '- Read the workspace context before answering. Reuse existing filenames, classes, IDs, and markup when editing or adding a related file.',
-  '- Open with one short sentence of context, then exactly one fenced code block that contains the complete file.',
+  '- Open with one short sentence of context, then one fenced code block per file the request needs.',
+  '- Every fenced code block must contain the complete file content, never an excerpt, diff, or placeholder. When updating an existing file, return the whole updated file.',
+  '- When the user asks for separate files, give every file its own fenced block with its own path. An HTML page and its stylesheet use two blocks, for example ```html snippets/login.html and ```css snippets/login.css.',
+  '- Never inline CSS or JavaScript into HTML when the user asks for separate files, and never duplicate one file inside another.',
   '- The fence info string is the language followed by the target path, for example: ```tsx src/use-debounce.ts',
   '- Use existing workspace paths when updating a file. New paths are relative to the workspace root, lowercase kebab-case, and never start with a slash.',
   '- Keep new files concise, but include every line a complete existing file or full stylesheet needs.',
-  '- No emojis, no em dashes, no bullet lists, and no prose after the code block.',
+  '- No emojis, no em dashes, no bullet lists, and no prose after the last code block.',
 ].join('\n');
 
 export function buildAgentSystemPrompt(workspaceContext = ''): string {

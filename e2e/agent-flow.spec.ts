@@ -239,6 +239,95 @@ test('agent composer attaches image and text files, sends them, edits a sent pro
     await expect(page.getByTestId('code-editor')).toHaveValue(/\.profile-card \{/);
     await shot(page, '32-agent-multi-file-editor.jpg');
 
+    const discussButton = page.getByRole('button', { name: 'Discuss', exact: true });
+    const codeButton = page.getByRole('button', { name: 'Code', exact: true });
+    const codeCardCount = await page.getByRole('button', { name: 'Save file' }).count();
+    await discussButton.click();
+    await expect(discussButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(codeButton).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByText('Conversation, no file cards', { exact: true })).toBeVisible();
+    await expect(promptInput).toHaveAttribute(
+      'placeholder',
+      'Discuss ideas, tradeoffs, or ask about this workspace...',
+    );
+
+    const discussPrompt = 'Help me plan the next change before I write code.';
+    await promptInput.fill(discussPrompt);
+    const discussRequestPromise = page.waitForRequest(
+      (request) => request.url().endsWith('/api/agent') && request.method() === 'POST',
+    );
+    const discussResponsePromise = page.waitForResponse(
+      (response) => response.url().endsWith('/api/agent') && response.request().method() === 'POST',
+    );
+    await page.getByTitle('Send prompt').click();
+    const discussRequest = await discussRequestPromise;
+    const discussPayload = discussRequest.postDataJSON() as { chatMode?: string };
+    expect(discussPayload.chatMode).toBe('discuss');
+    const discussResponse = await discussResponsePromise;
+    expect(discussResponse.ok()).toBe(true);
+    await discussResponse.finished();
+
+    await expect(page.getByText(discussPrompt, { exact: true })).toBeVisible();
+    await expect(
+      page.getByText('I would start by naming the behavior that feels wrong'),
+    ).toBeVisible();
+    await expect(page.locator('span.chip').filter({ hasText: 'Discuss' })).toBeVisible();
+    expect(await page.getByRole('button', { name: 'Save file' }).count()).toBe(codeCardCount);
+    await shot(page, '35-agent-discuss-mode.jpg');
+
+    await page.getByRole('button', { name: 'Edit prompt', exact: true }).last().click();
+    const editDiscussBox = page.getByLabel('Edit prompt text');
+    const editedDiscussPrompt = 'Explain the tradeoffs of splitting HTML and CSS files.';
+    await editDiscussBox.fill(editedDiscussPrompt);
+    const editDiscussRequestPromise = page.waitForRequest(
+      (request) => request.url().endsWith('/api/agent') && request.method() === 'POST',
+    );
+    const editDiscussResponsePromise = page.waitForResponse(
+      (response) => response.url().endsWith('/api/agent') && response.request().method() === 'POST',
+    );
+    await page.getByRole('button', { name: 'Save and resend', exact: true }).click();
+    const editDiscussRequest = await editDiscussRequestPromise;
+    const editDiscussPayload = editDiscussRequest.postDataJSON() as { chatMode?: string };
+    expect(editDiscussPayload.chatMode).toBe('discuss');
+    const editDiscussResponse = await editDiscussResponsePromise;
+    expect(editDiscussResponse.ok()).toBe(true);
+    await editDiscussResponse.finished();
+    await expect(page.getByText(editedDiscussPrompt, { exact: true })).toBeVisible();
+    await expect(
+      page.getByText('Keeping structure and presentation separate is easier to maintain'),
+    ).toBeVisible();
+    expect(await page.getByRole('button', { name: 'Save file' }).count()).toBe(codeCardCount);
+
+    await page.getByTitle('Clear conversation').click();
+    await expect(
+      page.getByRole('heading', { name: 'What should we talk through?' }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'Ask about your workspace, compare approaches, or think out loud. Replies stay conversational with no file cards.',
+      ),
+    ).toBeVisible();
+    await expect(page.getByText('Review the active file', { exact: true })).toBeVisible();
+    await expect(discussButton).toHaveAttribute('aria-pressed', 'true');
+    await shot(page, '36-agent-discuss-empty.jpg');
+
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Discuss', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(
+      page.getByRole('heading', { name: 'What should we talk through?' }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Code', exact: true }).click();
+    await expect(
+      page.getByRole('heading', { name: 'What should I write for you?' }),
+    ).toBeVisible();
+    await expect(page.getByLabel('Prompt the agent')).toHaveAttribute(
+      'placeholder',
+      'Ask for code or an edit in this workspace...',
+    );
+
     expect(consoleErrors).toEqual([]);
 
     const closed = app.waitForEvent('close');

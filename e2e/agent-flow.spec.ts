@@ -273,6 +273,7 @@ test('agent composer attaches image and text files, sends them, edits a sent pro
     ).toBeVisible();
     await expect(page.locator('span.chip').filter({ hasText: 'Discuss' })).toBeVisible();
     expect(await page.getByRole('button', { name: 'Save file' }).count()).toBe(codeCardCount);
+    await expect(page.getByRole('status')).toHaveCount(0);
     await shot(page, '35-agent-discuss-mode.jpg');
 
     await page.getByRole('button', { name: 'Edit prompt', exact: true }).last().click();

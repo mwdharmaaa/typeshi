@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { HttpError } from '../http/json.ts';
 import { resolveInside } from '../workspace/paths.ts';
+import { rewriteMissingStylesheetLinks } from './style-links.ts';
 
 const PREVIEW_PREFIX = '/preview/';
 const MAX_PREVIEW_BYTES = 8 * 1024 * 1024;
@@ -78,16 +79,24 @@ export async function handlePreviewRequest(
   }
 
   const buffer = await readFile(absolute);
-  const contentType =
-    MIME_TYPES[path.extname(relative).toLowerCase()] ?? 'application/octet-stream';
+  const extension = path.extname(relative).toLowerCase();
+  const contentType = MIME_TYPES[extension] ?? 'application/octet-stream';
+  const isHtml = extension === '.html' || extension === '.htm';
+  const body =
+    isHtml && !buffer.includes(0)
+      ? Buffer.from(
+          await rewriteMissingStylesheetLinks(root, relative, buffer.toString('utf8')),
+          'utf8',
+        )
+      : buffer;
 
   res.writeHead(200, {
     'content-type': contentType,
-    'content-length': String(buffer.byteLength),
+    'content-length': String(body.byteLength),
     'cache-control': 'no-store',
     'content-security-policy': "frame-ancestors 'self'",
     'x-frame-options': 'SAMEORIGIN',
     'x-content-type-options': 'nosniff',
   });
-  res.end(req.method === 'HEAD' ? undefined : buffer);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }

@@ -96,6 +96,109 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     'export const App = () => null;\n',
     'utf8',
   );
+  await mkdir(path.join(workspaceDir, 'test'), { recursive: true });
+  await writeFile(
+    path.join(workspaceDir, 'test', 'index.html'),
+    [
+      '<!doctype html>',
+      '<html lang="en">',
+      '  <head>',
+      '    <meta charset="utf-8" />',
+      '    <title>Sign in</title>',
+      '    <link rel="stylesheet" href="logn.css" />',
+      '  </head>',
+      '  <body>',
+      '    <main class="login-card">',
+      '      <h1>Sign in</h1>',
+      '      <p class="subtitle">Welcome back</p>',
+      '      <form action="#" method="post">',
+      '        <label for="email">Email</label>',
+      '        <input type="email" id="email" placeholder="name@email.com" />',
+      '        <button type="submit">Sign in</button>',
+      '      </form>',
+      '    </main>',
+      '  </body>',
+      '</html>',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'test', 'style.css'),
+    [
+      '* {',
+      '  box-sizing: border-box;',
+      '  margin: 0;',
+      '  padding: 0;',
+      '}',
+      '',
+      'body {',
+      '  min-height: 100vh;',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  padding: 24px;',
+      '  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;',
+      '  background: #f3f4f6;',
+      '  color: #111827;',
+      '}',
+      '',
+      '.login-card {',
+      '  width: 100%;',
+      '  max-width: 380px;',
+      '  padding: 32px;',
+      '  background: #ffffff;',
+      '  border: 1px solid #e5e7eb;',
+      '  border-radius: 16px;',
+      '  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);',
+      '  text-align: center;',
+      '}',
+      '',
+      '.login-card h1 {',
+      '  font-size: 22px;',
+      '  font-weight: 600;',
+      '}',
+      '',
+      '.login-card p {',
+      '  margin-top: 8px;',
+      '  font-size: 14px;',
+      '  color: #6b7280;',
+      '}',
+      '',
+      'form {',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 16px;',
+      '  margin-top: 28px;',
+      '  text-align: left;',
+      '}',
+      '',
+      'label {',
+      '  font-size: 13px;',
+      '  font-weight: 500;',
+      '}',
+      '',
+      'input {',
+      '  height: 40px;',
+      '  padding: 0 12px;',
+      '  border: 1px solid #d1d5db;',
+      '  border-radius: 10px;',
+      '  font-size: 14px;',
+      '}',
+      '',
+      'button {',
+      '  height: 42px;',
+      '  border: 0;',
+      '  border-radius: 10px;',
+      '  background: #111827;',
+      '  color: #ffffff;',
+      '  font-size: 14px;',
+      '  font-weight: 600;',
+      '}',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
 
   const previewHtml = [
     '<!doctype html>',
@@ -405,6 +508,36 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(previewFrame.getByRole('heading', { name: 'Local preview' })).toBeVisible();
     await expect(previewFrame.getByText('Script ran locally')).toBeVisible();
     await shot(page, '26-run-css-preview.jpg');
+    await preview.getByRole('button', { name: 'Close preview', exact: true }).click();
+    await expect(preview).toHaveCount(0);
+    await expect(output).toHaveCount(0);
+
+    await treeItem(page, 'style.css').click();
+    await expect(editor).toHaveValue(/\.login-card/);
+    await shot(page, '33-preview-missing-css-source.jpg');
+    await runButton.click();
+    await expect(preview).toBeVisible();
+    await expect(preview.getByText('test/index.html', { exact: true })).toBeVisible();
+    await expect(previewFrame.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+    await expect(previewFrame.getByText('Welcome back')).toBeVisible();
+    const loginStyle = await previewFrame.locator('.login-card').evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        backgroundColor: style.backgroundColor,
+        borderRadius: style.borderRadius,
+        padding: style.padding,
+      };
+    });
+    expect(loginStyle).toEqual({
+      backgroundColor: 'rgb(255, 255, 255)',
+      borderRadius: '16px',
+      padding: '32px',
+    });
+    const bodyStyle = await previewFrame.locator('body').evaluate((element) => ({
+      backgroundColor: getComputedStyle(element).backgroundColor,
+    }));
+    expect(bodyStyle).toEqual({ backgroundColor: 'rgb(243, 244, 246)' });
+    await shot(page, '34-preview-missing-css-styled.jpg');
     await preview.getByRole('button', { name: 'Close preview', exact: true }).click();
     await expect(preview).toHaveCount(0);
     await expect(output).toHaveCount(0);

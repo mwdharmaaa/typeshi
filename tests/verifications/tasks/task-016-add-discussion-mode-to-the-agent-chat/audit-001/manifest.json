@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-016",
+    "title": "Add discussion mode to the agent chat",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "discuss-chat-mode",
+        "priority": "must",
+        "statement": "Code and Discuss toggle sends chatMode discuss to the server, uses a workspace-aware discussion prompt for live providers, streams plain prose demo replies, preserves per-message mode through edit, retry, and regenerate, and persists the selected composer mode."
+      },
+      {
+        "id": "discuss-ui",
+        "priority": "must",
+        "statement": "The toggle is accessible with disabled busy states, the composer shows mode-aware placeholder and hint, the empty state and suggestions switch to discussion prompts, and discussion user messages show a Discuss chip."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task016-r1-20261221",
+    "screenshots": 2,
+    "generatedAt": 1797837151000,
+    "markdownSha256": "c72d32e517c85742f93772c613c8c0ef6888ae4683e2e498ec49a5bde149f3bb",
+    "pdfSha256": "9735bd581f800217d429042a8d1df71bc069b84a431125d68b4e1ce0238ff8df",
+    "seal": "4a9bb35c6519bf751ce81b41aa3601c8d9190f828612a086ae4d8de8b80bc5a4",
+    "packagePath": "tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task016-r1-20261221",
+      "screenshots": 2,
+      "generatedAt": "2026-12-21T07:12:31.000Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-agent-discuss-mode",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Discuss mode keeps the reply conversational with no new code cards",
+      "expected": "The request payload uses chatMode discuss, the user bubble carries a DISCUSS chip, the reply streams plain prose without adding code cards, and the composer shows the active Discuss toggle, conversation hint, and discussion placeholder.",
+      "feature": "agent-discuss",
+      "kind": "reply",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/discuss-mode.png",
+      "sha256": "b7c36359cf9641c09fe1a870e91152fd5d1fc4829d3c5a485ff8ebe4b4d18101",
+      "auditType": "task",
+      "auditId": "task-016"
+    },
+    {
+      "id": "studio-agent-discuss-empty",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Discuss mode empty state shows discussion copy and suggestions",
+      "expected": "The Agent panel shows discussion-specific empty state heading, copy, suggestions, and demo note while keeping the Discuss toggle active and the discussion placeholder.",
+      "feature": "agent-discuss",
+      "kind": "empty",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/discuss-empty.png",
+      "sha256": "5cd32c1d362f118057789cc98565e12b41dcbf3e2470e4e131603ddfd70004b7",
+      "auditType": "task",
+      "auditId": "task-016"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task016-r1-20261221",
+    "gitCommit": "00c2c514d4d4083613bae093541a941fcdd3178f",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

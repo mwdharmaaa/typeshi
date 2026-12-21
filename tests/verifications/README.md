@@ -4,7 +4,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 
 ## Current status
 
-- Verified packages: 12
+- Verified packages: 13
 - Minimum score: 100/100
 - Open gaps: 0
 
@@ -24,6 +24,7 @@ Project-local sealed verification evidence for Typeshi. Every scoped package con
 | task-013 | `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` | verified | 100/100 |
 | task-014 | `tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001` | verified | 100/100 |
 | task-015 | `tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001` | verified | 100/100 |
+| task-016 | `tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001` | verified | 100/100 |
 
 ## Reproduce the evidence
 

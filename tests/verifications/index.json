@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-21T06:55:58.000Z",
+  "generatedAt": "2026-12-21T07:12:31.000Z",
   "packages": [
     {
       "scope": "task",
@@ -170,6 +170,20 @@
       "manifest": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/manifest.json",
       "markdown": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-015-apply-sibling-css-when-preview-html-links-a-missin/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-016",
+      "title": "Add discussion mode to the agent chat",
+      "packagePath": "tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task016-r1-20261221",
+      "screenshots": 2,
+      "manifest": "tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001/manifest.json",
+      "markdown": "tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-016-add-discussion-mode-to-the-agent-chat/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {
@@ -179,7 +193,7 @@
     "pdf": "global/GLOBAL_VERIFICATION.pdf",
     "manifest": "global/manifest.json",
     "path": "global/GLOBAL_VERIFICATION.md",
-    "verifiedPackages": 12
+    "verifiedPackages": 13
   },
   "gaps": []
 }

@@ -2,14 +2,14 @@
 
 - Status: **VERIFIED**
 - Minimum score: **100/100**
-- Generated: 2026-12-19T08:11:27.216Z
+- Generated: 2026-12-21T06:05:24.000Z
 - Project: typeshi
-- Verified packages: 10
+- Verified packages: 11
 - Open gaps: 0
 
 ## Executive Result
 
-All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, live DeepSeek reply, practice mode, editable editor plus reference pane, practice exit, active-file Run flow, floating HTML Preview window, project runner with agent context indicator, CSS run preview resolution, and the Agent composer with image and text attachments, inline prompt editing, and reply regeneration. No open verification gaps remain.
+All eleven Typeshi task packages are sealed at 100/100 with 43 reviewed Electron screenshots covering the desktop studio, OpenCode Go settings preset, live DeepSeek reply, practice mode, editable editor plus reference pane, practice exit, active-file Run flow, floating HTML Preview window, project runner with agent context indicator, CSS run preview resolution, Agent composer attachments with inline prompt editing and regeneration, and multi-file agent replies with complete HTML and CSS files and Save all files. No open verification gaps remain.
 
 ## Verified Packages
 
@@ -25,6 +25,7 @@ All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron sc
 | task | `tasks/task-011-add-workspace-aware-agent-context-and-project-runn/audit-001` | 1 | VERIFIED | 100/100 | 3 |
 | task | `tasks/task-012-preview-css-through-linked-html-and-detect-nested-/audit-001` | 1 | VERIFIED | 100/100 | 2 |
 | task | `tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001` | 1 | VERIFIED | 100/100 | 3 |
+| task | `tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001` | 1 | VERIFIED | 100/100 | 3 |
 
 ## Verified Pages and Features
 
@@ -70,6 +71,9 @@ All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron sc
 | / | attachments | studio-agent-attachment-composer | 100/100 | [studio-agent-attachment-composer](#studio-agent-attachment-composer) |
 | / | attachments | studio-agent-sent-attachments | 100/100 | [studio-agent-sent-attachments](#studio-agent-sent-attachments) |
 | / | agent-edit | studio-agent-prompt-edited | 100/100 | [studio-agent-prompt-edited](#studio-agent-prompt-edited) |
+| / | agent-multifile | studio-agent-multi-file-reply | 100/100 | [studio-agent-multi-file-reply](#studio-agent-multi-file-reply) |
+| / | agent-multifile | studio-agent-multi-file-saved | 100/100 | [studio-agent-multi-file-saved](#studio-agent-multi-file-saved) |
+| / | agent-multifile | studio-agent-multi-file-editor | 100/100 | [studio-agent-multi-file-editor](#studio-agent-multi-file-editor) |
 
 ## Global Evidence Gallery
 
@@ -592,6 +596,45 @@ All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron sc
 - Screenshot path: `screenshots/studio/agent/prompt-edited.png`
 - SHA-256: `850477cc9b8937abdccfa810d5eedf5a77eb710ef29f2da8cb5f111a6f2daab3`
 
+### studio-agent-multi-file-reply
+
+![Agent reply returns two complete files for a separate HTML and CSS prompt](screenshots/studio/agent/multi-file-reply.png)
+
+- Scope: `tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent-multifile (reply)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/multi-file-reply.png`
+- SHA-256: `d6bffdfe23d5b2f3899b56412ba305b4fcfae32c10fb26dc9fdbb44a9c61c4f0`
+
+### studio-agent-multi-file-saved
+
+![Save all files writes both returned files into the workspace](screenshots/studio/agent/multi-file-saved.png)
+
+- Scope: `tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent-multifile (saved)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/multi-file-saved.png`
+- SHA-256: `57f26a2e8ffefbfd993749b7afe73f179667f76aef3c5d21c88d8b1434a692af`
+
+### studio-agent-multi-file-editor
+
+![Both saved files open in editor tabs with complete stylesheet content](screenshots/studio/agent/multi-file-editor.png)
+
+- Scope: `tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001` (revision 1)
+- Page: `/`
+- Feature: agent-multifile (editor)
+- Goal achieved: YES
+- Matches intent: YES
+- Score: 100/100
+- Screenshot path: `screenshots/studio/agent/multi-file-editor.png`
+- SHA-256: `5ca0b622578e670b61e0612e0cf5354e1c395c90e9b5252ead2a8c8237acfcd5`
+
 ## Gaps
 
 - None.
@@ -600,5 +643,5 @@ All ten Typeshi task packages are sealed at 100/100 with 40 reviewed Electron sc
 
 - Manifest: `manifest.json`
 - PDF: `GLOBAL_VERIFICATION.pdf`
-- Verified screenshots: 40 copied into `global/screenshots/`.
-- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`, `e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4`, `3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24`
+- Verified screenshots: 43 copied into `global/screenshots/`.
+- Package seals: `26aa46e77b13496cd49b6ce5b69aed72110c79d083832a37e197aca8c25f39d9`, `7b4b2e880f962b50f6f42ee19947df223918dc9ee6f7ac4c56d2032e892ee259`, `da70bd6ab809220161ac8db8fdea2f06c460c0a769d215688daa48edeab84a36`, `0664f87dbf5d5f4018902a655e0b9a0e84175fe750e136ee3859018df4536d63`, `e9362b4f5284e6b4c96383a48da2e1ab9d1b159c913524f62166a9048ceb0a77`, `6dbd8d3b95bc8db0293e48441bc4cf55bb06681d5e3f7b07fa785c2596f4a0f9`, `2a10275d6a9acd5a80a1b5a44074b16fdecf061401178cffba9e1004b3fb1d0f`, `fdb4c74e41b295bf78272e9f77bd3fc13ee15c812471ba3b1b7d23c5590c1706`, `e3c24ed10b47c0fadd93458a818991d2ff592ff4b5ba9a371e99e1872d7430e4`, `3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24`, `8449f50bbe279f37f741ca4f2a4debe56eaa2dc2d4c8000532137fd7962bb6d9`

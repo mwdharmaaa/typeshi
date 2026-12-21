@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "typeshi",
-  "generatedAt": "2026-12-19T08:11:27.216Z",
+  "generatedAt": "2026-12-21T06:05:24.000Z",
   "packages": [
     {
       "scope": "task",
@@ -142,6 +142,20 @@
       "manifest": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/manifest.json",
       "markdown": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.md",
       "pdf": "tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.pdf"
+    },
+    {
+      "scope": "task",
+      "id": "task-014",
+      "title": "Allow agent to output and save multiple complete files",
+      "packagePath": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001",
+      "status": "verified",
+      "score": 100,
+      "revision": 1,
+      "runId": "typeshi-task014-r1-20261221",
+      "screenshots": 3,
+      "manifest": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/manifest.json",
+      "markdown": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.md",
+      "pdf": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.pdf"
     }
   ],
   "global": {
@@ -149,7 +163,9 @@
     "score": 100,
     "markdown": "global/GLOBAL_VERIFICATION.md",
     "pdf": "global/GLOBAL_VERIFICATION.pdf",
-    "manifest": "global/manifest.json"
+    "manifest": "global/manifest.json",
+    "path": "global/GLOBAL_VERIFICATION.md",
+    "verifiedPackages": 11
   },
   "gaps": []
 }

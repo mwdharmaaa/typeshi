@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "project": "typeshi",
+  "scope": {
+    "type": "task",
+    "id": "task-014",
+    "title": "Allow agent to output and save multiple complete files",
+    "source": "internal",
+    "requestedBy": null,
+    "goals": [
+      {
+        "id": "multi-file-prompt",
+        "priority": "must",
+        "statement": "The system prompt requires one complete fenced block per requested file and forbids inlining separate CSS or JS files into HTML."
+      },
+      {
+        "id": "multi-file-demo",
+        "priority": "must",
+        "statement": "Demo replies to separate HTML and CSS prompts return two complete linked files with no inline style block."
+      },
+      {
+        "id": "multi-file-save",
+        "priority": "must",
+        "statement": "The reply shows every code card plus Save all files, saves each returned file into the workspace, refreshes the tree, and reports the saved count."
+      }
+    ]
+  },
+  "latest": {
+    "revision": 1,
+    "status": "verified",
+    "verified": true,
+    "packageScore": 100,
+    "runId": "typeshi-task014-r1-20261221",
+    "screenshots": 3,
+    "generatedAt": 1797833124000,
+    "markdownSha256": "3a99d2289cce33c25b898c54c9d4d176da05f71c1b0abce5602ad0296150cf0d",
+    "pdfSha256": "a56ad64f0c522847ca1516f3ad0b67b1ac0bfcf0c14474f02e5f225e46e49067",
+    "seal": "8449f50bbe279f37f741ca4f2a4debe56eaa2dc2d4c8000532137fd7962bb6d9",
+    "packagePath": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "status": "verified",
+      "packageScore": 100,
+      "runId": "typeshi-task014-r1-20261221",
+      "screenshots": 3,
+      "generatedAt": "2026-12-21T06:05:24.000Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "studio-agent-multi-file-reply",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Agent reply returns two complete files for a separate HTML and CSS prompt",
+      "expected": "The reply shows both snippets/profile.html and snippets/profile.css code cards with complete content previews, the user prompt bubble, Regenerate control, and Save all 2 files action.",
+      "feature": "agent-multifile",
+      "kind": "reply",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/multi-file-reply.png",
+      "sha256": "d6bffdfe23d5b2f3899b56412ba305b4fcfae32c10fb26dc9fdbb44a9c61c4f0",
+      "auditType": "task",
+      "auditId": "task-014"
+    },
+    {
+      "id": "studio-agent-multi-file-saved",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Save all files writes both returned files into the workspace",
+      "expected": "Clicking Save all 2 files adds profile.html and profile.css to the explorer tree, shows Saved 2 files toast, and both files exist on disk with HTML linking the CSS and no inline style.",
+      "feature": "agent-multifile",
+      "kind": "saved",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/multi-file-saved.png",
+      "sha256": "57f26a2e8ffefbfd993749b7afe73f179667f76aef3c5d21c88d8b1434a692af",
+      "auditType": "task",
+      "auditId": "task-014"
+    },
+    {
+      "id": "studio-agent-multi-file-editor",
+      "pagePath": "/",
+      "pageUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+      "label": "Both saved files open in editor tabs with complete stylesheet content",
+      "expected": "profile.html and profile.css both open as editor tabs; the active profile.css tab shows the full 43-line stylesheet and the Agent context footer tracks the active CSS path.",
+      "feature": "agent-multifile",
+      "kind": "editor",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true,
+      "relativePath": "screenshots/run-001/studio/agent/multi-file-editor.png",
+      "sha256": "5ca0b622578e670b61e0612e0cf5354e1c395c90e9b5252ead2a8c8237acfcd5",
+      "auditType": "task",
+      "auditId": "task-014"
+    }
+  ],
+  "targets": {
+    "targetUrl": "http://127.0.0.1 (Electron loopback, ephemeral port)",
+    "runId": "typeshi-task014-r1-20261221",
+    "gitCommit": "5cc53deb8b3c58dd926dd85edea902a3a1ed9a47",
+    "browser": "electron-45.7.0 (chromium)",
+    "viewport": {
+      "width": 1919,
+      "height": 1079
+    },
+    "visionModelId": "deepseek-v4.1-flash"
+  }
+}

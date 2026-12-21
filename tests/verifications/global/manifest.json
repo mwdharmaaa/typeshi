@@ -4,8 +4,8 @@
   "status": "verified",
   "score": 100,
   "minimumScore": 100,
-  "generatedAt": "2026-12-19T08:11:27.216Z",
-  "verifiedPackages": 10,
+  "generatedAt": "2026-12-21T06:05:24.000Z",
+  "verifiedPackages": 11,
   "openGaps": 0,
   "packages": [
     {
@@ -147,6 +147,20 @@
       "markdown": "../tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.md",
       "pdf": "../tasks/task-013-add-agent-prompt-editing-and-image-and-file-attach/audit-001/VERIFICATION.pdf",
       "seal": "3cd6d5f7ded6221e2dd5c7a9a257e55586f63faf17524f75691652b96bb3ce24"
+    },
+    {
+      "scope": "task",
+      "id": "task-014",
+      "title": "Allow agent to output and save multiple complete files",
+      "packagePath": "tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001",
+      "revision": 1,
+      "status": "verified",
+      "score": 100,
+      "screenshots": 3,
+      "manifest": "../tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/manifest.json",
+      "markdown": "../tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.md",
+      "pdf": "../tasks/task-014-allow-agent-to-output-and-save-multiple-complete-f/audit-001/VERIFICATION.pdf",
+      "seal": "8449f50bbe279f37f741ca4f2a4debe56eaa2dc2d4c8000532137fd7962bb6d9"
     }
   ],
   "screenshots": [
@@ -506,6 +520,33 @@
       "feature": "agent-edit",
       "relativePath": "screenshots/studio/agent/prompt-edited.png",
       "sha256": "850477cc9b8937abdccfa810d5eedf5a77eb710ef29f2da8cb5f111a6f2daab3",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-multi-file-reply",
+      "feature": "agent-multifile",
+      "relativePath": "screenshots/studio/agent/multi-file-reply.png",
+      "sha256": "d6bffdfe23d5b2f3899b56412ba305b4fcfae32c10fb26dc9fdbb44a9c61c4f0",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-multi-file-saved",
+      "feature": "agent-multifile",
+      "relativePath": "screenshots/studio/agent/multi-file-saved.png",
+      "sha256": "57f26a2e8ffefbfd993749b7afe73f179667f76aef3c5d21c88d8b1434a692af",
+      "score": 100,
+      "goalAchieved": true,
+      "matchesIntent": true
+    },
+    {
+      "id": "studio-agent-multi-file-editor",
+      "feature": "agent-multifile",
+      "relativePath": "screenshots/studio/agent/multi-file-editor.png",
+      "sha256": "5ca0b622578e670b61e0612e0cf5354e1c395c90e9b5252ead2a8c8237acfcd5",
       "score": 100,
       "goalAchieved": true,
       "matchesIntent": true

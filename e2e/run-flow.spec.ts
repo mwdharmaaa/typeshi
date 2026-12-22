@@ -96,6 +96,23 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     'export const App = () => null;\n',
     'utf8',
   );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'type-error.ts'),
+    [
+      "const total: number = 'forty-two';",
+      "console.log('SHOULD_NOT_RUN');",
+      'console.log(total);',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+  await writeFile(
+    path.join(workspaceDir, 'snippets', 'runtime-error.js'),
+    ["console.log('before crash');", 'const marker = 1;', 'missingFunction(marker);', ''].join(
+      '\n',
+    ),
+    'utf8',
+  );
   await mkdir(path.join(workspaceDir, 'test'), { recursive: true });
   await writeFile(
     path.join(workspaceDir, 'test', 'page.html'),
@@ -309,7 +326,12 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(output).toBeVisible();
     await expect(status).toHaveAttribute('data-status', 'passed');
     await expect(status).toContainText('exit 0');
-    await expect(output.getByText('node snippets/run-demo.ts', { exact: true })).toBeVisible();
+    await expect(
+      output.getByText(
+        'tsc --noEmit snippets/run-demo.ts && node snippets/run-demo.ts',
+        { exact: true },
+      ),
+    ).toBeVisible();
     await expect(runLog).toContainText('1. variables');
     await expect(runLog).toContainText('2. loops');
     await expect(runLog).toContainText('3. functions');
@@ -389,6 +411,59 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(runLog.locator('span.text-ink')).toContainText('checking answers');
     await expect(runLog.locator('span.text-danger')).toContainText('error: expected 42, got 41');
     await shot(page, '17-run-failure.jpg');
+
+    await treeItem(page, 'type-error.ts').click();
+    await expect(editor).toHaveValue(/const total: number/);
+    await runButton.click();
+    await expect(status).toHaveAttribute('data-status', 'failed');
+    await expect(
+      output.getByText(
+        'tsc --noEmit snippets/type-error.ts && node snippets/type-error.ts',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(runLog).toContainText('error TS2322');
+    await expect(runLog).not.toContainText('SHOULD_NOT_RUN');
+    const typeLink = output.getByRole('button', {
+      name: 'Open snippets/type-error.ts line 1',
+      exact: true,
+    });
+    await expect(typeLink).toBeVisible();
+    const typeDiagnostics = page.getByTestId('editor-diagnostics');
+    await expect(typeDiagnostics).toContainText('1 issue');
+    await expect(typeDiagnostics).toContainText('line 1:');
+    await expect(typeDiagnostics).toContainText('error TS2322');
+    await expect(page.locator('[data-diagnostic="true"]')).toHaveCount(1);
+    await typeLink.click();
+    const typeCursorLine = await editor.evaluate((element: HTMLTextAreaElement) => {
+      return element.value.slice(0, element.selectionStart).split('\n').length;
+    });
+    expect(typeCursorLine).toBe(1);
+    await waitToastsClear(page);
+    await shot(page, '37-run-typecheck-error.jpg');
+
+    await treeItem(page, 'runtime-error.js').click();
+    await expect(editor).toHaveValue(/missingFunction/);
+    await runButton.click();
+    await expect(status).toHaveAttribute('data-status', 'failed');
+    const runtimeLink = output.getByRole('button', {
+      name: 'Open snippets/runtime-error.js line 3',
+      exact: true,
+    });
+    await expect(runtimeLink).toBeVisible();
+
+    await treeItem(page, 'run-demo.ts').click();
+    await expect(editor).toHaveValue(/const topics/);
+    await runtimeLink.click();
+    await expect(editor).toHaveValue(/missingFunction/);
+    const runtimeCursorLine = await editor.evaluate((element: HTMLTextAreaElement) => {
+      return element.value.slice(0, element.selectionStart).split('\n').length;
+    });
+    expect(runtimeCursorLine).toBe(3);
+    await expect(page.getByTestId('editor-diagnostics')).toContainText('line 3:');
+    await expect(page.locator('[data-diagnostic="true"]')).toHaveCount(1);
+    await waitToastsClear(page);
+    await shot(page, '38-run-location-navigation.jpg');
 
     await treeItem(page, 'unsupported.tsx').click();
     await expect(editor).toHaveValue(/export const App/);

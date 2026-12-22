@@ -78,6 +78,7 @@ async function listenStudio(options: {
     workspaceRoot: () => workspaceRoot,
     agentConfig: options.agentConfig,
     distDir: options.distDir,
+    runtimeRoot: app.getAppPath(),
   };
 
   try {

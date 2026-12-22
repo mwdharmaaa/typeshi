@@ -13,6 +13,7 @@ import { findPreviewHtmlForStyle } from './html-projects.ts';
 import { sanitizeOutputChunk } from './output.ts';
 import { detectProjectRunPlan } from './project-plan.ts';
 import { resolveRunner, UnsupportedRunFileError } from './runner-spec.ts';
+import { resolveTypecheckRunner } from './typecheck.ts';
 
 const KILL_GRACE_MS = 400;
 const OUTPUT_LIMIT_KB = Math.round(MAX_RUN_OUTPUT_BYTES / 1024);
@@ -174,11 +175,25 @@ async function resolveRunTarget(url: URL, root: string): Promise<RunTargetResolu
   };
 }
 
+type RunStep = {
+  label: string;
+  command: string;
+  file: string;
+  args: string[];
+  env: Record<string, string>;
+  typecheck?: boolean;
+};
+
+type StepResult =
+  | { kind: 'exit'; code: number | null; signal: NodeJS.Signals | null }
+  | { kind: 'error'; error: Error };
+
 async function startRun(
   client: WebSocket,
   url: URL,
   root: string,
   children: Set<ChildProcess>,
+  runtimeRoot: string,
 ): Promise<void> {
   const closeWithError = (message: string): void => {
     send(client, { type: 'error', message });
@@ -201,26 +216,44 @@ async function startRun(
   if (client.readyState !== WebSocket.OPEN) return;
 
   const target = resolved.target;
+  const steps: RunStep[] = [
+    {
+      label: target.label,
+      command: target.command,
+      file: target.file,
+      args: target.args,
+      env: target.env,
+    },
+  ];
 
+  if (url.searchParams.get('project') !== '1') {
+    const typecheck = resolveTypecheckRunner(target.path, {
+      runtimeRoot,
+      execPath: process.execPath,
+      isElectron: Boolean(process.versions.electron),
+    });
+
+    if (typecheck) {
+      steps.unshift({
+        label: typecheck.label,
+        command: typecheck.command,
+        file: typecheck.file,
+        args: typecheck.args,
+        env: typecheck.env,
+        typecheck: true,
+      });
+    }
+  }
+
+  const command = steps.map((step) => step.command).join(' && ');
   const startedAt = Date.now();
   let stopped = false;
   let truncated = false;
-  let settled = false;
+  let aborted = false;
   let outputBytes = 0;
-  const decoders: Record<RunStreamName, StringDecoder> = {
-    stdout: new StringDecoder('utf8'),
-    stderr: new StringDecoder('utf8'),
-  };
+  let activeChild: ChildProcess | null = null;
 
-  const child = spawn(target.file, target.args, {
-    cwd: root,
-    env: buildRunEnv(target.env),
-    stdio: ['ignore', 'pipe', 'pipe'],
-    detached: process.platform !== 'win32',
-  });
-
-  children.add(child);
-  send(client, { type: 'started', path: target.path, command: target.command });
+  send(client, { type: 'started', path: target.path, command, root });
 
   const emit = (stream: RunStreamName, raw: string): void => {
     const text = sanitizeOutputChunk(raw);
@@ -247,35 +280,8 @@ async function startRun(
       stream: 'stderr',
       data: `\n[output limit reached: run stopped after ${OUTPUT_LIMIT_KB} KB]\n`,
     });
-    killProcessTree(child);
+    if (activeChild) killProcessTree(activeChild);
   };
-
-  child.stdout?.on('data', (chunk: Buffer) => emit('stdout', decoders.stdout.write(chunk)));
-  child.stderr?.on('data', (chunk: Buffer) => emit('stderr', decoders.stderr.write(chunk)));
-
-  child.on('error', (error) => {
-    if (settled) return;
-    settled = true;
-    children.delete(child);
-    closeWithError(`Failed to start ${target.label}: ${error.message}`);
-  });
-
-  child.on('close', (code, signal) => {
-    if (settled) return;
-    settled = true;
-    children.delete(child);
-    emit('stdout', decoders.stdout.end());
-    emit('stderr', decoders.stderr.end());
-    send(client, {
-      type: 'exit',
-      code,
-      signal,
-      durationMs: Date.now() - startedAt,
-      stopped,
-      truncated,
-    });
-    if (client.readyState === WebSocket.OPEN) client.close();
-  });
 
   client.on('message', (raw) => {
     let message: RunClientMessage;
@@ -286,20 +292,102 @@ async function startRun(
       return;
     }
 
-    if (message.type === 'stop' && !settled) {
+    if (message.type === 'stop' && !aborted) {
       stopped = true;
-      killProcessTree(child);
+      if (activeChild) killProcessTree(activeChild);
     }
   });
 
   client.on('close', () => {
-    if (!settled) killProcessTree(child);
+    aborted = true;
+    if (activeChild) killProcessTree(activeChild);
   });
+
+  let finalCode: number | null = 0;
+  let finalSignal: NodeJS.Signals | null = null;
+
+  for (const step of steps) {
+    if (stopped || aborted) break;
+
+    const decoders: Record<RunStreamName, StringDecoder> = {
+      stdout: new StringDecoder('utf8'),
+      stderr: new StringDecoder('utf8'),
+    };
+
+    const result = await new Promise<StepResult>((resolve) => {
+      const child = spawn(step.file, step.args, {
+        cwd: root,
+        env: buildRunEnv(step.env),
+        stdio: ['ignore', 'pipe', 'pipe'],
+        detached: process.platform !== 'win32',
+      });
+
+      activeChild = child;
+      children.add(child);
+      let settled = false;
+
+      child.stdout?.on('data', (chunk: Buffer) => {
+        emit(step.typecheck ? 'stderr' : 'stdout', decoders.stdout.write(chunk));
+      });
+      child.stderr?.on('data', (chunk: Buffer) => {
+        emit('stderr', decoders.stderr.write(chunk));
+      });
+
+      child.on('error', (error) => {
+        if (settled) return;
+        settled = true;
+        if (activeChild === child) activeChild = null;
+        children.delete(child);
+        resolve({ kind: 'error', error });
+      });
+
+      child.on('close', (code, signal) => {
+        if (settled) return;
+        settled = true;
+        if (activeChild === child) activeChild = null;
+        children.delete(child);
+        emit(step.typecheck ? 'stderr' : 'stdout', decoders.stdout.end());
+        emit('stderr', decoders.stderr.end());
+        resolve({ kind: 'exit', code, signal });
+      });
+    });
+
+    if (aborted) return;
+
+    if (result.kind === 'error') {
+      closeWithError(`Failed to start ${step.label}: ${result.error.message}`);
+      return;
+    }
+
+    finalCode = result.code;
+    finalSignal = result.signal;
+
+    if (stopped || truncated || result.code !== 0 || result.signal !== null) break;
+  }
+
+  if (stopped) {
+    finalCode = null;
+    finalSignal = finalSignal ?? 'SIGTERM';
+  }
+
+  send(client, {
+    type: 'exit',
+    code: finalCode,
+    signal: finalSignal,
+    durationMs: Date.now() - startedAt,
+    stopped,
+    truncated,
+  });
+  if (client.readyState === WebSocket.OPEN) client.close();
 }
 
-export function createRunUpgrade(workingDirectory: string | (() => string)): RunUpgrade {
+export function createRunUpgrade(
+  workingDirectory: string | (() => string),
+  options: { runtimeRoot?: string } = {},
+): RunUpgrade {
   const resolveWorkingDirectory =
     typeof workingDirectory === 'function' ? workingDirectory : (): string => workingDirectory;
+  const runtimeRoot = options.runtimeRoot ?? process.cwd();
   const wss = new WebSocketServer({ noServer: true });
   const children = new Set<ChildProcess>();
   const clients = new Set<WebSocket>();
@@ -316,7 +404,7 @@ export function createRunUpgrade(workingDirectory: string | (() => string)): Run
       client.on('close', () => clients.delete(client));
 
       const url = new URL(request.url ?? '/', 'http://localhost');
-      void startRun(client, url, resolveWorkingDirectory(), children).catch(
+      void startRun(client, url, resolveWorkingDirectory(), children, runtimeRoot).catch(
         (error: unknown) => {
           const message = error instanceof Error ? error.message : 'Unable to start run';
           send(client, { type: 'error', message });

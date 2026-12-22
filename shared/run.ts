@@ -32,7 +32,7 @@ export type ProjectPlanResponse = {
 };
 
 export type RunServerEvent =
-  | { type: 'started'; path: string; command: string }
+  | { type: 'started'; path: string; command: string; root?: string }
   | { type: 'preview'; path: string }
   | { type: 'output'; stream: RunStreamName; data: string }
   | {

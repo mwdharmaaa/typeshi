@@ -42,6 +42,7 @@ const running = await startStudioServer({
   workspaceRoot,
   agentConfig,
   distDir,
+  runtimeRoot: rootDir,
   host,
   port,
   viteMiddleware: vite

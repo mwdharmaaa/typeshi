@@ -13,6 +13,7 @@ export type StudioServerOptions = {
   workspaceRoot: string | (() => string);
   agentConfig: AgentConfig;
   distDir: string;
+  runtimeRoot?: string;
   viteMiddleware?: (
     req: IncomingMessage,
     res: ServerResponse,
@@ -30,7 +31,7 @@ export function createStudioServer(options: StudioServerOptions): {
   server: Server;
   dispose: () => void;
 } {
-  const { workspaceRoot, agentConfig, distDir, viteMiddleware } = options;
+  const { workspaceRoot, agentConfig, distDir, viteMiddleware, runtimeRoot } = options;
   const resolveWorkspaceRoot =
     typeof workspaceRoot === 'function' ? workspaceRoot : (): string => workspaceRoot;
 
@@ -58,7 +59,7 @@ export function createStudioServer(options: StudioServerOptions): {
   });
 
   const terminal = createTerminalUpgrade(resolveWorkspaceRoot);
-  const run = createRunUpgrade(resolveWorkspaceRoot);
+  const run = createRunUpgrade(resolveWorkspaceRoot, { runtimeRoot });
   const disposeRoutes = attachUpgradeRoutes(server, [
     { pathname: '/ws/terminal', handle: terminal.handleUpgrade },
     { pathname: '/ws/run', handle: run.handleUpgrade },

@@ -84,7 +84,8 @@ test(
       assert.equal(started?.type, 'started');
       if (started?.type === 'started') {
         assert.equal(started.path, 'hello.ts');
-        assert.equal(started.command, 'node hello.ts');
+        assert.equal(started.command, 'tsc --noEmit hello.ts && node hello.ts');
+        assert.equal(started.root, root);
       }
 
       assert.match(textOf(events, 'stdout'), /hello typeshi\n/);
@@ -98,6 +99,40 @@ test(
         assert.equal(exit.stopped, false);
         assert.equal(exit.truncated, false);
         assert.ok(exit.durationMs >= 0);
+      }
+    } finally {
+      await server.close();
+    }
+  },
+);
+
+test(
+  'run websocket reports TypeScript type errors and skips execution',
+  { timeout: 15_000 },
+  async () => {
+    const root = await makeWorkspace({
+      'typed.ts': "const count: number = 'nope';\nconsole.log('SHOULD_NOT_RUN');\n",
+    });
+    const server = await startServer(root);
+
+    try {
+      const events = await collectRun(server, 'typed.ts');
+      const started = events[0];
+
+      assert.equal(started?.type, 'started');
+      if (started?.type === 'started') {
+        assert.equal(started.command, 'tsc --noEmit typed.ts && node typed.ts');
+      }
+
+      const stderr = textOf(events, 'stderr');
+      assert.match(stderr, /typed\.ts\(1,7\): error TS2322/);
+      assert.doesNotMatch(textOf(events, 'stdout'), /SHOULD_NOT_RUN/);
+
+      const exit = events.at(-1);
+      assert.equal(exit?.type, 'exit');
+      if (exit?.type === 'exit') {
+        assert.notEqual(exit.code, 0);
+        assert.equal(exit.signal, null);
       }
     } finally {
       await server.close();

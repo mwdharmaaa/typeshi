@@ -2,7 +2,7 @@
 
 AI writes the code. Reference it, edit it, or type it back.
 
-Typeshi is a standalone Electron desktop app for Linux that packages the Typealong typing studio as a native frameless window. The bundled loopback backend streams code from an AI agent, lets you pin replies into a large side-by-side reference pane, and keeps the workspace editor freely editable so you can copy, modify, and save code on your own terms. Practice mode remains an optional drill that reproduces each file character by character while Typeshi tracks errors, accuracy, progress, and WPM.
+Typeshi is a standalone Electron desktop app for Linux that packages the typing studio as a native frameless window. The bundled loopback backend streams code from an AI agent, lets you pin replies into a large side-by-side reference pane, and keeps the workspace editor freely editable so you can copy, modify, and save code on your own terms. Practice mode remains an optional drill that reproduces each file character by character while Typeshi tracks errors, accuracy, progress, and WPM.
 
 ![Typeshi studio](docs/preview/screenshots/01-landing.jpg)
 

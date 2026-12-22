@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react';
 import type { ProjectRunPlan } from '@shared/run';
+import type { RunDiagnostic } from '@shared/run-location';
 import { CodeView } from './CodeView';
+import type { EditorReveal } from './editor-reveal';
 import { EmptyState } from './EmptyState';
 import { PracticePane } from './typing/PracticePane';
 import type { PracticeSession } from './typing/practice-session';
@@ -14,6 +16,8 @@ type Props = {
   practice: PracticeSession | null;
   practiceSaved: boolean;
   practiceSaving: boolean;
+  diagnostics: RunDiagnostic[];
+  reveal: EditorReveal | null;
   onShowExplorer: () => void;
   onShowAgent: () => void;
   onSavePractice: (code: string) => void;
@@ -24,6 +28,7 @@ type Props = {
   onRunFile: (path: string) => void;
   projectPlan: ProjectRunPlan | null;
   onRunProject: (plan: ProjectRunPlan) => void;
+  onOpenLocation: (path: string, line: number, column: number | null) => void;
 };
 
 export function StudioPane(props: Props): ReactElement {
@@ -56,12 +61,16 @@ export function StudioPane(props: Props): ReactElement {
       <div className="min-h-0 flex-1">
         {activeFile ? (
           <CodeView
+            key={activeFile.path}
             file={activeFile}
             projectPlan={props.projectPlan}
+            diagnostics={props.diagnostics}
+            reveal={props.reveal}
             onSave={(content) => props.onSaveFile(activeFile.path, content)}
             onPractice={(code) => props.onPracticeFile(activeFile, code)}
             onRun={props.onRunFile}
             onRunProject={props.onRunProject}
+            onOpenLocation={props.onOpenLocation}
           />
         ) : openingPath ? (
           <div className="grid h-full place-items-center text-[12px] text-muted">

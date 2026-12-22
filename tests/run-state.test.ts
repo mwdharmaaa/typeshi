@@ -31,6 +31,7 @@ test('started and output events populate the command and merge adjacent streams'
     type: 'started',
     path: 'snippets/hello.ts',
     command: 'node snippets/hello.ts',
+    root: '/home/user/workspace',
   });
   state = applyRunEvent(state, { type: 'output', stream: 'stdout', data: 'hello ' });
   state = applyRunEvent(state, { type: 'output', stream: 'stdout', data: 'world\n' });
@@ -39,6 +40,7 @@ test('started and output events populate the command and merge adjacent streams'
   state = applyRunEvent(state, { type: 'output', stream: 'stdout', data: '' });
 
   assert.equal(state.command, 'node snippets/hello.ts');
+  assert.equal(state.root, '/home/user/workspace');
   assert.deepEqual(state.chunks, [
     { stream: 'stdout', data: 'hello world\n' },
     { stream: 'stderr', data: 'warn\n' },

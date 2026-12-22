@@ -1,7 +1,8 @@
 import type { ReactElement } from 'react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { ProjectRunPlan } from '@shared/run';
+import { collectRunDiagnostics } from '@shared/run-location';
 import type { AgentCredentials, AgentStatus, CodeSegment } from '@shared/types';
 import { api } from '@/api/client';
 import { AgentPanel } from '@/agent/AgentPanel';
@@ -19,6 +20,7 @@ import { OutputPanel } from '@/run/OutputPanel';
 import { PreviewOverlay } from '@/run/PreviewOverlay';
 import { useRun } from '@/run/use-run';
 import { StudioPane } from '@/studio/StudioPane';
+import type { EditorReveal } from '@/studio/editor-reveal';
 import type { PracticeSession } from '@/studio/typing/practice-session';
 import { TerminalPanel } from '@/terminal/TerminalPanel';
 import { useDesktopShell } from './use-desktop-shell';
@@ -49,8 +51,14 @@ export function App(): ReactElement {
   const { credentials, save: saveCredentials, clear: clearCredentials } = useAgentCredentials();
   const chat = useAgentChat(credentials, workspace.activePath);
   const outputVisible = layout.runOutput && run.state.status !== 'idle';
+  const diagnostics = useMemo(
+    () => collectRunDiagnostics(run.state.chunks, run.state.root),
+    [run.state.chunks, run.state.root],
+  );
 
   const [workspaceEpoch, setWorkspaceEpoch] = useState(0);
+  const [editorReveal, setEditorReveal] = useState<EditorReveal | null>(null);
+  const revealCounter = useRef(0);
   const [projectPlan, setProjectPlan] = useState<ProjectRunPlan | null>(null);
   const [envAgentStatus, setEnvAgentStatus] = useState<AgentStatus | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -103,6 +111,21 @@ export function App(): ReactElement {
     setPracticeSaved(false);
     setPracticeSaving(false);
   }, []);
+
+  const openRunLocation = useCallback(
+    async (path: string, line: number, column: number | null): Promise<void> => {
+      exitPractice();
+      const opened = await open(path);
+      if (!opened) return;
+      revealCounter.current += 1;
+      setEditorReveal({ path, line, column, requestId: revealCounter.current });
+    },
+    [exitPractice, open],
+  );
+
+  useEffect(() => {
+    if (editorReveal && workspace.activePath !== editorReveal.path) setEditorReveal(null);
+  }, [editorReveal, workspace.activePath]);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent): void => {
@@ -239,6 +262,7 @@ export function App(): ReactElement {
     resetRun();
     await refresh();
     exitPractice();
+    setEditorReveal(null);
     setWorkspaceEpoch((current) => current + 1);
     notify('Workspace switched');
   }, [desktop.chooseWorkspace, exitPractice, notify, refresh, resetRun, resetWorkspace]);
@@ -355,6 +379,8 @@ export function App(): ReactElement {
                 practice={practice}
                 practiceSaved={practiceSaved}
                 practiceSaving={practiceSaving}
+                diagnostics={diagnostics}
+                reveal={editorReveal}
                 onShowExplorer={() => show('explorer')}
                 onShowAgent={() => show('agent')}
                 onSavePractice={(code) => void handleSavePractice(code)}
@@ -365,6 +391,7 @@ export function App(): ReactElement {
                 onRunFile={runFile}
                 projectPlan={projectPlan}
                 onRunProject={runProject}
+                onOpenLocation={(path, line, column) => void openRunLocation(path, line, column)}
               />
 
               {outputVisible ? (
@@ -384,6 +411,7 @@ export function App(): ReactElement {
                   onStop={run.stop}
                   onClear={run.clear}
                   onClose={hideRunOutput}
+                  onOpenLocation={(path, line, column) => void openRunLocation(path, line, column)}
                 />
               ) : null}
             </div>

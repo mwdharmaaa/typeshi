@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CloseIcon, EraserIcon, PlayIcon, StopIcon } from '@/components/icons';
+import { OutputLine } from './OutputLine';
+import { buildOutputLines } from './output-lines';
 import { formatRunDuration } from './run-format';
 import { runStatusLabel } from './run-state';
 import type { RunState } from './run-state';
@@ -11,6 +13,7 @@ type Props = {
   onStop: () => void;
   onClear: () => void;
   onClose: () => void;
+  onOpenLocation: (path: string, line: number, column: number | null) => void;
 };
 
 const DOT_CLASS: Record<RunState['status'], string> = {
@@ -31,12 +34,20 @@ const TEXT_CLASS: Record<RunState['status'], string> = {
   error: 'text-danger',
 };
 
-export function OutputPanel({ state, height, onStop, onClear, onClose }: Props): ReactElement {
+export function OutputPanel({
+  state,
+  height,
+  onStop,
+  onClear,
+  onClose,
+  onOpenLocation,
+}: Props): ReactElement {
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickRef = useRef(true);
   const [now, setNow] = useState(() => Date.now());
   const running = state.status === 'running';
   const hasContent = state.chunks.length > 0;
+  const lines = useMemo(() => buildOutputLines(state.chunks), [state.chunks]);
   const statusLabel = runStatusLabel(state);
   const elapsedMs =
     running && state.startedAt !== null ? Math.max(0, now - state.startedAt) : state.durationMs;
@@ -120,16 +131,16 @@ export function OutputPanel({ state, height, onStop, onClear, onClose }: Props):
       >
         {hasContent ? (
           <>
-            <pre className="whitespace-pre-wrap break-words">
-              {state.chunks.map((chunk, index) => (
-                <span
-                  key={`${index}:${chunk.stream}`}
-                  className={chunk.stream === 'stderr' ? 'text-danger' : 'text-ink'}
-                >
-                  {chunk.data}
-                </span>
+            <div className="whitespace-pre-wrap break-words" role="log" aria-label="Run output">
+              {lines.map((line, index) => (
+                <OutputLine
+                  key={index}
+                  segments={line.segments}
+                  root={state.root}
+                  onOpenLocation={onOpenLocation}
+                />
               ))}
-            </pre>
+            </div>
             {state.error ? (
               <p className="mt-2 text-danger" role="alert">
                 {state.error}

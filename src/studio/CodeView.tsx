@@ -1,33 +1,42 @@
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
 import type { ProjectRunPlan } from '@shared/run';
+import type { RunDiagnostic } from '@shared/run-location';
 import { CheckIcon, CopyIcon, KeyboardIcon, PlayIcon, SaveIcon } from '@/components/icons';
 import { countLines, formatBytes } from '@/lib/format';
 import type { OpenFile } from '@/app/use-workspace';
 import { RunMenu } from '@/run/RunMenu';
 import { CodeEditor } from './CodeEditor';
+import type { EditorReveal } from './editor-reveal';
 
 type Props = {
   file: OpenFile;
   projectPlan: ProjectRunPlan | null;
+  diagnostics: RunDiagnostic[];
+  reveal: EditorReveal | null;
   onSave: (content: string) => Promise<boolean>;
   onPractice: (code: string) => void;
   onRun: (path: string) => void;
   onRunProject: (plan: ProjectRunPlan) => void;
+  onOpenLocation: (path: string, line: number, column: number | null) => void;
 };
 
 export function CodeView({
   file,
   projectPlan,
+  diagnostics,
+  reveal,
   onSave,
   onPractice,
   onRun,
   onRunProject,
+  onOpenLocation,
 }: Props): ReactElement {
   const [draft, setDraft] = useState(file.content);
   const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
   const dirty = draft !== file.content;
+  const fileDiagnostics = diagnostics.filter((diagnostic) => diagnostic.path === file.path);
 
   useEffect(() => {
     setDraft(file.content);
@@ -121,12 +130,43 @@ export function CodeView({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto bg-canvas scroll-thin">
+      {fileDiagnostics.length > 0 ? (
+        <div
+          role="status"
+          data-testid="editor-diagnostics"
+          className="flex flex-none flex-wrap items-center gap-x-2 gap-y-1 border-b border-line bg-danger/5 px-3 py-1.5 text-[11px] text-danger"
+        >
+          <span className="flex-none font-medium">
+            {fileDiagnostics.length} {fileDiagnostics.length === 1 ? 'issue' : 'issues'}
+          </span>
+          {fileDiagnostics.slice(0, 3).map((diagnostic, index) => (
+            <button
+              key={`${diagnostic.line}:${diagnostic.column ?? 0}:${index}`}
+              type="button"
+              title={diagnostic.message}
+              onClick={() => onOpenLocation(diagnostic.path, diagnostic.line, diagnostic.column)}
+              className="min-w-0 max-w-full cursor-pointer truncate font-mono underline decoration-current/40 underline-offset-2 hover:decoration-current"
+            >
+              line {diagnostic.line}: {diagnostic.message}
+            </button>
+          ))}
+          {fileDiagnostics.length > 3 ? (
+            <span className="flex-none text-muted">+{fileDiagnostics.length - 3} more</span>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div
+        data-editor-scroll
+        className="min-h-0 flex-1 overflow-auto bg-canvas scroll-thin"
+      >
         <CodeEditor
           value={draft}
           onChange={setDraft}
           onSave={() => void save()}
           onRun={() => void startRun()}
+          diagnostics={fileDiagnostics}
+          reveal={reveal?.path === file.path ? reveal : null}
         />
       </div>
     </div>

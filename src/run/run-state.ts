@@ -11,6 +11,7 @@ export type RunState = {
   status: RunStatus;
   path: string | null;
   command: string | null;
+  root: string | null;
   chunks: RunChunk[];
   exitCode: number | null;
   signal: string | null;
@@ -23,6 +24,7 @@ export const EMPTY_RUN: RunState = {
   status: 'idle',
   path: null,
   command: null,
+  root: null,
   chunks: [],
   exitCode: null,
   signal: null,
@@ -71,6 +73,7 @@ export function applyRunEvent(state: RunState, event: RunServerEvent): RunState 
         status: 'running',
         path: event.path,
         command: event.command,
+        root: event.root ?? state.root,
         startedAt: state.startedAt ?? Date.now(),
       };
 

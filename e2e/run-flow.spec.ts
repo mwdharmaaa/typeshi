@@ -446,10 +446,12 @@ test('run active file flow streams output in the editor with stop, failure, keyb
     await expect(editor).toHaveValue(/missingFunction/);
     await runButton.click();
     await expect(status).toHaveAttribute('data-status', 'failed');
-    const runtimeLink = output.getByRole('button', {
-      name: 'Open snippets/runtime-error.js line 3',
-      exact: true,
-    });
+    const runtimeLink = output
+      .getByRole('button', {
+        name: 'Open snippets/runtime-error.js line 3',
+        exact: true,
+      })
+      .first();
     await expect(runtimeLink).toBeVisible();
 
     await treeItem(page, 'run-demo.ts').click();

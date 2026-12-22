@@ -132,7 +132,8 @@ export function CodeView({
 
       {fileDiagnostics.length > 0 ? (
         <div
-          role="status"
+          role="group"
+          aria-label="Editor diagnostics"
           data-testid="editor-diagnostics"
           className="flex flex-none flex-wrap items-center gap-x-2 gap-y-1 border-b border-line bg-danger/5 px-3 py-1.5 text-[11px] text-danger"
         >
